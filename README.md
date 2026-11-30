@@ -1,0 +1,104 @@
+# FIRES
+
+ROS 2 Humble과 Gazebo Sim으로 만든 재난 현장 생존자 탐색 시뮬레이션입니다.
+바퀴 로봇 Husky 한 대와 사족 로봇 Unitree A1 두 대가 한 팀으로 건물을 돌며 사람을 찾고, 그 위치를 모읍니다.
+
+![월드 배치](docs/img/mission_layout.png)
+
+## 동작 흐름
+
+1. 사용자가 action `/husky/run_mission` 으로 임무를 요청합니다.
+2. Husky가 건물 세트 앞 주차점까지 주행하고, A1 두 대가 뒤를 따라갑니다.
+3. 도착하면 A1은 각자 맡은 구역에 들어가 프런티어 탐색을 하면서 지도를 만듭니다.
+4. 카메라(YOLOv4-tiny)로 사람을 찾으면 위치를 Husky에게 보고합니다.
+5. 탐색이 끝나면 시작 위치로 돌아오고, 다음 세트로 이동합니다. 세트 4곳과 공동 건물 1곳을 돌면 임무가 끝납니다.
+
+탐색 중 Husky와 통신이 끊기면 A1은 지나온 길을 되짚어 돌아옵니다. 끊긴 동안 발견한 사람은 모아 두었다가 연결되면 보냅니다.
+
+## 주요 구성
+
+| 구분 | 내용 |
+| --- | --- |
+| 시뮬레이터 | Gazebo Sim (Fortress), `ros_gz` |
+| 로봇 | Clearpath Husky A200 1대, Unitree A1 2대 (CHAMP 보행) |
+| SLAM / 항법 | slam_toolbox (로봇별), Nav2 (MPPI 컨트롤러) |
+| 지형 인식 | 깊이 센서로 본 경사와 단차를 비용지도에 반영 |
+| 사람 인식 | OpenCV DNN, YOLOv4-tiny |
+
+직접 정의한 인터페이스(`mission_interfaces`)는 다음과 같습니다.
+
+- action: `RunMission`
+- service: `SetComm`, `GetSurvivors`
+- msg: `MissionState`, `Zone`, `SurvivorReport`, `SurvivorList`
+
+## 실행 방법
+
+Ubuntu 22.04 (WSL2 포함)와 ROS 2 Humble 환경을 기준으로 합니다.
+WSL에서는 홈 디렉터리 아래에 받아야 합니다. `/mnt/c` 아래에 받으면 `ws/src` 심볼릭 링크가 깨집니다.
+
+```bash
+sudo apt update && sudo apt install -y ros-humble-desktop ros-humble-ros-gz ros-humble-ign-ros2-control \
+  ros-humble-nav2-bringup ros-humble-slam-toolbox ros-humble-robot-localization ros-humble-ros2-control \
+  ros-humble-ros2-controllers ros-humble-xacro ros-humble-joint-state-publisher ros-humble-joint-state-broadcaster \
+  python3-colcon-common-extensions python3-opencv python3-matplotlib python3-pytest
+
+git clone https://github.com/nhd2642/FIRES.git ~/ros2_hw
+cd ~/ros2_hw/ws
+source /opt/ros/humble/setup.bash
+colcon build --symlink-install
+source install/setup.bash
+bash src/comm_relay/tools/run_mission.sh
+```
+
+전체 임무는 시뮬레이션 시간으로 약 15분, 실제 시간으로는 약 50분이 걸립니다(RTF 약 0.3인 PC 기준).
+로그와 요약은 `results/` 아래에 남습니다. 시작하고 몇 분 뒤에 A1 두 대가 모두 움직이는지 확인하는 것이 좋습니다.
+
+## 결과
+
+- 최근 설정 계열의 전체 임무 11회는 모두 사람 11명을 1 m 안의 위치로 보고했고, 넘어짐 없이 끝났습니다. 설정은 그 사이에 조금씩 바뀌었습니다.
+- 지금의 최종 설정으로 돌린 것은 2회이며, 두 번 모두 보고 11건, 시뮬레이션 시간 930초와 906초였습니다.
+- 위 횟수에는 기동 직후 A1 한 대의 odom이 끊겨 탐색을 시작하지 못한 실행 1회가 빠져 있습니다.
+
+자세한 조건과 수치는 `docs/mission_design.md`, `docs/experiments/` 에 있습니다.
+
+## 알려진 한계
+
+- 시뮬레이션에서만 시험했습니다.
+- 카메라 시야에 들어오지 않은 사람은 놓칠 수 있습니다.
+- 사람까지의 거리 어림에 오차가 있어, 3 m 안의 보고는 한 사람으로 묶습니다. 따라서 3 m 안에 있는 두 사람은 한 명으로 셉니다.
+- A1끼리 서로 길을 막고 잠시 멈추는 경우가 있습니다.
+- 좁은 복도에서는 경로를 닫고 안쪽 방을 포기할 수 있습니다.
+
+## 저장소 구조
+
+```text
+code/ros2_hw_gz_src/   ROS 2 패키지
+  comm_relay/            임무 관리, Husky 주행, A1 추종·복귀, 사람 인식
+  mission_interfaces/    action, service, msg 정의
+  a1_exploration/        SLAM·Nav2 설정, 프런티어 탐색, 지도 병합
+  terrain_perception/    지형 비용지도 층
+  disaster_sim/          월드, Husky 모델, 임무 설정
+  a1_champ/, champ/      A1 모델과 CHAMP 보행 제어기
+ws/                    colcon 작업 공간, 인식 모델
+docs/                  설계 문서와 실험 기록
+docs_site/             Sphinx 문서 (한국어, 영어)
+results/               예시 실행 기록
+tools/                 분석 도구
+```
+
+문서 사이트는 아래처럼 빌드해서 `docs_site/_build/html/index.html` 을 열면 됩니다.
+
+```bash
+pip install -r docs_site/requirements.txt
+make -C docs_site html
+```
+
+## 사용한 오픈소스
+
+- [CHAMP](https://github.com/chvmp/champ): 사족 보행 제어기 (BSD, `code/ros2_hw_gz_src/champ/LICENSE`)
+- [YOLOv4-tiny](https://github.com/AlexeyAB/darknet): 사람 인식 모델과 가중치
+- Nav2, slam_toolbox, robot_localization, ros_gz
+
+## 과목 정보
+
+경북대학교(Kyungpook National University) '로봇운영체제실습' 과목의 프로젝트입니다.
