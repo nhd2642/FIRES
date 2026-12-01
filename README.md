@@ -38,9 +38,10 @@ WSL에서는 홈 디렉터리 아래에 받아야 합니다. `/mnt/c` 아래에 
 
 ```bash
 sudo apt update && sudo apt install -y ros-humble-desktop ros-humble-ros-gz ros-humble-ign-ros2-control \
+  ros-humble-gazebo-ros ros-humble-gazebo-ros2-control \
   ros-humble-nav2-bringup ros-humble-slam-toolbox ros-humble-robot-localization ros-humble-ros2-control \
   ros-humble-ros2-controllers ros-humble-xacro ros-humble-joint-state-publisher ros-humble-joint-state-broadcaster \
-  python3-colcon-common-extensions python3-opencv python3-matplotlib python3-pytest
+  python3-colcon-common-extensions python3-opencv python3-matplotlib python3-pytest git build-essential
 
 git clone https://github.com/nhd2642/FIRES.git ~/ros2_hw
 cd ~/ros2_hw/ws
