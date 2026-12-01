@@ -6,16 +6,23 @@ Verdict (`mission_watch.py`): **PASS** = reached the end + 0 falls + 0 explorati
 
 ## Summary
 
-Based on the 11 full missions of the current setup line (after S3, 2026-11-27 to 30).
+The final setup, repeated 10 times (2026-11-30 to 12-01, same code and same map). Criteria were written before the first run: `docs/experiments/Final2_반복_기준.txt` (Korean). A run succeeds only with PASS, exactly 11 person reports, all 11 within 1 m and no traceback in the logs.
 
 ::::{grid} 2 2 4 4
 :gutter: 2
 
 :::{grid-item-card}
 :text-align: center
-**11 / 11**
+**9 / 10**
 ^^^
-full missions passed (11/11 people)
+successful runs (one-sided 95% lower bound 61%)
+:::
+
+:::{grid-item-card}
+:text-align: center
+**109 / 110**
+^^^
+people found within 1 m
 :::
 
 :::{grid-item-card}
@@ -27,18 +34,33 @@ falls and return failures
 
 :::{grid-item-card}
 :text-align: center
-**872-1,046 s**
+**879-1,132 s**
 ^^^
-sim time (about 50 min real)
-:::
-
-:::{grid-item-card}
-:text-align: center
-**11**
-^^^
-person reports in the 2 runs with M1 (11-13 in the 9 before it)
+sim time (median 920 s)
 :::
 ::::
+
+| Run | Result | Sim time | Person reports | Max person position error | SLAM max | A1 footprint overlaps |
+| --- | --- | --- | --- | --- | --- | --- |
+| `20261130_235410_set0_rep_01` | PASS | 934 s | 11 | 0.56 m | 0.29 m | 0 |
+| `20261201_011938_set0_rep_02` | PASS | 879 s | 11 | 0.50 m | 0.22 m | 0 |
+| `20261201_021131_set0_rep_03` | PASS | 910 s | 11 | 0.66 m | 0.28 m | 0 |
+| `20261201_030525_set0_rep_04` | PASS | 883 s | 11 | 0.55 m | 0.28 m | 0 |
+| `20261201_040048_set0_rep_05` | PASS | 894 s | 11 | 0.96 m | 0.31 m | 0 |
+| `20261201_045442_set0_rep_06` | PASS | 992 s | 11 | 0.67 m | 0.36 m | 1 |
+| `20261201_055136_set0_rep_07` | PASS | 929 s | 11 | 0.99 m | 0.28 m | 0 |
+| `20261201_064559_set0_rep_08` | **FAIL** (10/11) | 1132 s | 11 | 1.24 m | 0.30 m | 1 |
+| `20261201_075223_set0_rep_09` | PASS | 957 s | 11 | 0.86 m | 0.28 m | 0 |
+| `20261201_084717_set0_rep_10` | PASS | 911 s | 11 | 0.62 m | 0.36 m | 0 |
+
+- Person position error over 110 observations: mean 0.33 m, median 0.25 m, max 1.24 m. The observations repeat the same spots on one map, so they are not independent.
+- The failed run (8th): one person in the common building was reported 1.24 m off. The first report was about 2.3 m wrong and averaging it with a later one did not bring it within 1 m. With the old 1.5 m merge distance it would have been 12 reports, which also fails (approximate, re-merged from the log). The range estimate is the unfixed cause.
+- All reports counted exactly 11 in all 10 runs. In the 4th run Nav2 failed to come up three times and the script restarted the whole stack by itself.
+- The A1 footprints overlapped once each in 2 runs (7.5 s and 5.0 s).
+
+### Earlier 11 runs while the setup was changing (11-27 to 30)
+
+All 11 passed (11/11 people, 0 falls). Sim time 872-1,046 s.
 
 | Run | Changes by then | Sim time | Person reports | SLAM max (a1_1, a1_2) |
 | --- | --- | --- | --- | --- |
@@ -76,7 +98,7 @@ Complex obstacles are what shows robustness, so the layout was kept (a rule-brea
 | **S3** (11-27) | **slam_toolbox `minimum_travel_distance` 0.2 → 0** (scans processed while turning in place on a slope) | **ramp bench ×3: scans processed during the turn 0-1 → 30-33, max error 1.12-1.26 → 0.07-0.16 m. Full missions 2/2 PASS** (below) | **adopted** |
 | S4 (11-27) | gate which scans go to SLAM (`scan_ready_relay`: first by odom motion, then by walk/turn command) | bench passed but full missions 0/2 PASS (people 10/11, 8/11). "no reachable goal for 90 s" 0 → 4-6, closed paths 0 → 39-58 lines | rejected (keep S3) |
 | **W1** (11-27) | **end-of-set wait `done_after` 30 → 10 s** ("walking looks slow" check: both robots stood 30 s at every set end) | **full missions 2/2 PASS (11/11), idle wait while exploring −99 / −105 s per robot, total 996 s (S3 1012 s, −1.6 %), sets ended early 0** (below) | **adopted** |
-| **R1** (11-28) | **align the SLAM shared-pose heading to the odom (IMU) heading at every set** (`/<ns>/map_anchor`) | **full missions 2/2 PASS (11/11), heading corrections 10/10, common-building SLAM max mean 0.22 m (baseline 0.34 m), distance-proportional error 0 cases (baseline 3 of 10)** (below; only 2 runs, weak evidence) | **adopted** |
+| **R1** (11-28) | **align the SLAM shared-pose heading to the odom (IMU) heading at every set** (`/<ns>/map_anchor`) | **full missions 2/2 PASS (11/11), heading corrections 10/10, common-building SLAM max mean 0.22 m (baseline 0.34 m), distance-proportional error 0 cases (baseline 3 of 10)** (below; only 2 runs, weak evidence). The later 10 repeat runs had overlaps in 2 | **adopted** |
 | **P1** (11-29) | **mark the other A1 in the local costmap** (`/<ns>/peer_obstacles`, `peer_layer`) | **full missions 2/2 PASS (11/11), footprint overlaps 0 (5 of the previous 7 runs had one), standing robot pushed 0.** Cost: one mutual standoff of about 22 s (below; only 2 runs, weak evidence) | **adopted** |
 | **M1** (11-30) | **distance within which the Husky merges person reports: 1.5 → 3.0 m** (`SurvivorTally`) | **full missions 2/2 PASS, exactly 11 reports, 11/11 people within 1 m.** Two people closer than 3 m become one (below; only 2 runs, weak evidence) | **adopted** |
 
@@ -197,6 +219,7 @@ Complex obstacles are what shows robustness, so the layout was kept (a rule-brea
 - Cost (run 2): the robots made no headway for about 22 s at 0.75-0.82 m, until both abandoned their goals on path-following failure. Once they passed at 0.43 m (about 2 cm gap) and both went into an escape move.
   Time stalled while FOLLOWING was 31 s, the longest of the 9 runs (baseline 0-8 s).
 - The evidence is weak: 2 of the 7 baseline runs also had no overlap, so the chance of 0 in both runs by luck is about 0.1. The minimum distance overlaps the baseline range.
+- In the later 10 repeat runs of the final setup (11-30 to 12-01), 2 runs had one overlap each. Counting all runs after P1 it is 2 of 14 (before: 5 of 7). Overlaps became rarer but did not disappear.
 
 ## M1 (11-30): duplicate person reports
 - Why: 6 of 9 full missions reported more than 11 people. The extras were two reports of the same person in the common building, 1.6-2.6 m apart.

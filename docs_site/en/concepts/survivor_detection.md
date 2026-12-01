@@ -52,7 +52,7 @@ A camera alone gives no range. At first the position was "the nearest lidar poin
 
 ## Results
 
-All 11 full runs of the current setup line (2026-11-27 to 30) reported all 11 people within 1 m of truth. Report counts were 11-13 in the 9 runs with a 1.5 m merge distance and 11 in the 2 runs after changing it to 3.0 m (M1). In an analysis of the extra reports (2026-11-28, runs before P1), most had a **range estimate off by 1-3 m**, mostly for people seen from 4.5 m or farther (full runs of 11-27 to 28: 1 of 50 below 4.5 m, 13 of 75 at 4.5 m or more). The cause is not confirmed (box-height range estimate, lidar missing the person, or image/scan time skew). Record: `docs/experiments/A1_근접중복_분석.txt` (Korean).
+All 11 full runs of the current setup line (2026-11-27 to 30) reported all 11 people within 1 m of truth. Report counts were 11-13 in the 9 runs with a 1.5 m merge distance and 11 in the 2 runs after changing it to 3.0 m (M1). In the 10 repeat runs of the final setup that followed, every run had exactly 11 reports and 109 of 110 people were within 1 m (one was 1.24 m off). In an analysis of the extra reports (2026-11-28, runs before P1), most had a **range estimate off by 1-3 m**, mostly for people seen from 4.5 m or farther (full runs of 11-27 to 28: 1 of 50 below 4.5 m, 13 of 75 at 4.5 m or more). The cause is not confirmed (box-height range estimate, lidar missing the person, or image/scan time skew). Record: `docs/experiments/A1_근접중복_분석.txt` (Korean).
 
 :::{warning}
 Comparison with the configured person count is by **number of reports**, so extra reports can mark "all found" early. Set completion itself is decided only by both A1s returning, so exploration does not end early.

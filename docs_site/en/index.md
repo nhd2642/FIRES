@@ -20,7 +20,7 @@ Three robots work as **one team** in a disaster site built on [Gazebo Sim](https
 - **Two A1s (`a1_1`, `a1_2`)** are quadrupeds walking with the [CHAMP](https://github.com/chvmp/champ) gait controller. While moving they follow their own slot behind the Husky; on arrival they enter the south (`a1_1`) and north (`a1_2`) buildings and map them with frontier exploration.
 - When a camera spots a person (a mannequin), the A1 stops for 1 s and sends the position to the Husky. If the link to the Husky drops, it retraces the path it came along.
 
-A full mission (4 sets + a common building, 11 people) takes about 900-1,050 s of sim time, roughly 50 minutes of real time. All 11 full runs of the current setup line (since 2026-11-27) **passed: 11/11 people found, 0 falls** ({doc}`results/test_results`).
+A full mission (4 sets + a common building, 11 people) takes about 880-1,130 s of sim time, roughly 50 minutes of real time. In 10 repeat runs of the final setup, **9 succeeded, 109 of 110 people were found within 1 m, with 0 falls** ({doc}`results/test_results`).
 
 ## Find your way
 
