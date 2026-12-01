@@ -33,9 +33,10 @@ One command installs ROS 2 desktop, the Gazebo bridge (`ros_gz`), ros2_control, 
 
 ```bash
 sudo apt update && sudo apt install -y ros-humble-desktop ros-humble-ros-gz ros-humble-ign-ros2-control \
+  ros-humble-gazebo-ros ros-humble-gazebo-ros2-control \
   ros-humble-nav2-bringup ros-humble-slam-toolbox ros-humble-robot-localization ros-humble-ros2-control \
   ros-humble-ros2-controllers ros-humble-xacro ros-humble-joint-state-publisher ros-humble-joint-state-broadcaster \
-  python3-colcon-common-extensions python3-opencv python3-matplotlib python3-pytest
+  python3-colcon-common-extensions python3-opencv python3-matplotlib python3-pytest git build-essential
 ```
 
 What each one is for:
@@ -43,6 +44,7 @@ What each one is for:
 | Package | Used for |
 | --- | --- |
 | `ros-humble-ros-gz`, `ros-humble-ign-ros2-control` | running Gazebo Sim (Fortress), topic bridge, A1 joint control |
+| `ros-humble-gazebo-ros`, `ros-humble-gazebo-ros2-control` | needed to build the CHAMP `champ_gazebo` package |
 | `ros-humble-ros2-control`, `ros-humble-ros2-controllers` | passing CHAMP joint commands to the simulated joints |
 | `ros-humble-robot-localization` | A1 EKF (odom) |
 | `ros-humble-slam-toolbox` | per-robot 2D SLAM |

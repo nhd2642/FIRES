@@ -33,9 +33,10 @@ ROS 2 데스크톱, Gazebo 연동(`ros_gz`), ros2_control, Nav2, slam_toolbox, �
 
 ```bash
 sudo apt update && sudo apt install -y ros-humble-desktop ros-humble-ros-gz ros-humble-ign-ros2-control \
+  ros-humble-gazebo-ros ros-humble-gazebo-ros2-control \
   ros-humble-nav2-bringup ros-humble-slam-toolbox ros-humble-robot-localization ros-humble-ros2-control \
   ros-humble-ros2-controllers ros-humble-xacro ros-humble-joint-state-publisher ros-humble-joint-state-broadcaster \
-  python3-colcon-common-extensions python3-opencv python3-matplotlib python3-pytest
+  python3-colcon-common-extensions python3-opencv python3-matplotlib python3-pytest git build-essential
 ```
 
 각 패키지가 하는 일:
@@ -43,6 +44,7 @@ sudo apt update && sudo apt install -y ros-humble-desktop ros-humble-ros-gz ros-
 | 패키지 | 쓰는 곳 |
 | --- | --- |
 | `ros-humble-ros-gz`, `ros-humble-ign-ros2-control` | Gazebo Sim (Fortress) 실행, 토픽 다리, A1 관절 제어 |
+| `ros-humble-gazebo-ros`, `ros-humble-gazebo-ros2-control` | CHAMP 의 `champ_gazebo` 패키지를 빌드할 때 필요 |
 | `ros-humble-ros2-control`, `ros-humble-ros2-controllers` | CHAMP 가 내는 관절 명령을 시뮬 관절에 전달 |
 | `ros-humble-robot-localization` | A1 의 EKF (odom) |
 | `ros-humble-slam-toolbox` | 로봇별 2D SLAM |
