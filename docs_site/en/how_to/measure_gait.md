@@ -30,7 +30,7 @@ Actual/commanded ratio and maximum tilt per commanded speed (flat ground, 8 s ea
 
 ## Calibrating the odom scale
 
-If `/odom` distance is shorter or longer than truth, change `odom_scaler` in `gait.yaml`. On 2026-11-12 it was 1.3 % short, so it went `1.11 → 1.125` (not re-measured since). Left uncorrected, this error shrinks the SLAM map by 0.5 m over the 40 m road.
+If `/odom` distance is shorter or longer than truth, change `odom_scaler` in `gait.yaml`. On 2026-11-12 it was 1.3 % short, so it went `1.11 → 1.125` (no dedicated re-check since; see {doc}`../results/limitations`). Left uncorrected, this error shrinks the SLAM map by 0.5 m over the 40 m road.
 
 ```yaml
 gait:

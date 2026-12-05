@@ -46,7 +46,7 @@ A1 의 SLAM 은 흐르지만 Husky 자세 추정(바퀴 속도 × IMU yaw)은 40
 
 ### /clock_slow
 
-Gazebo 는 시뮬 스텝마다(1 kHz) `/clock` 을 냅니다. CHAMP 보행 제어(C++)는 이 속도가 필요하지만, rclpy 노드는 `/clock` 을 받는 것만으로 노드마다 CPU 약 20 % 를 썼습니다(파이썬 노드 14 개, RTF 0.36).
+Gazebo 는 시뮬 스텝마다(1 kHz) `/clock` 을 냅니다. CHAMP 보행 제어(C++)는 이 속도가 필요하지만, rclpy 노드는 `/clock` 을 받는 것만으로 노드마다 CPU 약 20 % 를 썼습니다(2026-11-12 측정 당시 파이썬 노드 14 개, RTF 0.36).
 
 `clock_throttle` 노드가 `/clock` 을 받아 **50 Hz `/clock_slow`** 로 다시 냅니다. `mission.launch.py` 는 파이썬 노드 전부를 `/clock:=/clock_slow` 로 리맵해서 띄웁니다. TF 발행도 200 → 50 Hz 로 낮췄습니다.
 

@@ -103,7 +103,7 @@ Complex obstacles are what shows robustness, so the layout was kept (a rule-brea
 | **M1** (11-30) | **distance within which the Husky merges person reports: 1.5 → 3.0 m** (`SurvivorTally`) | **full missions 2/2 PASS, exactly 11 reports, 11/11 people within 1 m.** Two people closer than 3 m become one (below; only 2 runs, weak evidence) | **adopted** |
 
 - **Why G2 was reverted**: while following, the body heading differed from the direction of travel by more than 20° in 45-50 % of samples (N1: 1-2 %). Walking at a slant half the time, the camera did not look where the robot was going, and in a full mission a person was missed at 0.63 m because they were outside the field of view. The stall reduction was also 0 s under N3 (DiffDrive), so it was taken as run-to-run noise.
-- **Cost of MPPI**: thousands of "control loop missed its desired rate" warnings per run (10 Hz wall clock; DWB 0). See {doc}`limitations`.
+- **Cost of MPPI**: thousands of "control loop missed its desired rate" warnings per run (8,474-9,868 in the 10 repeat runs of the final setup; 10 Hz wall clock; DWB 0). See {doc}`limitations`.
 - **E1 revisit numbers**: revisit ratio = distance walked over 0.5 m cells already crossed more than 60 s earlier / distance walked (return path included). It dropped a lot for `a1_1` (set4 31 → 22/25 %, common 30/19 → 1/10 %); `a1_2` was higher than baseline in set4 run 2 (27 %) and common run 1 (21 %). The exploration-time gain comes from both speed and fewer revisits and was not split.
 
 ## Full missions with the E1 setup (N1 + custom interfaces + revisit prevention + 0.35 m/s) — 5 sets, 11 people
@@ -148,7 +148,7 @@ Complex obstacles are what shows robustness, so the layout was kept (a rule-brea
 
 - The slip itself is unchanged. What changed is that SLAM now gets scans during the turn and corrects the slip.
 - Full missions: 0 slam_toolbox processing-delay warnings, RTF 0.28 / 0.32 (D1 PASS 0.31). The max SLAM error is higher than the D1 PASS (0.21 / 0.24 m), mostly in set 4 and the common building (sets 1-3: 0.12-0.27 m), and within the range of earlier MPPI full missions (0.21-0.72 m).
-- Nav2 failed to come up at startup in 3 of 5 starts (earlier about 5 in 30). `20261127_085156_set0_s3full_1` failed both starts and ended without a mission, so it was rerun as 1b. Whether this is related to the setting (processing at 2 Hz even when standing) was not checked. Details in `docs/experiments/S3_기준.txt`.
+- Nav2 failed to come up at startup in 3 of 5 starts (earlier about 5 in 30). `20261127_085156_set0_s3full_1` failed both starts and ended without a mission, so it was rerun as 1b. (These counts are as recorded on 11-27; for later figures see {doc}`limitations`.) Whether this is related to the setting (processing at 2 Hz even when standing) was not checked. Details in `docs/experiments/S3_기준.txt`.
 
 ## S4 (11-27, rejected): feed fewer scans to SLAM while standing
 - Why: after S3 the common-building SLAM max error (0.43 / 0.34 m) was above the earlier MPPI median of 0.22 m. S3 processes at 2 Hz even when standing.

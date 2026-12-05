@@ -59,7 +59,7 @@ Why the order matters:
 ## Time and CPU
 
 - Every decision and limit uses **sim time**. With an RTF of 0.3, 900 s of sim time is about 50 minutes real.
-- CHAMP gait needs `/clock` at 1 kHz, but an rclpy node used about 20 % CPU just receiving `/clock` (14 Python nodes, RTF 0.36). So `clock_throttle` produces a 50 Hz `/clock_slow` and all Python nodes remap `/clock:=/clock_slow` ({doc}`coordinates_time`).
+- CHAMP gait needs `/clock` at 1 kHz, but an rclpy node used about 20 % CPU just receiving `/clock` (14 Python nodes and RTF 0.36 when measured on 2026-11-12). So `clock_throttle` produces a 50 Hz `/clock_slow` and all Python nodes remap `/clock:=/clock_slow` ({doc}`coordinates_time`).
 - Exception: the heartbeat timeout (`return_relay`) uses wall-clock time.
 
 ## Differences from the previous architecture

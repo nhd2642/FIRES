@@ -14,7 +14,7 @@ A1 앞 카메라 사람 인식. 2026-11-26 실행에서 저장한 프레임에 �
 | 항목 | 값 |
 | --- | --- |
 | 모델 | YOLOv4-tiny (Darknet, COCO, 사람 = 클래스 0). 2026-11-26 전에는 MobileNet-SSD |
-| 실행 | OpenCV DNN, CPU, 입력 416 × 416 한 장, 약 30 ms |
+| 실행 | OpenCV DNN, CPU, 입력 416 × 416 한 장, 29 ms (한 번 측정) |
 | 주기 | 로봇마다 1 s 에 1 장 (`period`) |
 | 기준 점수 | 0.5 (`conf`) |
 | 모델 파일 | `ws/person_ai_models/yolov4-tiny/` (`yolov4-tiny.cfg`, `yolov4-tiny.weights`, 출처는 그 폴더 `README.md`) |

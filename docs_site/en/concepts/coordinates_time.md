@@ -46,7 +46,7 @@ There are two exceptions:
 
 ### /clock_slow
 
-Gazebo publishes `/clock` every sim step (1 kHz). CHAMP gait control (C++) needs that rate, but an rclpy node used about 20 % CPU just receiving `/clock` (14 Python nodes, RTF 0.36).
+Gazebo publishes `/clock` every sim step (1 kHz). CHAMP gait control (C++) needs that rate, but an rclpy node used about 20 % CPU just receiving `/clock` (14 Python nodes and RTF 0.36 when measured on 2026-11-12).
 
 The `clock_throttle` node republishes `/clock` as a **50 Hz `/clock_slow`**. `mission.launch.py` starts every Python node with `/clock:=/clock_slow`. TF publishing was also reduced from 200 to 50 Hz.
 

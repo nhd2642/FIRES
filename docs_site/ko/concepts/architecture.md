@@ -59,7 +59,7 @@
 ## 시간과 CPU
 
 - 모든 판정·한도는 **시뮬 시간** 기준입니다. RTF 가 0.3 이면 시뮬 900 초 = 실제 약 50 분.
-- CHAMP 보행은 1 kHz `/clock` 이 필요하지만, rclpy 노드는 `/clock` 을 받기만 해도 노드마다 CPU 약 20 % 를 썼습니다(파이썬 노드 14 개, RTF 0.36). 그래서 `clock_throttle` 이 50 Hz `/clock_slow` 를 만들고, 파이썬 노드는 모두 `/clock:=/clock_slow` 로 리맵합니다 ({doc}`coordinates_time`).
+- CHAMP 보행은 1 kHz `/clock` 이 필요하지만, rclpy 노드는 `/clock` 을 받기만 해도 노드마다 CPU 약 20 % 를 썼습니다(2026-11-12 측정 당시 파이썬 노드 14 개, RTF 0.36). 그래서 `clock_throttle` 이 50 Hz `/clock_slow` 를 만들고, 파이썬 노드는 모두 `/clock:=/clock_slow` 로 리맵합니다 ({doc}`coordinates_time`).
 - 예외: 하트비트 끊김 판정(`return_relay`)은 벽시계 기준입니다.
 
 ## 이전 구조와의 차이

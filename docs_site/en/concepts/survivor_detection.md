@@ -14,7 +14,7 @@ Person detection on the A1 front camera: the current model (YOLOv4-tiny) re-run 
 | Item | Value |
 | --- | --- |
 | model | YOLOv4-tiny (Darknet, COCO, person = class 0). MobileNet-SSD before 2026-11-26 |
-| runtime | OpenCV DNN, CPU, one 416 × 416 input, about 30 ms |
+| runtime | OpenCV DNN, CPU, one 416 × 416 input, 29 ms (measured once) |
 | rate | one frame per robot per 1 s (`period`) |
 | threshold | 0.5 (`conf`) |
 | model files | `ws/person_ai_models/yolov4-tiny/` (`yolov4-tiny.cfg`, `yolov4-tiny.weights`; source in that folder's `README.md`) |
