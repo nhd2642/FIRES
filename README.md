@@ -54,6 +54,20 @@ bash src/comm_relay/tools/run_mission.sh
 전체 임무는 시뮬레이션 시간으로 약 15분, 실제 시간으로는 약 50분이 걸립니다(RTF 약 0.3인 PC 기준).
 로그와 요약은 `results/` 아래에 남습니다. 시작하고 몇 분 뒤에 A1 두 대가 모두 움직이는지 확인하는 것이 좋습니다.
 
+### Docker로 빌드와 단위 시험 확인
+
+ROS를 설치하지 않은 환경에서도 Docker만 있으면 빌드와 단위 시험을 확인할 수 있습니다.
+
+```bash
+git clone https://github.com/nhd2642/FIRES.git
+cd FIRES
+docker build -t fires .
+docker run --rm fires
+```
+
+`ros:humble` 이미지에서 패키지를 모두 빌드하고 단위 시험을 돌립니다. 처음에는 패키지를 내려받느라 20분 안팎이 걸릴 수 있습니다.
+Ubuntu 22.04(WSL2)에서 확인했고, 시뮬레이션 전체 임무를 컨테이너 안에서 돌리는 것은 확인하지 않았습니다.
+
 ## 결과
 
 최종 설정으로 같은 임무를 10회 반복했습니다. 임무를 끝내고, 사람 보고가 정확히 11건이며, 11명 모두 1 m 안이고, 로그에 오류(Traceback)가 없어야 성공으로 셌습니다.
