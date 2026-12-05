@@ -49,7 +49,7 @@ GUI=1 bash src/comm_relay/tools/run_mission.sh
 ```
 
 ```{screenshot} start_formation.png
-Gazebo with GUI=1: the Husky at the start and the two A1s behind it (including the small wall in front of a1_1).
+Start formation: the Husky, the two A1s behind it and the small wall between them. A 2D redraw of the recorded final-configuration run (rep_10, start).
 ```
 
 To see map, lidar, camera and path in RViz, open one RViz per robot. Each robot has its own TF on `/<ns>/tf`, so the repository template `tools/vis.rviz` has its `/NS/` replaced by the robot name.

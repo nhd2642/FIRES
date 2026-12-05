@@ -2,6 +2,10 @@
 
 This page takes you from **a fresh Ubuntu 22.04 (including WSL2)** to a machine that can build the simulation. It takes about 20-30 minutes.
 
+:::{tip}
+To check only the build and unit tests without installing ROS, see {doc}`../how_to/docker`.
+:::
+
 :::{note}
 The project was developed and tested on **Windows 11 + WSL2 (Ubuntu 22.04)**. A regular Ubuntu 22.04 PC works with the same steps.
 :::
@@ -106,7 +110,7 @@ If they are missing, download both files from the addresses in that folder's `RE
 
 ## 6. Verify the install
 
-The unit tests check logic without starting ROS, so they finish in under a minute.
+The unit tests check logic without starting ROS, so they finish in a few seconds.
 
 ```bash
 source /opt/ros/humble/setup.bash

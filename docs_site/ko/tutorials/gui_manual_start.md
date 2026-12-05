@@ -80,8 +80,12 @@ ros2 run comm_relay husky_mission --ros-args \
 :::
 ::::
 
-```{screenshot} terminal_start.png
-husky_mission 터미널에 start 를 입력한 직후의 로그 ([MISSION] TRANSIT 세트 1 …).
+시작 요청을 받으면 아래처럼 로그가 이어집니다 (최종 설정 실행 기록에서 발췌. 이 실행은 터미널 입력이 아니라 액션으로 시작했습니다).
+
+```text
+[INFO] [1796082482.399474714] [husky_mission]: Husky 임무 대기: 세트 ['set1', 'set2', 'set3', 'set4', 'common'], 시작 세트 0. 요청: 액션 /husky/run_mission, 서비스 /husky/set_comm·/husky/get_survivors (터미널: start / 0 / 1)
+[WARN] [1796082490.663620076] [husky_mission]: [MISSION] IDLE -> TRANSIT (set1)
+[INFO] [1796082490.718141898] [husky_driver]: Husky 주행 IDLE -> GO
 ```
 
 :::{warning}
@@ -91,7 +95,7 @@ husky_mission 터미널에 start 를 입력한 직후의 로그 ([MISSION] TRANS
 ## Gazebo 화면 둘러보기
 
 ```{screenshot} gazebo_gui.png
-GUI=1 Gazebo 창: 왼쪽 엔티티 트리(husky, a1_1, a1_2, person_*), 가운데 3D 화면, 아래 실시간 비율(RTF).
+GUI=1 Gazebo 창 (2026-12-06, 세트 1 부분 임무): 가운데 3D 화면, 오른쪽에 속성 창과 엔티티 트리, 아래에 실시간 비율(RTF, % 표시).
 ```
 
 - 아래쪽 **RTF**(Real Time Factor)가 0.2~0.4 면 정상입니다. 화면을 켜면 더 느려집니다.

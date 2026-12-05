@@ -52,7 +52,7 @@ After the mission request you get one line every 10 s of sim time. The columns m
 ## Step 3: TRANSIT — driving down the road
 
 ```{screenshot} transit_follow.png
-On the road: the Husky ahead and the two A1s walking in their slots behind and to each side (top-down Gazebo view).
+Driving along the road: the Husky leads and the two A1s follow behind on either side. A 2D redraw of the recorded final-configuration run (rep_10, sim time 300 s).
 ```
 
 Normal looks like:
@@ -68,7 +68,7 @@ It takes about 39 s to reach set 1 and about 49 s between sets (about 19 s befor
 When the Husky is `ARRIVED` and both A1s are in their slots, `phase` changes to `EXPLORE`.
 
 ```{screenshot} explore_rviz.png
-RViz (tools/vis.rviz set up for a1_1): SLAM map, lidar, executor path, person markers, front camera image.
+RViz for a1_1 (2026-12-06, set 1 partial mission): SLAM map, lidar (red), executor path (blue), person marker #1, front camera at the top left.
 ```
 
 Normal looks like:

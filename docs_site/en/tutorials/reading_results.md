@@ -87,6 +87,6 @@ To plot another run, change `MAIN` and `RUNS` at the top of the script to that f
 
 ## 4. Comparing runs
 
-`tools/compare_runs.py`, used to compare runs of the previous architecture (fix stages), expects a different result format. For the current mission structure compare the summary lines of `summary.txt` and `timeline.csv` directly. The cumulative record is in `history/results/runs.csv`.
+`tools/compare_runs.py`, used to compare runs of the previous architecture (fix stages), expects a different result format. For the current mission structure compare the summary lines of `summary.txt` and `timeline.csv` directly.
 
 Every column of every file is listed in {doc}`../reference/results_format`.

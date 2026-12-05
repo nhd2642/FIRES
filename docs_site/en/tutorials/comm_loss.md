@@ -59,7 +59,7 @@ ros2 topic echo /a1_1/return_events
 ```
 
 ```{screenshot} comm_loss_return.png
-RViz right after comm 0: the executor path disappears and the A1 retraces its path back to the explore start (in front of the door).
+After comm 0: the executors are PAUSED and both A1s retrace the path they came along (faint line). A 2D redraw of a recorded comm test run (commcheck2, 2026-11-27, sim time 172 s).
 ```
 
 ## A real example

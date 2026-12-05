@@ -6,7 +6,7 @@
 ```
 
 ```{screenshot} survivor_detect.png
-A1 앞 카메라 영상 위 사람 인식 상자와 점수, 그리고 RViz 의 survivor_markers 표시.
+A1 앞 카메라 사람 인식. 2026-11-26 실행에서 저장한 프레임에 지금 모델(YOLOv4-tiny)을 다시 돌려 상자와 점수를 그렸습니다. 오른쪽은 옆으로 선 사람.
 ```
 
 ## 1. 인식 모델

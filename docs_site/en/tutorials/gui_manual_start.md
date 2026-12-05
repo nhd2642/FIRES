@@ -80,8 +80,12 @@ Type `start`, `0`, `1` in this terminal and press Enter.
 :::
 ::::
 
-```{screenshot} terminal_start.png
-The husky_mission terminal right after typing start ([MISSION] TRANSIT set 1 …).
+Once the start request arrives the log continues like this (excerpt from the recorded final-configuration run, which was started through the action rather than the terminal).
+
+```text
+[INFO] [1796082482.399474714] [husky_mission]: Husky 임무 대기: 세트 ['set1', 'set2', 'set3', 'set4', 'common'], 시작 세트 0. 요청: 액션 /husky/run_mission, 서비스 /husky/set_comm·/husky/get_survivors (터미널: start / 0 / 1)
+[WARN] [1796082490.663620076] [husky_mission]: [MISSION] IDLE -> TRANSIT (set1)
+[INFO] [1796082490.718141898] [husky_driver]: Husky 주행 IDLE -> GO
 ```
 
 :::{warning}
@@ -91,7 +95,7 @@ The husky_mission terminal right after typing start ([MISSION] TRANSIT set 1 …
 ## A tour of the Gazebo window
 
 ```{screenshot} gazebo_gui.png
-The Gazebo window with GUI=1: entity tree on the left (husky, a1_1, a1_2, person_*), 3D view in the middle, real-time factor (RTF) at the bottom.
+The GUI=1 Gazebo window (2026-12-06, set 1 partial mission): 3D view in the middle, component inspector and entity tree on the right, real time factor (RTF, shown as %) at the bottom.
 ```
 
 - An **RTF** (Real Time Factor) of 0.2-0.4 at the bottom is normal. The GUI makes it slower.

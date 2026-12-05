@@ -2,6 +2,10 @@
 
 이 페이지는 **빈 Ubuntu 22.04 (WSL2 포함)** 에서 시뮬레이션을 빌드할 수 있는 상태까지 안내합니다. 약 20~30 분 걸립니다.
 
+:::{tip}
+ROS 를 설치하지 않고 빌드와 단위 시험만 확인하려면 {doc}`../how_to/docker` 를 보세요.
+:::
+
 :::{note}
 이 프로젝트는 **Windows 11 + WSL2 (Ubuntu 22.04)** 에서 개발·시험했습니다. 일반 Ubuntu 22.04 PC 에서도 같은 순서로 됩니다.
 :::
@@ -106,7 +110,7 @@ ls ~/ros2_hw/ws/person_ai_models/yolov4-tiny/
 
 ## 6. 설치 확인
 
-단위 시험은 ROS 를 띄우지 않고 로직만 시험하므로 1 분 안에 끝납니다.
+단위 시험은 ROS 를 띄우지 않고 로직만 시험하므로 몇 초면 끝납니다.
 
 ```bash
 source /opt/ros/humble/setup.bash

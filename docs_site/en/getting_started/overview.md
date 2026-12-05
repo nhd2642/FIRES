@@ -5,7 +5,7 @@ This page gives a newcomer **the whole picture in 5 minutes**. The details live 
 ## At a glance
 
 ```{screenshot} world_overview.png
-Top-down Gazebo view of the whole world: the road, the building pairs of sets 1-3, the common building at the east end, and the start formation (Husky + two A1s).
+Gazebo fixed camera: the set 3 and 4 buildings and the common building to the east; the orange robot at the bottom centre is an A1 (partial run, 2026-11-30).
 ```
 
 | Item | Details |

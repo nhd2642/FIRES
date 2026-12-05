@@ -6,7 +6,7 @@
 ```
 
 ```{screenshot} survivor_detect.png
-Detection box and score over an A1 front camera image, plus the survivor_markers in RViz.
+Person detection on the A1 front camera: the current model (YOLOv4-tiny) re-run on frames saved during a 2026-11-26 run, with its boxes and scores. On the right, a person standing side-on.
 ```
 
 ## 1. The model

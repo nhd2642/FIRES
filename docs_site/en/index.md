@@ -1,18 +1,6 @@
 # Disaster Exploration Sim Docs
 
-```{raw} html
-<div class="hero">
-  <span class="hero-tag">MISSION V2 · ROS 2 HUMBLE · GAZEBO SIM</span>
-  <h1>Two A1s + a Husky exploring a disaster site</h1>
-  <p>A Husky drives down a road past a series of building sets. Two Unitree A1 quadrupeds follow it, then each walks into
-  its own building, builds a SLAM map, finds people and reports them back to the Husky.</p>
-  <p>These docs cover everything from installation and running a mission to how it works inside, node and topic reference, and test results.</p>
-</div>
-```
-
-![Mission layout](../images/mission_layout.png)
-
-## What is this project?
+This is the unified documentation for the disaster exploration simulation: tutorials, concepts, how-to guides, reference, service design and test results.
 
 Three robots work as **one team** in a disaster site built on [Gazebo Sim](https://gazebosim.org/).
 
@@ -22,60 +10,33 @@ Three robots work as **one team** in a disaster site built on [Gazebo Sim](https
 
 A full mission (4 sets + a common building, 11 people) takes about 880-1,130 s of sim time, roughly 50 minutes of real time. In 10 repeat runs of the final setup, **9 succeeded, 109 of 110 people were found within 1 m, with 0 falls** ({doc}`results/test_results`).
 
-## Find your way
+![Mission layout](../images/mission_layout.png)
 
-::::{grid} 1 2 2 3
-:gutter: 3
+## How to use this site
 
-:::{grid-item-card} 🚀 Getting Started
-:link: getting_started/overview
-:link-type: doc
+- {doc}`tutorials/index` walk you from installation to your first mission and its results.
+- {doc}`concepts/index` explain why it is designed this way and how it works inside.
+- {doc}`how_to/index` answer "how do I do X?".
+- {doc}`reference/index` lists packages, nodes, topics, interfaces and file formats.
+- {doc}`service/deployment` describes the proposed survivor search service and a real deployment.
+- {doc}`results/index` has repeat-run numbers, known limits and the development history.
+- {doc}`contributing/docs_guide` shows how to edit and build this site.
 
-Overview, install, build and your first mission in about 30 minutes.
-:::
+## Table of contents
 
-:::{grid-item-card} 🧭 Service design
-:link: service/deployment
-:link-type: doc
+```{toctree}
+:maxdepth: 2
+:includehidden:
+:titlesonly:
 
-The proposed survivor search service: users, operating procedure, and for each element what the simulation uses and what a real deployment needs.
-:::
-
-:::{grid-item-card} 📘 Tutorials
-:link: tutorials/index
-:link-type: doc
-
-Run a mission, start it by hand with the GUI, test a comm loss, run one set, read results, change the world.
-:::
-
-:::{grid-item-card} 🛠️ How-To Guides
-:link: how_to/index
-:link-type: doc
-
-Unit tests, teleop, diagnostic tools, gait measurement, parameter tuning, troubleshooting.
-:::
-
-:::{grid-item-card} 🧠 Concepts
-:link: concepts/index
-:link-type: doc
-
-Architecture, the mission state machine, layout rules, and how following, exploration, terrain, person detection and comm return work.
-:::
-
-:::{grid-item-card} 📚 Reference
-:link: reference/index
-:link-type: doc
-
-Packages, per-node topics and parameters, the topic list, script options, mission.yaml, result file formats.
-:::
-
-:::{grid-item-card} 📊 Results & Limits
-:link: results/test_results
-:link-type: doc
-
-Numbers and plots from passing runs, causes found and fixed, known limits, the previous architecture.
-:::
-::::
+tutorials/index
+concepts/index
+how_to/index
+reference/index
+Service design <service/deployment>
+results/index
+contributing/docs_guide
+```
 
 ## New here? Read in this order
 
@@ -84,71 +45,3 @@ Numbers and plots from passing runs, causes found and fixed, known limits, the p
 3. {doc}`getting_started/installation` → {doc}`getting_started/quickstart` — install and run one mission
 4. {doc}`tutorials/reading_results` — how to read a result folder
 5. {doc}`concepts/architecture` — how the nodes and topics connect
-
-```{toctree}
-:hidden:
-:caption: Service
-:maxdepth: 2
-
-service/deployment
-```
-
-```{toctree}
-:hidden:
-:caption: Getting Started
-:maxdepth: 2
-
-getting_started/overview
-getting_started/installation
-getting_started/quickstart
-```
-
-```{toctree}
-:hidden:
-:caption: Tutorials
-:maxdepth: 2
-
-tutorials/index
-```
-
-```{toctree}
-:hidden:
-:caption: How-To Guides
-:maxdepth: 2
-
-how_to/index
-```
-
-```{toctree}
-:hidden:
-:caption: Concepts
-:maxdepth: 2
-
-concepts/index
-```
-
-```{toctree}
-:hidden:
-:caption: Reference
-:maxdepth: 2
-
-reference/index
-```
-
-```{toctree}
-:hidden:
-:caption: Results & Limits
-:maxdepth: 2
-
-results/test_results
-results/limitations
-results/history
-```
-
-```{toctree}
-:hidden:
-:caption: Contributing
-:maxdepth: 1
-
-contributing/docs_guide
-```

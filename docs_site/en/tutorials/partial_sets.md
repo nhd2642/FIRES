@@ -30,7 +30,7 @@ SETS=1 bash src/comm_relay/tools/run_mission.sh 4
 The result folder name ends in `..._set4`. In the common building both A1s split **one shared zone** (14 × 12 m), which makes it a good place to see them cooperate.
 
 ```{screenshot} common_building.png
-Exploring the common building: the two A1s split north and south and head for different frontiers.
+Common building: the two A1s split north and south. A 2D redraw of the recorded final-configuration run (rep_10, sim time 760 s).
 ```
 
 ## Time limit

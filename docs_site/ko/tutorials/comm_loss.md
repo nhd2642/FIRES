@@ -59,7 +59,7 @@ ros2 topic echo /a1_1/return_events
 ```
 
 ```{screenshot} comm_loss_return.png
-통신 0 직후 RViz: 실행기 경로가 사라지고 A1 이 지나온 길을 되짚어 탐색 시작 위치(문 앞)로 돌아오는 모습.
+통신 0 뒤: 실행기는 PAUSED, 두 A1 이 지나온 길(옅은 선)을 되짚어 돌아옵니다. 통신 시험 실행 기록(commcheck2, 2026-11-27, 시뮬 172 s)을 2D 로 다시 그린 화면.
 ```
 
 ## 실제 결과 예

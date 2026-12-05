@@ -1,6 +1,6 @@
 # Run the Unit Tests
 
-Decision logic lives in separate modules so it can be tested without ROS. Always run these before starting the sim (under a minute).
+Decision logic lives in separate modules so it can be tested without ROS. Always run these before starting the sim (a few seconds).
 
 ## Run
 

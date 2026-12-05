@@ -67,5 +67,5 @@
 임무 v2 (2026-11-12~) 이전에는 건물 한 채, Husky 고정, 구역 경계 y = 0 고정 구조였습니다. 그때의 노드 `husky_comm_switch`, `husky_zone_planner`, `husky_survivor_board` 는 `husky_mission` 하나로 합쳐졌고, `los_checker`, `zones.py`, `comm_zones.yaml` 은 `/mission/state` 의 구역 사각형으로 바뀌었습니다. 이전 구조의 그림과 기록은 {doc}`../results/history`.
 
 ```{screenshot} rqt_graph_v2.png
-임무 실행 중 rqt_graph (Nodes/Topics (active), 네임스페이스 a1_1 만 펼친 상태).
+세트 4 부분 임무에서 두 A1 이 탐색 중일 때의 rqt_graph (팀 노드 15 개와 그 사이 토픽, 2026-11-30). service 는 rqt_graph 에 나오지 않습니다.
 ```

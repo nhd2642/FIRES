@@ -77,7 +77,7 @@ docs_site/
 
 ## Adding screenshots
 
-Hatched **"Screenshot needed"** boxes appear throughout the docs. Save a PNG under the file name shown in the box and rebuild; the picture replaces the box.
+Screen pictures are added with the `screenshot` directive. While a file is missing it shows a dashed **"Screenshot needed"** box; save a PNG under the file name in the box and rebuild, and the picture replaces it.
 
 ```bash
 cp ~/Pictures/world.png ~/ros2_hw/docs_site/images/screenshots/world_overview.png
@@ -127,14 +127,7 @@ A callout (note, tip, warning, important)
 
 ## Colors and style
 
-| Name | Color | Used for |
-| --- | --- | --- |
-| Denim 950 | `#0E1014` | sidebar header, hero |
-| Denim 800 | `#1F242B` | diagram nodes, table headers, code blocks |
-| Denim 600 | `#3A4250` | secondary nodes, borders |
-| Knit red | `#C8102E` | **the only accent**: links, heading rules, active menu, main flows |
-| Knit deep | `#8F0B20` | link hover, emphasized nodes |
-| Paper | `#FAFAF8` | page background |
+The theme is the stock Read the Docs look; `shared/_static/css/custom.css` only adds MoveIt-like blue links (`#0b5cf5`) and a dark grey sidebar.
 
 Plot colors are fixed per entity: `a1_1` = red `#C8102E`, `a1_2` = denim blue `#4C6A92`, Husky = dark grey `#2A3038`, dashed. In color-vision-deficiency simulation every pair is separated by at least ΔE 12.
 

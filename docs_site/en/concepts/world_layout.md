@@ -18,7 +18,7 @@
 Inside the buildings are rooms and partitions, boxes and pillars (at least 0.7 m tall).
 
 ```{screenshot} ramp.png
-An A1 crossing the ramp (8° hump, full room width) in the set 1 south building.
+a1_2 crossing back over the ramp (grey band, 8° hump, full room width) in the set 3 north building. A 2D redraw of the recorded final-configuration run (rep_10, sim time 352 s).
 ```
 
 ## make_world.py is the only source

@@ -67,5 +67,5 @@ Why the order matters:
 Before mission v2 (2026-11-12 on), there was one building, a stationary Husky, and a fixed zone boundary at y = 0. The old nodes `husky_comm_switch`, `husky_zone_planner` and `husky_survivor_board` were merged into `husky_mission`, and `los_checker`, `zones.py` and `comm_zones.yaml` were replaced by the zone rectangles in `/mission/state`. Old diagrams and records are in {doc}`../results/history`.
 
 ```{screenshot} rqt_graph_v2.png
-rqt_graph during a mission (Nodes/Topics (active), only the a1_1 namespace expanded).
+rqt_graph while both A1s were exploring in a set 4 partial mission (our 15 nodes and the topics between them, 2026-11-30). Services do not appear in rqt_graph.
 ```

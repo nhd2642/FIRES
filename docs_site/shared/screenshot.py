@@ -26,7 +26,7 @@ class Screenshot(SphinxDirective):
             self.env.note_dependency(path)
             docdir = os.path.dirname(self.env.doc2path(self.env.docname))
             fig = nodes.figure(align='center')
-            fig += nodes.image(uri=os.path.relpath(path, docdir), alt=caption or name)
+            fig += nodes.image(uri=os.path.relpath(path, docdir), alt=caption or name, width='100%')  # width 가 있으면 누를 때 원본이 열림
             if caption:
                 fig += nodes.caption(text=caption)
             return [fig]

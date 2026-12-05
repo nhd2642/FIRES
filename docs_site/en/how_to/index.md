@@ -5,6 +5,7 @@ How-To guides are short pages on **how to get one specific thing done**. Backgro
 | Guide | Use it when |
 | --- | --- |
 | {doc}`run_unit_tests` | you changed code and want to check the logic before starting the sim |
+| {doc}`docker` | you want to check just the build and unit tests on a machine without ROS |
 | {doc}`teleop` | you want to drive an A1 from the keyboard |
 | {doc}`diagnostics` | SLAM, Nav2, lidar or terrain looks wrong and you want to find out why |
 | {doc}`measure_gait` | you changed the gait config and want to measure speed response and tilt |
@@ -16,6 +17,7 @@ How-To guides are short pages on **how to get one specific thing done**. Backgro
 :maxdepth: 1
 
 run_unit_tests
+docker
 teleop
 diagnostics
 measure_gait

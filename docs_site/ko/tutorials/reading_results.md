@@ -83,6 +83,6 @@ Husky 가 받은 사람 보고 수. 세트마다 2 명, 공동 건물에서 3 �
 
 ## 4. 여러 실행 비교
 
-이전 구조(fix 단계) 실행을 비교하던 `tools/compare_runs.py` 는 지금 임무 구조의 결과 형식과 다릅니다. 지금 구조에서는 `summary.txt` 의 요약 줄과 `timeline.csv` 를 직접 비교합니다. 누적 기록은 `history/results/runs.csv` 에 있습니다.
+이전 구조(fix 단계) 실행을 비교하던 `tools/compare_runs.py` 는 지금 임무 구조의 결과 형식과 다릅니다. 지금 구조에서는 `summary.txt` 의 요약 줄과 `timeline.csv` 를 직접 비교합니다.
 
 파일 형식의 모든 칸은 {doc}`../reference/results_format` 에 정리되어 있습니다.

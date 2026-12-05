@@ -49,7 +49,7 @@ GUI=1 bash src/comm_relay/tools/run_mission.sh
 ```
 
 ```{screenshot} start_formation.png
-GUI=1 로 띄운 Gazebo 화면: 출발점의 Husky 와 그 뒤 A1 두 대 (a1_1 앞 작은 벽 포함).
+출발 대형: Husky 와 그 뒤의 A1 두 대, 사이의 작은 벽. 최종 설정 실행 기록(rep_10, 시작 시점)을 2D 로 다시 그린 화면.
 ```
 
 RViz 로 지도·라이다·카메라·경로를 보려면 로봇마다 RViz 를 하나씩 띄웁니다. 로봇마다 TF 가 `/<ns>/tf` 로 따로 있어서, 저장소의 템플릿 `tools/vis.rviz` 의 `/NS/` 를 로봇 이름으로 바꿔 씁니다.

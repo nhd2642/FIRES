@@ -38,7 +38,7 @@ html_theme_options = {
     'prev_next_buttons_location': 'both',
 }
 html_show_sourcelink = False
-pygments_style = 'monokai'
+pygments_style = 'default'
 
 # 다이어그램: 빌드할 때 Graphviz(dot)가 SVG 로 그림. 두 언어가 같은 원본을 쓰도록 라벨은 영어.
 graphviz_output_format = 'svg'
