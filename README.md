@@ -111,6 +111,8 @@ results/               예시 실행 기록
 tools/                 분석 도구
 ```
 
+배포된 문서 사이트: https://nhd2642.github.io/FIRES/ (한국어·영어)
+
 문서 사이트는 아래처럼 빌드해서 `docs_site/_build/html/index.html` 을 열면 됩니다.
 
 ```bash
