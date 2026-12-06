@@ -1,0 +1,23 @@
+{
+  "checks": {
+    "path_and_domain_discovered_without_parent_ros_environment": true,
+    "first_run_installed_offline_dependencies": true,
+    "web_served_without_manual_source": true,
+    "selected_domain_matches_backend": true,
+    "robot_mission_process_remains_alive": true,
+    "occupied_port_refused_without_terminating_server": true,
+    "ready_url_printed": true,
+    "owned_backend_port_closed": true,
+    "robot_process_preserved_after_exit": true
+  },
+  "detected_domain": 71,
+  "live_ros_connected": false,
+  "launcher_exit": 130,
+  "passed": true,
+  "unit_tests": "15 passed, 1 deprecation warning",
+  "target_computer_tested": false,
+  "browser_auto_open_integration_tested": false,
+  "browser_command_unit_tested": true,
+  "integration_browser_option": "--no-browser",
+  "platform": "Ubuntu 22.04 / WSL Ubuntu, x86_64, Python 3.10, ROS2 Humble"
+}

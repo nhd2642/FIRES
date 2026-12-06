@@ -1,0 +1,20 @@
+{
+  "simulator_pids_before": [],
+  "checks": {
+    "standalone_backend_and_existing_action_discovered": true,
+    "prebuilt_frontend_served_without_node": true,
+    "websocket_allowed_at_selected_local_port": true,
+    "all_three_latched_ros_maps_received": true,
+    "stale_ros_clock_blocks_mission_start": true,
+    "invalid_control_rejected_without_robot_command": true,
+    "no_simulator_started_or_stopped": true
+  },
+  "live_ros_connected": false,
+  "phase": "DONE",
+  "simulator_pids_after": [],
+  "passed": true,
+  "backend_stopped_after_validation": true,
+  "offline_install_succeeded": true,
+  "platform": "Ubuntu 22.04 / WSL Ubuntu, Python 3.10, x86_64",
+  "target_computer_tested": false
+}

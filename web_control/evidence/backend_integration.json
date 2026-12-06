@@ -1,0 +1,334 @@
+{
+  "start_source": "실제 웹 임무 시작 버튼",
+  "checks": {
+    "browser_start_action_accepted": true,
+    "ground_truth_not_subscribed": true,
+    "live_motion_received": true,
+    "duplicate_start_rejected": true,
+    "all_real_map_pngs": true,
+    "both_real_camera_jpegs": true,
+    "comm_loss_reaches_ros": true,
+    "comm_recovery_reaches_ros": true,
+    "cancel_actual_action_result": true,
+    "survivor_service_actual_response": true,
+    "ws_multiple_live_frames": true,
+    "ws_reconnect_snapshot": true
+  },
+  "topic_bindings": [
+    {
+      "topic": "/clock_slow",
+      "type": "rosgraph_msgs/msg/Clock",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 5
+    },
+    {
+      "topic": "/mission/state",
+      "type": "mission_interfaces/msg/MissionState",
+      "reliability": "RELIABLE",
+      "durability": "TRANSIENT_LOCAL",
+      "stale_after_s": 8
+    },
+    {
+      "topic": "/husky/pose",
+      "type": "geometry_msgs/msg/PoseStamped",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 5
+    },
+    {
+      "topic": "/husky/survivors",
+      "type": "mission_interfaces/msg/SurvivorList",
+      "reliability": "RELIABLE",
+      "durability": "TRANSIENT_LOCAL",
+      "stale_after_s": 30
+    },
+    {
+      "topic": "/husky/survivor_report",
+      "type": "mission_interfaces/msg/SurvivorReport",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 5
+    },
+    {
+      "topic": "/shared_map",
+      "type": "nav_msgs/msg/OccupancyGrid",
+      "reliability": "RELIABLE",
+      "durability": "TRANSIENT_LOCAL",
+      "stale_after_s": 30
+    },
+    {
+      "topic": "/frontier_candidates",
+      "type": "geometry_msgs/msg/PoseArray",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 30
+    },
+    {
+      "topic": "/frontier_candidates_comm",
+      "type": "geometry_msgs/msg/PoseArray",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 30
+    },
+    {
+      "topic": "/husky/imu",
+      "type": "sensor_msgs/msg/Imu",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 5
+    },
+    {
+      "topic": "/rosout",
+      "type": "rcl_interfaces/msg/Log",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 5
+    },
+    {
+      "topic": "/a1_1/map",
+      "type": "nav_msgs/msg/OccupancyGrid",
+      "reliability": "RELIABLE",
+      "durability": "TRANSIENT_LOCAL",
+      "stale_after_s": 30
+    },
+    {
+      "topic": "/a1_1/pose_shared",
+      "type": "geometry_msgs/msg/PoseStamped",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 5
+    },
+    {
+      "topic": "/a1_1/map_anchor",
+      "type": "geometry_msgs/msg/Pose2D",
+      "reliability": "RELIABLE",
+      "durability": "TRANSIENT_LOCAL",
+      "stale_after_s": 30
+    },
+    {
+      "topic": "/a1_1/front_camera/image_raw",
+      "type": "sensor_msgs/msg/Image",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 5
+    },
+    {
+      "topic": "/a1_1/imu/data",
+      "type": "sensor_msgs/msg/Imu",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 5
+    },
+    {
+      "topic": "/a1_1/comm_status",
+      "type": "std_msgs/msg/Bool",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 2.5
+    },
+    {
+      "topic": "/a1_1/comm_mode",
+      "type": "std_msgs/msg/String",
+      "reliability": "RELIABLE",
+      "durability": "TRANSIENT_LOCAL",
+      "stale_after_s": 8
+    },
+    {
+      "topic": "/a1_1/nav_executor/state",
+      "type": "std_msgs/msg/String",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 8
+    },
+    {
+      "topic": "/a1_1/nav_executor/events",
+      "type": "std_msgs/msg/String",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 5
+    },
+    {
+      "topic": "/a1_1/nav_executor/path",
+      "type": "nav_msgs/msg/Path",
+      "reliability": "RELIABLE",
+      "durability": "TRANSIENT_LOCAL",
+      "stale_after_s": 30
+    },
+    {
+      "topic": "/a1_1/exploration_goal",
+      "type": "geometry_msgs/msg/PoseStamped",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 30
+    },
+    {
+      "topic": "/a1_2/map",
+      "type": "nav_msgs/msg/OccupancyGrid",
+      "reliability": "RELIABLE",
+      "durability": "TRANSIENT_LOCAL",
+      "stale_after_s": 30
+    },
+    {
+      "topic": "/a1_2/pose_shared",
+      "type": "geometry_msgs/msg/PoseStamped",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 5
+    },
+    {
+      "topic": "/a1_2/map_anchor",
+      "type": "geometry_msgs/msg/Pose2D",
+      "reliability": "RELIABLE",
+      "durability": "TRANSIENT_LOCAL",
+      "stale_after_s": 30
+    },
+    {
+      "topic": "/a1_2/front_camera/image_raw",
+      "type": "sensor_msgs/msg/Image",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 5
+    },
+    {
+      "topic": "/a1_2/imu/data",
+      "type": "sensor_msgs/msg/Imu",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 5
+    },
+    {
+      "topic": "/a1_2/comm_status",
+      "type": "std_msgs/msg/Bool",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 2.5
+    },
+    {
+      "topic": "/a1_2/comm_mode",
+      "type": "std_msgs/msg/String",
+      "reliability": "RELIABLE",
+      "durability": "TRANSIENT_LOCAL",
+      "stale_after_s": 8
+    },
+    {
+      "topic": "/a1_2/nav_executor/state",
+      "type": "std_msgs/msg/String",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 8
+    },
+    {
+      "topic": "/a1_2/nav_executor/events",
+      "type": "std_msgs/msg/String",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 5
+    },
+    {
+      "topic": "/a1_2/nav_executor/path",
+      "type": "nav_msgs/msg/Path",
+      "reliability": "RELIABLE",
+      "durability": "TRANSIENT_LOCAL",
+      "stale_after_s": 30
+    },
+    {
+      "topic": "/a1_2/exploration_goal",
+      "type": "geometry_msgs/msg/PoseStamped",
+      "reliability": "BEST_EFFORT",
+      "durability": "VOLATILE",
+      "stale_after_s": 30
+    }
+  ],
+  "husky_x_before": 5.2798749999972685,
+  "husky_x_after": 5.692374999997153,
+  "comm_off": {
+    "success": true,
+    "message": "통신 끔"
+  },
+  "comm_on": {
+    "success": true,
+    "message": "통신 켬"
+  },
+  "cancel_ack": {
+    "accepted": true,
+    "return_code": 0,
+    "goals_canceling": [
+      {
+        "goal_id": {
+          "uuid": [
+            19,
+            171,
+            69,
+            77,
+            33,
+            121,
+            75,
+            190,
+            131,
+            41,
+            216,
+            162,
+            64,
+            103,
+            95,
+            150
+          ]
+        },
+        "stamp": {
+          "sec": 35,
+          "nanosec": 936000000
+        }
+      }
+    ]
+  },
+  "action_result": {
+    "status": "canceled",
+    "feedback": {
+      "state": {
+        "phase": "DONE",
+        "set_index": 0,
+        "set_name": "set1",
+        "zones": [],
+        "comm": true
+      },
+      "found": 0,
+      "expected": 2
+    },
+    "result": {
+      "success": false,
+      "message": "취소로 중단",
+      "survivors": {
+        "header": {
+          "stamp": {
+            "sec": 71,
+            "nanosec": 416000000
+          },
+          "frame_id": "world"
+        },
+        "people": []
+      },
+      "found": 0,
+      "expected": 0,
+      "duration": 35.47999954223633
+    },
+    "goal_id": "13ab454d21794bbe8329d8a240675f96",
+    "ros_status": 5
+  },
+  "survivor_service": {
+    "success": true,
+    "message": "set1: 0 명 확인 (설정 2 명)",
+    "survivors": {
+      "header": {
+        "stamp": {
+          "sec": 71,
+          "nanosec": 436000000
+        },
+        "frame_id": "world"
+      },
+      "people": []
+    },
+    "expected": 2
+  },
+  "passed": true
+}

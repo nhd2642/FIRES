@@ -1,0 +1,334 @@
+{
+  "checks": {
+    "real_ros_reconnected": true,
+    "idle_ready": true,
+    "old_action_cleared": true,
+    "three_maps_after_backend_restart": true,
+    "two_cameras_after_backend_restart": true,
+    "websocket_after_backend_restart": true
+  },
+  "snapshot": {
+    "type": "snapshot",
+    "protocol": 1,
+    "server_time": 1796019782.4254918,
+    "session": "a15b19b0b6194734953ef6f3cb0c2fe5",
+    "ros_connected": true,
+    "topics": {
+      "/a1_1/imu/data": {
+        "data": {
+          "roll_deg": -0.0007077604910064419,
+          "pitch_deg": -0.14649383494938886,
+          "yaw_deg": 0.0035301942286443083
+        },
+        "seq": 5775,
+        "age_s": 0.025,
+        "stale": false
+      },
+      "/a1_2/imu/data": {
+        "data": {
+          "roll_deg": -0.011199369243317997,
+          "pitch_deg": 0.010856385533178465,
+          "yaw_deg": -0.26981991067092476
+        },
+        "seq": 5776,
+        "age_s": 0.025,
+        "stale": false
+      },
+      "/clock_slow": {
+        "data": {
+          "seconds": 113.101
+        },
+        "seq": 5778,
+        "age_s": 0.022,
+        "stale": false
+      },
+      "/husky/imu": {
+        "data": {
+          "roll_deg": -5.14052880853461e-09,
+          "pitch_deg": -1.2977597577693204e-09,
+          "yaw_deg": 2.9115479865214126e-15
+        },
+        "seq": 5777,
+        "age_s": 0.024,
+        "stale": false
+      },
+      "/husky/pose": {
+        "data": {
+          "header": {
+            "stamp": {
+              "sec": 113,
+              "nanosec": 77000000
+            },
+            "frame_id": "world"
+          },
+          "pose": {
+            "position": {
+              "x": 6.420914629311228e-17,
+              "y": 9.518245212842427e-34,
+              "z": 0.0
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 2.540806402375218e-17,
+              "w": 1.0
+            }
+          }
+        },
+        "seq": 5768,
+        "age_s": 0.091,
+        "stale": false
+      },
+      "/a1_1/map": {
+        "data": {
+          "width": 127,
+          "height": 256,
+          "resolution": 0.05000000074505806,
+          "origin": {
+            "x": -0.00023857341022489117,
+            "y": -5.609065721810814,
+            "yaw": 0.0
+          },
+          "frame": "map",
+          "version": 5201
+        },
+        "seq": 5202,
+        "age_s": 4.686,
+        "stale": false
+      },
+      "/a1_2/map": {
+        "data": {
+          "width": 163,
+          "height": 190,
+          "resolution": 0.05000000074505806,
+          "origin": {
+            "x": -0.038474323403971805,
+            "y": -3.763463089701215,
+            "yaw": 0.0
+          },
+          "frame": "map",
+          "version": 1136
+        },
+        "seq": 5190,
+        "age_s": 4.737,
+        "stale": false
+      },
+      "/mission/state": {
+        "data": {
+          "phase": "IDLE",
+          "set_index": 0,
+          "set_name": "set1",
+          "zones": [],
+          "comm": true
+        },
+        "seq": 5741,
+        "age_s": 0.35,
+        "stale": false
+      },
+      "/shared_map": {
+        "data": {
+          "width": 165,
+          "height": 261,
+          "resolution": 0.05000000074505806,
+          "origin": {
+            "x": -2.45,
+            "y": -6.45,
+            "yaw": 0.0
+          },
+          "frame": "shared_map",
+          "version": 1389
+        },
+        "seq": 5744,
+        "age_s": 0.34,
+        "stale": false
+      },
+      "/a1_2/map_anchor": {
+        "data": {
+          "x": -2.4,
+          "y": 0.8,
+          "theta": 0.0
+        },
+        "seq": 242,
+        "age_s": 41.745,
+        "stale": true
+      },
+      "/a1_1/map_anchor": {
+        "data": {
+          "x": -2.4,
+          "y": -0.8,
+          "theta": 0.0
+        },
+        "seq": 243,
+        "age_s": 41.742,
+        "stale": true
+      },
+      "/a1_1/comm_mode": {
+        "data": {
+          "data": "NORMAL"
+        },
+        "seq": 5457,
+        "age_s": 2.81,
+        "stale": false
+      },
+      "/a1_2/comm_mode": {
+        "data": {
+          "data": "NORMAL"
+        },
+        "seq": 5460,
+        "age_s": 2.81,
+        "stale": false
+      },
+      "/a1_1/pose_shared": {
+        "data": {
+          "header": {
+            "stamp": {
+              "sec": 113,
+              "nanosec": 101000000
+            },
+            "frame_id": "shared_map"
+          },
+          "pose": {
+            "position": {
+              "x": -2.4,
+              "y": -0.79,
+              "z": 0.0
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": 3.081361527091704e-05,
+              "w": 0.9999999995252605
+            }
+          }
+        },
+        "seq": 5779,
+        "age_s": 0.022,
+        "stale": false
+      },
+      "/a1_2/pose_shared": {
+        "data": {
+          "header": {
+            "stamp": {
+              "sec": 113,
+              "nanosec": 101000000
+            },
+            "frame_id": "shared_map"
+          },
+          "pose": {
+            "position": {
+              "x": -2.4033333333333333,
+              "y": 0.8066666666666666,
+              "z": 0.0
+            },
+            "orientation": {
+              "x": 0.0,
+              "y": 0.0,
+              "z": -0.0023546047280736965,
+              "w": 0.999997227914445
+            }
+          }
+        },
+        "seq": 5780,
+        "age_s": 0.021,
+        "stale": false
+      },
+      "/frontier_candidates": {
+        "data": {
+          "frame": "shared_map",
+          "points": []
+        },
+        "seq": 5378,
+        "age_s": 3.366,
+        "stale": false
+      },
+      "/a1_1/comm_status": {
+        "data": {
+          "data": true
+        },
+        "seq": 5738,
+        "age_s": 0.351,
+        "stale": false
+      },
+      "/a1_2/comm_status": {
+        "data": {
+          "data": true
+        },
+        "seq": 5740,
+        "age_s": 0.351,
+        "stale": false
+      },
+      "/a1_1/nav_executor/state": {
+        "data": {
+          "data": "IDLE"
+        },
+        "seq": 5742,
+        "age_s": 0.349,
+        "stale": false
+      },
+      "/frontier_candidates_comm": {
+        "data": {
+          "frame": "shared_map",
+          "points": []
+        },
+        "seq": 5379,
+        "age_s": 3.366,
+        "stale": false
+      },
+      "/a1_2/nav_executor/state": {
+        "data": {
+          "data": "IDLE"
+        },
+        "seq": 5743,
+        "age_s": 0.344,
+        "stale": false
+      },
+      "/a1_1/front_camera/image_raw": {
+        "data": {
+          "width": 640,
+          "height": 480,
+          "encoding": "rgb8",
+          "version": 5389
+        },
+        "seq": 5390,
+        "age_s": 3.331,
+        "stale": false
+      },
+      "/a1_2/front_camera/image_raw": {
+        "data": {
+          "width": 640,
+          "height": 480,
+          "encoding": "rgb8",
+          "version": 4847
+        },
+        "seq": 4848,
+        "age_s": 7.31,
+        "stale": false
+      }
+    },
+    "readiness": {
+      "run_mission": true,
+      "set_comm": true,
+      "get_survivors": true,
+      "ros_thread_alive": true,
+      "ros_domain_id": "71"
+    },
+    "action": null,
+    "events": [
+      {
+        "id": 1,
+        "time": 1796019737.8905206,
+        "level": "info",
+        "source": "관제",
+        "message": "ROS 관제 연결을 시작했습니다. Domain 71"
+      },
+      {
+        "id": 234,
+        "time": 1796019740.650348,
+        "level": "info",
+        "source": "임무",
+        "message": "IDLE / set1 / 통신 연결"
+      }
+    ],
+    "reports": []
+  }
+}

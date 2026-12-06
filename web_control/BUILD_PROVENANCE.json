@@ -1,0 +1,15 @@
+{
+  "node": "v22.23.5",
+  "npm": "10.9.9",
+  "repository": "https://github.com/nhd2642/FIRES.git",
+  "base_commit": "4e685f6d908d68e85bed23efcaf2eb27e2e02b18",
+  "branch": "feature/web-control",
+  "web_code_committed": false,
+  "commands": [
+    "npm ci",
+    "npm run build"
+  ],
+  "asset": "assets/index-D4UVAicG.js",
+  "sha256": "a552fe76d49db82040f144d90b83140e7ddb61195d51f4d6b51091ddae95fccb",
+  "rebuilt_asset_matches_delivered_package": true
+}

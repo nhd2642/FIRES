@@ -1,0 +1,8 @@
+{
+  "ros_connected": false,
+  "start_status": 503,
+  "camera_stale": {
+    "/a1_1/front_camera/image_raw": true,
+    "/a1_2/front_camera/image_raw": true
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "RunMission_Goal": {
+    "num_sets": "uint32"
+  },
+  "RunMission_Result": {
+    "success": "boolean",
+    "message": "string",
+    "survivors": "mission_interfaces/SurvivorList",
+    "found": "uint32",
+    "expected": "uint32",
+    "duration": "float"
+  },
+  "RunMission_Feedback": {
+    "state": "mission_interfaces/MissionState",
+    "found": "uint32",
+    "expected": "uint32"
+  },
+  "MissionState": {
+    "phase": "string",
+    "set_index": "int32",
+    "set_name": "string",
+    "zones": "sequence<mission_interfaces/Zone>",
+    "comm": "boolean"
+  },
+  "SurvivorList": {
+    "header": "std_msgs/Header",
+    "people": "sequence<geometry_msgs/Point>"
+  },
+  "SurvivorReport": {
+    "header": "std_msgs/Header",
+    "robot": "string",
+    "id": "uint32",
+    "position": "geometry_msgs/Point",
+    "score": "float",
+    "delay": "float"
+  },
+  "Zone": {
+    "robot": "string",
+    "x_min": "double",
+    "x_max": "double",
+    "y_min": "double",
+    "y_max": "double"
+  },
+  "SetComm_Request": {
+    "enabled": "boolean"
+  },
+  "SetComm_Response": {
+    "success": "boolean",
+    "message": "string"
+  },
+  "GetSurvivors_Request": {
+    "set_name": "string"
+  },
+  "GetSurvivors_Response": {
+    "success": "boolean",
+    "message": "string",
+    "survivors": "mission_interfaces/SurvivorList",
+    "expected": "uint32"
+  }
+}

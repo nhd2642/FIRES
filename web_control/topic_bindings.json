@@ -1,0 +1,226 @@
+[
+  {
+    "topic": "/clock_slow",
+    "type": "rosgraph_msgs/msg/Clock",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 5
+  },
+  {
+    "topic": "/mission/state",
+    "type": "mission_interfaces/msg/MissionState",
+    "reliability": "RELIABLE",
+    "durability": "TRANSIENT_LOCAL",
+    "stale_after_s": 8
+  },
+  {
+    "topic": "/husky/pose",
+    "type": "geometry_msgs/msg/PoseStamped",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 5
+  },
+  {
+    "topic": "/husky/survivors",
+    "type": "mission_interfaces/msg/SurvivorList",
+    "reliability": "RELIABLE",
+    "durability": "TRANSIENT_LOCAL",
+    "stale_after_s": 30
+  },
+  {
+    "topic": "/husky/survivor_report",
+    "type": "mission_interfaces/msg/SurvivorReport",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 5
+  },
+  {
+    "topic": "/shared_map",
+    "type": "nav_msgs/msg/OccupancyGrid",
+    "reliability": "RELIABLE",
+    "durability": "TRANSIENT_LOCAL",
+    "stale_after_s": 30
+  },
+  {
+    "topic": "/frontier_candidates",
+    "type": "geometry_msgs/msg/PoseArray",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 30
+  },
+  {
+    "topic": "/frontier_candidates_comm",
+    "type": "geometry_msgs/msg/PoseArray",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 30
+  },
+  {
+    "topic": "/husky/imu",
+    "type": "sensor_msgs/msg/Imu",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 5
+  },
+  {
+    "topic": "/rosout",
+    "type": "rcl_interfaces/msg/Log",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 5
+  },
+  {
+    "topic": "/a1_1/map",
+    "type": "nav_msgs/msg/OccupancyGrid",
+    "reliability": "RELIABLE",
+    "durability": "TRANSIENT_LOCAL",
+    "stale_after_s": 30
+  },
+  {
+    "topic": "/a1_1/pose_shared",
+    "type": "geometry_msgs/msg/PoseStamped",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 5
+  },
+  {
+    "topic": "/a1_1/map_anchor",
+    "type": "geometry_msgs/msg/Pose2D",
+    "reliability": "RELIABLE",
+    "durability": "TRANSIENT_LOCAL",
+    "stale_after_s": 30
+  },
+  {
+    "topic": "/a1_1/front_camera/image_raw",
+    "type": "sensor_msgs/msg/Image",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 5
+  },
+  {
+    "topic": "/a1_1/imu/data",
+    "type": "sensor_msgs/msg/Imu",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 5
+  },
+  {
+    "topic": "/a1_1/comm_status",
+    "type": "std_msgs/msg/Bool",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 2.5
+  },
+  {
+    "topic": "/a1_1/comm_mode",
+    "type": "std_msgs/msg/String",
+    "reliability": "RELIABLE",
+    "durability": "TRANSIENT_LOCAL",
+    "stale_after_s": 8
+  },
+  {
+    "topic": "/a1_1/nav_executor/state",
+    "type": "std_msgs/msg/String",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 8
+  },
+  {
+    "topic": "/a1_1/nav_executor/events",
+    "type": "std_msgs/msg/String",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 5
+  },
+  {
+    "topic": "/a1_1/nav_executor/path",
+    "type": "nav_msgs/msg/Path",
+    "reliability": "RELIABLE",
+    "durability": "TRANSIENT_LOCAL",
+    "stale_after_s": 30
+  },
+  {
+    "topic": "/a1_1/exploration_goal",
+    "type": "geometry_msgs/msg/PoseStamped",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 30
+  },
+  {
+    "topic": "/a1_2/map",
+    "type": "nav_msgs/msg/OccupancyGrid",
+    "reliability": "RELIABLE",
+    "durability": "TRANSIENT_LOCAL",
+    "stale_after_s": 30
+  },
+  {
+    "topic": "/a1_2/pose_shared",
+    "type": "geometry_msgs/msg/PoseStamped",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 5
+  },
+  {
+    "topic": "/a1_2/map_anchor",
+    "type": "geometry_msgs/msg/Pose2D",
+    "reliability": "RELIABLE",
+    "durability": "TRANSIENT_LOCAL",
+    "stale_after_s": 30
+  },
+  {
+    "topic": "/a1_2/front_camera/image_raw",
+    "type": "sensor_msgs/msg/Image",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 5
+  },
+  {
+    "topic": "/a1_2/imu/data",
+    "type": "sensor_msgs/msg/Imu",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 5
+  },
+  {
+    "topic": "/a1_2/comm_status",
+    "type": "std_msgs/msg/Bool",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 2.5
+  },
+  {
+    "topic": "/a1_2/comm_mode",
+    "type": "std_msgs/msg/String",
+    "reliability": "RELIABLE",
+    "durability": "TRANSIENT_LOCAL",
+    "stale_after_s": 8
+  },
+  {
+    "topic": "/a1_2/nav_executor/state",
+    "type": "std_msgs/msg/String",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 8
+  },
+  {
+    "topic": "/a1_2/nav_executor/events",
+    "type": "std_msgs/msg/String",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 5
+  },
+  {
+    "topic": "/a1_2/nav_executor/path",
+    "type": "nav_msgs/msg/Path",
+    "reliability": "RELIABLE",
+    "durability": "TRANSIENT_LOCAL",
+    "stale_after_s": 30
+  },
+  {
+    "topic": "/a1_2/exploration_goal",
+    "type": "geometry_msgs/msg/PoseStamped",
+    "reliability": "BEST_EFFORT",
+    "durability": "VOLATILE",
+    "stale_after_s": 30
+  }
+]
