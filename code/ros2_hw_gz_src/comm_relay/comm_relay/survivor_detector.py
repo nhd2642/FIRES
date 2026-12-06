@@ -1,6 +1,6 @@
 """사람(마네킹) 발견 노드 (record15). 로봇마다: 카메라 사람 인식 -> 라이다로 거리 -> 자기 map 좌표 -> 지도 표시·1 초 정지·Husky 알림.
 
-인식: OpenCV DNN YOLOv4-tiny (Darknet, COCO 사람 = 클래스 0, CPU, 416x416 한 장, 약 30 ms), 로봇마다 period s(기본 1 s, record17) 에 1 장.
+인식: OpenCV DNN YOLOv4-tiny (Darknet, COCO 사람 = 클래스 0, CPU, 416x416 한 장, 29 ms 한 번 측정), 로봇마다 period s(기본 1 s, record17) 에 1 장.
   2026-11-26: MobileNet-SSD(팀원 detect_human 방식, PASCAL VOC) + 가로 3 조각 추론에서 바꿈. SSD 는 옆모습 사람을 못 봤음 —
   세트 4 북쪽 사람(옆으로 섬)을 2~6.6 m 에서 몸 전체가 시야 안에 있어도 26 장 중 21 장이 0.00, 그래서 전체 임무에서 놓침.
   같은 원본 프레임에서 YOLOv4-tiny 는 옆모습 0.53~0.94, 정면 0.85~1.00, 사람 없는 212 장 오탐 0 (results/D1_기준.txt).

@@ -49,7 +49,7 @@ nav2_up() {
   ros2 launch a1_exploration nav2_planners.launch.py > "$OUT/planner.log" 2>&1 &
   ros2 launch a1_exploration nav2_controllers.launch.py > "$OUT/controller.log" 2>&1 &
 }
-# Nav2 가 안 켜지는 기동 불량이 가끔 있다 (약 30 번 중 5 번, 2026-11-27 5 번 중 3 번): lifecycle change_state 응답 시간 초과
+# Nav2 가 안 켜지는 기동 불량이 가끔 있다 (11-27 20:53 이후 28 회 중 2 회 자동 재기동): lifecycle change_state 응답 시간 초과
 # ('failed to send response ... (timeout)', Fast-DDS). 시뮬·SLAM 은 둔 채 Nav2 만 2 번까지 다시 띄운다. 실패한 로그는 *.failN.log 로 남김
 nav2_wait() {
   local try
