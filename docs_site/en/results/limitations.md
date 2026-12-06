@@ -57,3 +57,37 @@ A few simplifications assume orthogonal, axis-aligned walls. They fit this map b
 | zones | axis-aligned rectangles | buildings at an angle | polygon zones or path-distance partitioning |
 | map merge | known spawn poses | start positions change | map registration (scan matching) |
 | turn first | map and odom share orientation | large SLAM rotation corrections | compute from the map → base TF |
+
+
+## Impact, cause, response at a glance
+
+Each limitation is listed as impact in the final 10 runs, verified cause, and response. "Unconfirmed" means the cause was not verified; "no problem" comes with the reason. Every response is **planned and not yet implemented**.
+
+### Behavior and performance
+
+| Limitation | Impact in the final 10 runs | Verified cause | Response (planned) |
+| --- | --- | --- | --- |
+| Narrow door/corridor following | All 10 missions finished. 6 closed paths, 4 "failed to make progress", 16 blacklistings; 0 goals abandoned after 3 failures (per log). Most in run 8 | Repeated failure at one spot is handled by closing the path / blacklisting (seen in logs). Which of door width, gait width, MPPI speed limit dominates is unconfirmed | Door-width pass tests to isolate the cause, then choose a fix |
+| Person position error (depth estimate) | 109 of 110 within 1 m; one at 1.24 m (the failed run). 29 of 157 A1 handoffs exceeded 1 m (approximate) but the merged list kept 1 | Depth is estimated from box height and a 2.0 m reference height. Run 8's first report was off by about 2.3 m | Weight reports seen from closer; hold and re-observe when the LiDAR point disagrees with the depth |
+| Time tail | Median 920 s, only run 8 at 1,132 s (common building 383 s vs 196-326 s) | Run 8 had the most blacklistings (5) and failed-progress events (3). Causation unconfirmed | Repeat the scene to see whether it reproduces |
+| A1 blocking each other | 2 of 10 runs overlapped; missions finished | Goals within 3 m are penalized apart; nothing prevents blocking in a narrow passage (presumed) | Consider a shared passage-occupancy rule |
+
+### Design
+
+These are risks when changing code, not current errors. Changing the structure changes the final setup, so repeat tests are needed afterwards.
+
+| Limitation | Impact in the final 10 runs | Verified cause | Response (planned) |
+| --- | --- | --- | --- |
+| 3 overlapping responsibilities | No problem: all 13 comm tests started returning at 1.0-1.1 s; 0 return failures | The same judgment is made in several nodes, so fixing one place can diverge; hidden because the tested settings did not change | Single source for comm_mode; one place for zone filter and point removal |
+| 2 layer violations | No problem: no failure in the 9/10 caused by this structure | Layer rules were broken so dependencies are not one-way | Move subscriptions/publishers to the proper layer |
+| nav_executor 866 lines | No effect | Recovery rules were added during testing; ROS-side glue is only tested in simulation | Split into goal selection, recovery, following |
+| husky_mission with 3 roles | No effect | One-writer-per-topic rule kept phases, tally and merge together | Move tally and merge out, keep one `/mission/state` writer |
+
+### Reproducibility and environment
+
+| Limitation | Impact in the final 10 runs | Verified cause | Response (planned) |
+| --- | --- | --- | --- |
+| Simulation only | No real-robot results | Equipment limits (Husky A200 is quote-only, A1 discontinued) | Deployment assumptions documented (done); retest gait and odom correction for Go2 |
+| Simulation speed (RTF 0.28) | 50-65 min wall time per run (83.7 min for the first run only). 8,474-9,868 MPPI rate misses per run, yet 9/10 passed | Gazebo + Nav2 + 2 SLAM + MPPI load even headless. The first run's RTF 0.186 is unexplained | Measure load per node |
+| Version and environment gaps | Docker fresh build and 95 unit tests pass; full mission in a container not checked | setup.py 0.3.0 vs package.xml 0.2.0; no tags, CI, or apt pinning | Align versions, add tags and CI, run one full mission in a container |
+| SLAM drift and map quality | No problem on the current map: shared-pose error max 0.22-0.36 m per run (trap-prone terrain removed from the layout, re-aligned per set to Husky) | Why SLAM drifts during in-place walking is unresolved. Offline comparison on the same bag varied 0.97-4.03 m and was dropped. Map quality not measured (maps were not saved) | Add runs that save the map; isolate the cause with online repeats |

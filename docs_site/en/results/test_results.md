@@ -60,7 +60,7 @@ sim time (median 920 s)
 
 ### Earlier 11 runs while the setup was changing (11-27 to 30)
 
-All 11 passed (11/11 people, 0 falls). Sim time 872-1,046 s.
+All 11 passed (all 11 people each run, 0 falls). Sim time 872-1,046 s.
 
 | Run | Changes by then | Sim time | Person reports | SLAM max (a1_1, a1_2) |
 | --- | --- | --- | --- | --- |
