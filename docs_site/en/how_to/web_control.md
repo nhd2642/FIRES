@@ -42,7 +42,7 @@ Ctrl+C stops only the control and leaves the simulation running. Closing the pag
 | Comm test | **통신 단절** (cut) / **통신 복구** (restore) (`SetComm`) |
 | Live events | phase changes, comm changes, report arrivals |
 
-A panel reads "waiting" or "stopped" when its topic does not arrive within its expiry time; the page never shows invented values. Expiry times are in `web_control/topic_bindings.json`.
+A panel reads "waiting" or "stopped" when its topic does not arrive within its expiry time; the page never shows invented values. Expiry times are the last argument (`ttl`, default 5 s, 8 s for the cameras) of the `bind(...)` subscription calls in `web_control/backend/ros_bridge.py`. `topic_bindings.json` is a record the control writes at start-up, not a config file.
 
 ```{screenshot} web_control_done.png
 Control page after the mission ended
@@ -107,6 +107,6 @@ On 2026-12-06 the control was attached to one run of set 1 (`start_set` 1, headl
 
 ## Known issues
 
-- **The cameras often look empty.** In the slow simulation (RTF about 0.3) camera frames came about every 5 s and sometimes up to about 35 s apart. The control clears a video after 8 s without a frame, so it reads "waiting" in between. Raising the camera `stale_after_s` in `topic_bindings.json` would ease this. It has not been changed.
+- **The cameras often look empty.** In the slow simulation (RTF about 0.3) camera frames came about every 5 s and sometimes up to about 35 s apart. The control clears a video after 8 s without a frame, so it reads "waiting" in between. Raising the camera subscription's `ttl` in `ros_bridge.py` would ease this. It has not been changed.
 - The control source was made in a separate working folder on a teammate's PC, and no commit in the original repository contains this code. The handoff note (`web_control/SOURCE_HANDOFF.md`) records its origin and verification history.
 - Supported: Ubuntu 22.04 / WSL, Python 3.10, ROS 2 Humble. Inside Docker, or another user's processes, is outside the automatic discovery.
