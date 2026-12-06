@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. 월드 배치 바꾸기 &mdash; 재난 탐색 시뮬레이션 문서</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=566599ef" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=d8b12da4"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=a5fa425f"></script>
+        <script src="../_static/translations.js?v=e33e7ba0"></script>
+        <script src="../_static/design-tabs.js?v=f930bc37"></script>
+        <script src="../_static/js/lang_switch.js?v=fc8f32b2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="개념" href="../concepts/index.html" />
+    <link rel="prev" title="5. 결과 폴더 읽기" href="reading_results.html" />
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="doc-lang" content="ko">
+  <meta name="doc-other-lang" content="en">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            재난 탐색 시뮬레이션
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch">
+    <span class="lang-current">한국어</span>
+    <a class="lang-other" href="#" data-other-lang="en">English</a>
+  </div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">튜토리얼</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/overview.html">프로젝트 개요</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">설치</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quickstart.html">빠른 시작: 첫 임무 실행</a></li>
+<li class="toctree-l2"><a class="reference internal" href="first_mission.html">1. 전체 임무 실행하고 지켜보기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gui_manual_start.html">2. 화면 보며 직접 시작하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comm_loss.html">3. 통신 끊김과 복귀 시험</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partial_sets.html">4. 세트 하나만 돌리기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reading_results.html">5. 결과 폴더 읽기</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">6. 월드 배치 바꾸기</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">개념</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/architecture.html">시스템 구조</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/mission_state_machine.html">임무 상태기계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/world_layout.html">월드와 배치 규칙</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/transit_following.html">이동: Husky 주행과 A1 추종</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/exploration.html">탐색: SLAM부터 Nav2까지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/terrain_perception.html">지형 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/survivor_detection.html">사람 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/communication_return.html">통신·복귀·명령 중재</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/coordinates_time.html">좌표계와 시간</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/locomotion.html">A1 보행 (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../how_to/index.html">How-To 가이드</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/run_unit_tests.html">단위 시험 실행하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/docker.html">Docker 로 빌드와 단위 시험 확인하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/teleop.html">A1 직접 조종하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/diagnostics.html">진단 도구 쓰기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/measure_gait.html">보행 속도 응답 재기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/tune_parameters.html">파라미터 조정하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/troubleshooting.html">문제 해결</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">레퍼런스</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/packages.html">패키지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/interfaces.html">임무 인터페이스 (mission_interfaces)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/nodes.html">노드</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/topics.html">토픽</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/launch_and_scripts.html">launch 와 스크립트</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/results_format.html">결과 파일 형식</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../service/deployment.html">서비스 설계</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../results/index.html">결과와 한계</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../results/test_results.html">시험 결과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/limitations.html">남은 한계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/history.html">개발 이력과 이전 구조</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/docs_guide.html">문서 작성·빌드 가이드</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">재난 탐색 시뮬레이션</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">튜토리얼</a></li>
+      <li class="breadcrumb-item active">6. 월드 배치 바꾸기</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="reading_results.html" class="btn btn-neutral float-left" title="5. 결과 폴더 읽기" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../concepts/index.html" class="btn btn-neutral float-right" title="개념" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>6. 월드 배치 바꾸기<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>건물 안 벽·상자·경사로·사람 위치를 바꾸고 싶을 때는 <strong><code class="docutils literal notranslate"><span class="pre">make_world.py</span></code> 하나만</strong> 고칩니다. 이 스크립트가 월드 파일과 임무 설정을 함께 다시 만들기 때문에, 노드 코드에는 좌표가 들어 있지 않습니다.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>disaster_sim/scripts/make_world.py   ──►  disaster_sim/worlds/mission.world   (Gazebo 월드)
+          (배치의 유일한 원본)       └──►  disaster_sim/config/mission.yaml   (스폰, 추종 자리, 세트별 주차점·구역·사람 수, 사람 정답)
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">경고</p>
+<p><code class="docutils literal notranslate"><span class="pre">mission.world</span></code> 와 <code class="docutils literal notranslate"><span class="pre">mission.yaml</span></code> 을 <strong>직접 고치지 마세요.</strong> 다음에 <code class="docutils literal notranslate"><span class="pre">make_world.py</span></code> 를 실행하면 덮어씌워집니다.</p>
+</div>
+<section id="id2">
+<h2>좌표 약속<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>월드 좌표(m), <strong>도로 = x 축</strong>(폭 3 m). Husky 는 (0, 0) 에서 출발.</p></li>
+<li><p>세트 1 = x 4~12, 세트 2 = x 16~24, 세트 3 = x 28~36, 세트 4 = x 40~48, 공동 건물 = x 52~66, y −6~6.</p></li>
+<li><p>세트마다 도로 양옆에 8 × 5 m 건물 한 쌍(남 = <code class="docutils literal notranslate"><span class="pre">a1_1</span></code>, 북 = <code class="docutils literal notranslate"><span class="pre">a1_2</span></code>), 문은 도로 쪽 가운데 1.6 m.</p></li>
+<li><p>건물 안 배치는 <strong>건물 좌표 (u, v)</strong> 로 적습니다: u = 도로 방향(문 가운데 0, −4~4), v = 문에서 안쪽(0~5). 남쪽 건물은 y 로 뒤집힙니다.</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>배치 적는 법<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">INTERIORS</span></code> 사전에 건물 이름(<code class="docutils literal notranslate"><span class="pre">n1</span></code>=세트 1 북쪽, <code class="docutils literal notranslate"><span class="pre">s1</span></code>=세트 1 남쪽 …)마다 적습니다.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">INTERIORS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'n1'</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">walls</span><span class="o">=</span><span class="p">[(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.4</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">)],</span>   <span class="c1"># (u1, v1, u2, v2) 벽 선분</span>
+               <span class="n">boxes</span><span class="o">=</span><span class="p">[(</span><span class="o">-</span><span class="mf">3.6</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">)],</span>                       <span class="c1"># (u, v, 가로, 세로) 상자</span>
+               <span class="n">people</span><span class="o">=</span><span class="p">[(</span><span class="mf">2.6</span><span class="p">,</span> <span class="mf">4.6</span><span class="p">)]),</span>                                <span class="c1"># (u, v) 사람</span>
+    <span class="s1">'s1'</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">walls</span><span class="o">=</span><span class="p">[(</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mi">5</span><span class="p">)],</span>
+               <span class="n">boxes</span><span class="o">=</span><span class="p">[(</span><span class="o">-</span><span class="mf">3.6</span><span class="p">,</span> <span class="mf">4.6</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">)],</span>
+               <span class="n">ramps</span><span class="o">=</span><span class="p">[(</span><span class="o">-</span><span class="mf">1.55</span><span class="p">,</span> <span class="mf">2.9</span><span class="p">,</span> <span class="s1">'v'</span><span class="p">,</span> <span class="mf">2.37</span><span class="p">)],</span>                     <span class="c1"># (꼭대기 u, v, 진행 방향 'u'|'v', 반폭)</span>
+               <span class="n">people</span><span class="o">=</span><span class="p">[(</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">4.6</span><span class="p">)]),</span>
+    <span class="o">...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pillars=[(u,</span> <span class="pre">v)]</span></code> 로 기둥도 넣을 수 있습니다.</p>
+</section>
+<section id="id4">
+<h2>꼭 지킬 배치 규칙<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>시험하며 정한 규칙입니다. 어기면 A1 이 끼이거나 추종에 실패합니다 (이유는 <a class="reference internal" href="../concepts/world_layout.html"><span class="doc">월드와 배치 규칙</span></a>).</p>
+<div class="admonition important">
+<p class="admonition-title">중요</p>
+<ol class="arabic simple">
+<li><p>지나다니는 통로·방은 <strong>폭 2.0 m 이상</strong>. 1.6 m 는 곧장 지나는 문·개구부에만.</p></li>
+<li><p>지나자마자 90° 넘게 꺾어야 하는 개구부(벽 끝을 돌아 들어가는 방 입구)는 <strong>2.4 m 이상</strong>.</p></li>
+<li><p>장애물·사람은 <strong>벽에 붙이거나</strong>(벽 중심에서 0.4 m) <strong>둘레 1.3 m 이상 비움</strong>.</p></li>
+<li><p>경사로는 <strong>벽에서 벽까지 방 폭 전체</strong>를 덮는 오르내림 둔덕(8°, 옆 가장자리·난간 없음).</p></li>
+<li><p>장애물은 <strong>높이 0.5 m 이상</strong>만 (라이다 평면이 0.30 m 라 그보다 낮으면 2D 라이다가 못 봄).</p></li>
+</ol>
+</div>
+</section>
+<section id="id5">
+<h2>다시 만들기<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/ros2_hw/ws/src/disaster_sim/scripts
+python3<span class="w"> </span>make_world.py<span class="w">                 </span><span class="c1"># mission.world, mission.yaml 다시 씀</span>
+python3<span class="w"> </span>make_world.py<span class="w"> </span>layout.png<span class="w">      </span><span class="c1"># + 위에서 본 배치 그림</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">layout.png</span></code> 는 문서의 배치도(<code class="docutils literal notranslate"><span class="pre">docs/img/mission_layout.png</span></code>)와 같은 형식입니다. 빨간 별 = 사람, 파란 네모 = Husky 주차점, 회색 = 경사로, 점선 = 구역.</p>
+<p><img alt="배치도" src="../_images/mission_layout.png" /></p>
+<p><code class="docutils literal notranslate"><span class="pre">--symlink-install</span></code> 로 빌드했다면 다시 빌드할 필요 없이 바로 시뮬을 띄울 수 있습니다.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SETS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>bash<span class="w"> </span>~/ros2_hw/ws/src/comm_relay/tools/run_mission.sh<span class="w"> </span><span class="m">0</span><span class="w">     </span><span class="c1"># 바꾼 세트 1 만 확인</span>
+</pre></div>
+</div>
+</section>
+<section id="id6">
+<h2>원본 맵 띄워 보기<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>이전 구조에서 쓰던 건물 한 채짜리 맵은 월드만 띄울 수 있습니다 (지금 임무 구조로는 돌려 보지 않았습니다).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>disaster_sim<span class="w"> </span>world.launch.py<span class="w"> </span>world:<span class="o">=</span>disaster.world
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="reading_results.html" class="btn btn-neutral float-left" title="5. 결과 폴더 읽기" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../concepts/index.html" class="btn btn-neutral float-right" title="개념" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, nhd2642.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>탐색: SLAM부터 Nav2까지 &mdash; 재난 탐색 시뮬레이션 문서</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=566599ef" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=d8b12da4"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=a5fa425f"></script>
+        <script src="../_static/translations.js?v=e33e7ba0"></script>
+        <script src="../_static/design-tabs.js?v=f930bc37"></script>
+        <script src="../_static/js/lang_switch.js?v=fc8f32b2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="지형 인식" href="terrain_perception.html" />
+    <link rel="prev" title="이동: Husky 주행과 A1 추종" href="transit_following.html" />
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="doc-lang" content="ko">
+  <meta name="doc-other-lang" content="en">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            재난 탐색 시뮬레이션
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch">
+    <span class="lang-current">한국어</span>
+    <a class="lang-other" href="#" data-other-lang="en">English</a>
+  </div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">튜토리얼</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/overview.html">프로젝트 개요</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">설치</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quickstart.html">빠른 시작: 첫 임무 실행</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/first_mission.html">1. 전체 임무 실행하고 지켜보기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/gui_manual_start.html">2. 화면 보며 직접 시작하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/comm_loss.html">3. 통신 끊김과 복귀 시험</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/partial_sets.html">4. 세트 하나만 돌리기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/reading_results.html">5. 결과 폴더 읽기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/editing_world.html">6. 월드 배치 바꾸기</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">개념</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">시스템 구조</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mission_state_machine.html">임무 상태기계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="world_layout.html">월드와 배치 규칙</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transit_following.html">이동: Husky 주행과 A1 추종</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">탐색: SLAM부터 Nav2까지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="terrain_perception.html">지형 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="survivor_detection.html">사람 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="communication_return.html">통신·복귀·명령 중재</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coordinates_time.html">좌표계와 시간</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locomotion.html">A1 보행 (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../how_to/index.html">How-To 가이드</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/run_unit_tests.html">단위 시험 실행하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/docker.html">Docker 로 빌드와 단위 시험 확인하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/teleop.html">A1 직접 조종하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/diagnostics.html">진단 도구 쓰기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/measure_gait.html">보행 속도 응답 재기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/tune_parameters.html">파라미터 조정하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/troubleshooting.html">문제 해결</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">레퍼런스</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/packages.html">패키지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/interfaces.html">임무 인터페이스 (mission_interfaces)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/nodes.html">노드</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/topics.html">토픽</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/launch_and_scripts.html">launch 와 스크립트</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/results_format.html">결과 파일 형식</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../service/deployment.html">서비스 설계</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../results/index.html">결과와 한계</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../results/test_results.html">시험 결과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/limitations.html">남은 한계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/history.html">개발 이력과 이전 구조</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/docs_guide.html">문서 작성·빌드 가이드</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">재난 탐색 시뮬레이션</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">개념</a></li>
+      <li class="breadcrumb-item active">탐색: SLAM부터 Nav2까지</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="transit_following.html" class="btn btn-neutral float-left" title="이동: Husky 주행과 A1 추종" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="terrain_perception.html" class="btn btn-neutral float-right" title="지형 인식" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="slam-nav2">
+<h1>탐색: SLAM부터 Nav2까지<a class="headerlink" href="#slam-nav2" title="Link to this heading"></a></h1>
+<p>EXPLORE 단계에서 각 A1 은 자기 구역 안의 <strong>프런티어</strong>(이미 본 빈 칸과 아직 못 본 칸의 경계)를 하나씩 찾아가며 지도를 채웁니다. 이 페이지는 스캔이 지도가 되고, 지도가 목표가 되고, 목표가 걸음이 되는 전 과정을 설명합니다.</p>
+<div class="graphviz"><object data="../_images/graphviz-375fbe5a439cde004c357784b79bfc9636ae68d7.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph exploration {
+  rankdir=TB; nodesep=0.35; ranksep=0.4;
+  node [shape=ellipse, style=&quot;filled&quot;, fillcolor=&quot;#1F242B&quot;, fontcolor=&quot;white&quot;, color=&quot;#1F242B&quot;];
+  edge [color=&quot;#7A8494&quot;, arrowsize=0.7, fontsize=9];
+  scan [label=&quot;/&lt;ns&gt;/scan&quot;, shape=box, style=&quot;rounded&quot;, fontcolor=&quot;#1F242B&quot;, color=&quot;#3A4250&quot;];
+  srr [label=&quot;scan_ready_relay&quot;]; slam [label=&quot;slam_toolbox&quot;];
+  map [label=&quot;/&lt;ns&gt;/map&quot;, shape=box, style=&quot;rounded&quot;, fontcolor=&quot;#1F242B&quot;, color=&quot;#3A4250&quot;];
+  bridge [label=&quot;nav_goal_bridge&quot;]; smap [label=&quot;/shared_map\n(world aligned)&quot;, shape=box, style=&quot;rounded&quot;, fontcolor=&quot;#1F242B&quot;, color=&quot;#3A4250&quot;];
+  fd [label=&quot;frontier_detector&quot;]; fcf [label=&quot;frontier_comm_filter\n(zone, blacklist)&quot;]; ga [label=&quot;goal_assigner\n(every 3 s)&quot;];
+  ex [label=&quot;nav_executor&quot;, fillcolor=&quot;#C8102E&quot;, color=&quot;#C8102E&quot;]; nav2 [label=&quot;Nav2&quot;];
+  scan -&gt; srr [label=&quot; drop tilted /\nrobot hits&quot;]; srr -&gt; slam [label=&quot; scan_ready&quot;]; slam -&gt; map -&gt; bridge -&gt; smap -&gt; fd;
+  fd -&gt; fcf [label=&quot; frontier_candidates&quot;]; fcf -&gt; ga [label=&quot; ..._comm&quot;]; ga -&gt; bridge [label=&quot; exploration_goal&quot;];
+  bridge -&gt; ex [label=&quot; nav_goal_local (map)&quot;, color=&quot;#C8102E&quot;, fontcolor=&quot;#C8102E&quot;]; ex -&gt; nav2 [style=dashed, label=&quot; actions&quot;];
+  ex -&gt; fcf [label=&quot; exploration_blacklist&quot;, style=dashed]; ga -&gt; ex [label=&quot; frontier_options&quot;, style=dashed];
+}</p></object></div>
+<section id="scan-ready-relay">
+<h2>1. 스캔 전처리 — scan_ready_relay<a class="headerlink" href="#scan-ready-relay" title="Link to this heading"></a></h2>
+<p>SLAM 에 들어가기 전에 스캔을 두 가지로 손봅니다 (<code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/scan</span></code> → <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/scan_ready</span></code>).</p>
+<ul class="simple">
+<li><p><strong>몸이 기울면 바닥에 맞는 빔을 지웁니다.</strong> 경사로에서 몸이 기울면 라이다(높이 0.28 m)가 바닥을 찍어 지도에 가짜 벽이 생깁니다. IMU roll/pitch 로 빔마다 바닥에 닿는지 계산합니다.</p></li>
+<li><p><strong>다른 로봇에 맞은 빔을 지웁니다.</strong> 움직이는 Husky·상대 A1 이 지도에 점 줄(자취)로 남아 전역 비용지도에서 길을 막고 스캔 정합을 끌어당겼습니다(세트 1 에서 <code class="docutils literal notranslate"><span class="pre">a1_2</span></code> 지도가 번지고 위치가 2.3 m 어긋남). 통신으로 받은 위치로 그 로봇이 차지하는 방위 폭을 계산해 지웁니다.</p></li>
+</ul>
+<p>국소 비용지도는 원래 스캔을 그대로 씁니다. 다만 <strong>상대 A1 은 라이다에 거의 안 보입니다</strong>: 라이다 평면이 몸통보다 위라 상대의 라이다 원통(반경 3 cm)만 잡힙니다. 그래서 <code class="docutils literal notranslate"><span class="pre">scan_ready_relay</span></code> 가 상대의 <code class="docutils literal notranslate"><span class="pre">pose_shared</span></code> 자리에 A1 크기(0.6 × 0.32 m + 둘레 5 cm)의 점을 <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/peer_obstacles</span></code> 로 내고, 국소 비용지도의 <code class="docutils literal notranslate"><span class="pre">peer_layer</span></code> 가 그것을 장애물로 찍습니다 (P1, 2026-11-29). 상대나 자기 위치가 벽시계 1 s 넘게 옛것이면 찍지 않습니다 (RTF 가 0.1 아래인 PC 에서는 표시가 빠질 수 있음). 전역 비용지도는 상대를 보지 않습니다 (<a class="reference internal" href="../results/limitations.html"><span class="doc">남은 한계</span></a>).</p>
+</section>
+<section id="slam-slam-toolbox">
+<h2>2. 로봇별 SLAM — slam_toolbox<a class="headerlink" href="#slam-slam-toolbox" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>설정</p></th>
+<th class="head"><p>값</p></th>
+<th class="head"><p>이유</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>방식</p></td>
+<td><p>비동기 매핑, Ceres (레벤버그-마쿼트) 포즈 그래프</p></td>
+<td><p>기본</p></td>
+</tr>
+<tr class="row-odd"><td><p>해상도</p></td>
+<td><p>0.05 m</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>지도 갱신</p></td>
+<td><p>5 s</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>스캔 처리 간격</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">minimum_travel_distance</span></code> 0 + <code class="docutils literal notranslate"><span class="pre">minimum_time_interval</span></code> 0.5 s</p></td>
+<td><p>Humble 은 odom 이동 거리로만 거르므로, 0.2 m 였을 때는 경사 위 제자리 회전 중 스캔을 거의 안 받아 미끄러짐을 못 봤음 (S3, 2026-11-27)</p></td>
+</tr>
+<tr class="row-even"><td><p>루프 클로징</p></td>
+<td><p><strong>끔</strong></p></td>
+<td><p>좁은 방에서 위치가 2.3 m 튀는 일이 있어 원인으로 추정해 끔</p></td>
+</tr>
+<tr class="row-odd"><td><p>입력</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/scan_ready</span></code></p></td>
+<td><p>위 전처리</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="nav-goal-bridge">
+<h2>3. 지도 병합 — nav_goal_bridge<a class="headerlink" href="#nav-goal-bridge" title="Link to this heading"></a></h2>
+<p>두 로봇의 지도를 <strong>알려진 스폰 자세로</strong> 옮겨 하나의 공유 지도(<code class="docutils literal notranslate"><span class="pre">/shared_map</span></code>, 월드 정렬)로 합칩니다. 지도끼리 스캔 매칭으로 맞추는 방식이 아닙니다.</p>
+<ul class="simple">
+<li><p>각 로봇의 SLAM 자세도 같은 방법으로 월드 좌표로 바꿔 <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/pose_shared</span></code> 로 냅니다 (10 Hz, 추종·스캔 전처리·평가에 씀).</p></li>
+<li><p>세트에 도착할 때 <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/pose_fix</span></code> 를 받으면 그 로봇의 정렬을 그만큼 옮깁니다 (<a class="reference internal" href="transit_following.html"><span class="doc">이동: Husky 주행과 A1 추종</span></a>).</p></li>
+<li><p>반대 방향으로, 공유 지도 좌표의 목표(<code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/exploration_goal</span></code>)를 그 로봇 map 좌표(<code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/nav_goal_local</span></code>)로 바꿔 실행기에 넘깁니다. 홈(<code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/home_shared</span></code> → <code class="docutils literal notranslate"><span class="pre">home_local</span></code>)도 마찬가지입니다.</p></li>
+<li><p>정렬 회전은 0 입니다: map 은 IMU ENU 로 이미 월드 방향과 같습니다. (처음에 스폰 yaw 를 믿었더니 기립 때 몸이 10° 돌아 <code class="docutils literal notranslate"><span class="pre">a1_2</span></code> 가 11° 비스듬히 갔습니다.)</p></li>
+</ul>
+</section>
+<section id="frontier-detector">
+<h2>4. 프런티어 추출 — frontier_detector<a class="headerlink" href="#frontier-detector" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>빈 칸(값 0~20) 중 4 방향 이웃에 미탐색(−1)이 있는 칸이 프런티어입니다.</p></li>
+<li><p>8 방향 연결로 묶고 10 칸(약 0.5 m) 미만 묶음은 버립니다. 큰 묶음부터 <code class="docutils literal notranslate"><span class="pre">/frontier_candidates</span></code> 로 냅니다. (2026-11-26 전에는 5 칸: 물체·사람 뒤 작은 그림자가 도착해도 안 지워져 같은 곳을 맴돌게 했습니다.)</p></li>
+<li><p><strong>도착한 곳은 다시 안 봄</strong>: 탐색 목표에 도착하면 <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> 가 그 목표를 <code class="docutils literal notranslate"><span class="pre">/exploration_visited</span></code> 로 보내고, 그 둘레 1.0 m 칸은 세트가 바뀔 때까지 프런티어로 세지 않습니다. 묶음 대표점이 아니라 칸 단위로 빼므로 긴 프런티어는 도착지에서 먼 쪽이 남아 새 후보가 됩니다. (전에는 ‘이미 도착’ 블랙리스트가 60~120 s 뒤 풀려 같은 곳으로 다시 가, <code class="docutils literal notranslate"><span class="pre">a1_1</span></code> 이 세트 2·3 에서 걸은 거리의 약 50 % 가 이미 지나간 칸이었습니다.)</p></li>
+<li><p><strong>구역 안에서만</strong> 찾습니다. 처음에는 상위 15 개를 도로 쪽이 차지해 건물 안 후보가 하나도 없었습니다.</p></li>
+</ul>
+</section>
+<section id="frontier-comm-filter">
+<h2>5. 구역·실패 필터 — frontier_comm_filter<a class="headerlink" href="#frontier-comm-filter" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">/frontier_candidates</span></code> → <code class="docutils literal notranslate"><span class="pre">/frontier_candidates_comm</span></code></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">/mission/state</span></code> 의 구역 사각형 <strong>안쪽 0.3 m</strong> 만 남깁니다 (문 밖 도로 프런티어 제거). 탐색 단계가 아니면 전부 뺍니다.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">/exploration_blacklist</span></code>(실패한 목표) 둘레 0.9 m 를 120 s 동안 뺍니다.</p></li>
+</ul>
+</section>
+<section id="goal-assigner-3-s">
+<h2>6. 목표 배정 — goal_assigner (3 s 마다)<a class="headerlink" href="#goal-assigner-3-s" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><strong>걸을 수 있는 칸</strong>: 값 0~20, 장애물(값 50 이상)에서 여유 거리 안은 제외.</p></li>
+<li><p><strong>경로 거리</strong>: 로봇 칸에서 BFS 걸음 수 × 0.05 m.</p></li>
+<li><p><strong>후보 점수</strong>: 프런티어 근처 안전한 칸 중 <code class="docutils literal notranslate"><span class="pre">점수</span> <span class="pre">=</span> <span class="pre">경로</span> <span class="pre">거리</span> <span class="pre">+</span> <span class="pre">1.2</span> <span class="pre">×</span> <span class="pre">프런티어까지</span> <span class="pre">거리</span></code> 가 가장 작은 칸. 목표 칸은 장애물에서 0.4 m 이상.</p></li>
+<li><p><strong>두 로봇 배정</strong>: 서로 다른 프런티어 쌍 중 점수 합이 가장 작은 쌍(완전 탐색). 두 목표가 3 m 보다 가까우면 벌점(공동 건물에서 갈라지게).</p></li>
+<li><p>로봇별 블랙리스트(<code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/exploration_blacklist</span></code>) 둘레 0.9 m 는 그 로봇에게만 60 s 동안 안 줍니다.</p></li>
+<li><p>로봇마다 ‘갈 수 있는 자기 구역 프런티어 수’ 를 <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/frontier_options</span></code> 로 냅니다 → 완료 판정.</p></li>
+</ol>
+</section>
+<section id="nav-executor">
+<h2>7. 실행기 — nav_executor<a class="headerlink" href="#nav-executor" title="Link to this heading"></a></h2>
+<p>팀원 Nav2 구성은 <code class="docutils literal notranslate"><span class="pre">planner_server</span></code>/<code class="docutils literal notranslate"><span class="pre">controller_server</span></code> 뿐입니다(<code class="docutils literal notranslate"><span class="pre">bt_navigator</span></code>·복구 동작 없음). 그래서 <strong>계획 → 추종 → 실패 처리</strong>를 이 노드가 직접 합니다.</p>
+<div class="graphviz"><object data="../_images/graphviz-c5d823b99a03db7f02b66162b8323caf6e0e25f7.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph nav_executor {
+  rankdir=LR; nodesep=0.35; ranksep=0.55;
+  node [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#1F242B&quot;, fontcolor=&quot;white&quot;, color=&quot;#1F242B&quot;, margin=&quot;0.15,0.07&quot;];
+  edge [color=&quot;#3A4250&quot;, fontcolor=&quot;#1F242B&quot;, arrowsize=0.7, fontsize=9];
+  IDLE; PLANNING [label=&quot;PLANNING\nComputePathToPose&quot;]; TURNING [label=&quot;TURNING\nturn in place\n(&gt; 45 deg off path)&quot;]; FOLLOWING [label=&quot;FOLLOWING\nFollowPath (MPPI)&quot;];
+  FAIL [label=&quot;failure handling\nblacklist / ESCAPING / nudge&quot;, fillcolor=&quot;#6A1420&quot;, color=&quot;#6A1420&quot;];
+  HOMING [label=&quot;HOMING\nback to explore start&quot;, fillcolor=&quot;#3A4250&quot;, color=&quot;#3A4250&quot;]; DONE [fillcolor=&quot;#C8102E&quot;, color=&quot;#C8102E&quot;, label=&quot;DONE\n/&lt;ns&gt;/set_done = k&quot;];
+  FALLEN [label=&quot;FALLEN\ntilt &gt; 45 deg&quot;, fillcolor=&quot;#14171C&quot;, color=&quot;#C8102E&quot;];
+  IDLE -&gt; PLANNING [label=&quot; nav_goal_local&quot;]; PLANNING -&gt; TURNING [label=&quot; path ok&quot;]; PLANNING -&gt; FOLLOWING [label=&quot; aligned&quot;];
+  TURNING -&gt; FOLLOWING [label=&quot; within 20 deg&quot;]; FOLLOWING -&gt; IDLE [label=&quot; arrived&quot;];
+  PLANNING -&gt; FAIL [label=&quot; plan failed&quot;]; FOLLOWING -&gt; FAIL [label=&quot; no progress\n/ timeout&quot;]; FAIL -&gt; IDLE;
+  IDLE -&gt; HOMING [label=&quot; 0 frontiers 10 s\nor no goal 90 s\nor REGROUP&quot;, color=&quot;#C8102E&quot;, fontcolor=&quot;#C8102E&quot;];
+  HOMING -&gt; DONE [label=&quot; arrived&quot;, color=&quot;#C8102E&quot;, fontcolor=&quot;#C8102E&quot;];
+  FOLLOWING -&gt; FALLEN [style=dotted]; FALLEN -&gt; IDLE [label=&quot; upright 3 s&quot;, style=dotted];
+}</p></object></div>
+<section id="id1">
+<h3>기본 흐름<a class="headerlink" href="#id1" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">nav_goal_local</span></code> → <code class="docutils literal notranslate"><span class="pre">ComputePathToPose</span></code> → (필요하면 제자리 회전) → <code class="docutils literal notranslate"><span class="pre">FollowPath</span></code> → 도착</p>
+</section>
+<section id="id2">
+<h3>목표 관리<a class="headerlink" href="#id2" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p>0.5 m 안의 같은 목표는 무시합니다.</p></li>
+<li><p>다른 목표가 와도 지금 목표를 <strong>8 s 이상</strong> 따른 뒤에만 바꿉니다.</p></li>
+<li><p>지금 목표 1.0 m 안에 프런티어가 아직 남아 있으면 바꾸지 않습니다. (이전에는 3 s 마다 목표가 바뀌어 17 번 시도 중 15 번이 ‘교체’, 도착 1 번이었습니다.)</p></li>
+</ul>
+</section>
+<section id="turning">
+<h3>먼저 돌기 (TURNING)<a class="headerlink" href="#turning" title="Link to this heading"></a></h3>
+<p>경로 앞쪽(0.5 m)이 몸 방향과 45° 넘게 다르면 <code class="docutils literal notranslate"><span class="pre">FollowPath</span></code> 전에 0.5 rad/s 로 제자리 회전, 20° 안이면 멈춥니다. DWB 시절에 경로가 뒤쪽이면 회전보다 <strong>정지</strong>를 골라 영영 서 있었기 때문에 넣었고, MPPI 로 바꾼 뒤에도 그대로 둡니다. Nav2 의 RotationShimController 는 TF 가 늦으면(A1 약 0.2~0.3 s) 회전을 포기해서 쓰지 않았습니다. 기울기가 6° 넘으면(경사로) 먼저 돌기를 하지 않습니다 — 10° 경사로 위 제자리 회전에서 0.5 m 미끄러져 넘어진 적이 있습니다.</p>
+</section>
+<section id="id3">
+<h3>실패 처리<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>장치</p></th>
+<th class="head"><p>언제</p></th>
+<th class="head"><p>하는 일</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>블랙리스트</p></td>
+<td><p>계획 실패, 추종 실패(진행 없음), 90 s 시간 초과</p></td>
+<td><p>그 로봇에게 그 목표 둘레를 안 줌. 60 s 뒤 재시도</p></td>
+</tr>
+<tr class="row-odd"><td><p>같은 자리 실패 제한</p></td>
+<td><p>같은 곳(1 m) 실패 3 번</p></td>
+<td><p>그 세트에서는 그곳 포기</p></td>
+</tr>
+<tr class="row-even"><td><p>같은 자리 도착 제한</p></td>
+<td><p>같은 곳 도착 3 번</p></td>
+<td><p>가도 안 지워지는 프런티어 — 그 세트에서는 그만</p></td>
+</tr>
+<tr class="row-odd"><td><p>벗어나기 (ESCAPING)</p></td>
+<td><p>추종 실패 + 로봇 중심 0.1 m 안이 치명 칸</p></td>
+<td><p>치명 칸 반대쪽으로 0.08 m/s, 최대 10 s (앞뒤 축으로만)</p></td>
+</tr>
+<tr class="row-even"><td><p>옮겨 보기</p></td>
+<td><p>같은 자리에서 계획 3 번 연속 실패</p></td>
+<td><p>가장 트인 방향으로 0.3 m (최대 0.6 m) → SLAM 이 스캔을 넣어 위치를 다시 맞추게</p></td>
+</tr>
+<tr class="row-odd"><td><p>경로 구역 검사</p></td>
+<td><p>경로가 다른 로봇 구역으로 0.15 m 넘게 들어감</p></td>
+<td><p>추종 안 하고 블랙리스트 (공동 건물에서는 검사 안 함)</p></td>
+</tr>
+<tr class="row-even"><td><p>넘어짐</p></td>
+<td><p>IMU 기울기 &gt; 45°</p></td>
+<td><p>FALLEN: 목표 취소, 블랙리스트 안 함. 20° 아래로 3 s 서 있으면 복귀</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">참고</p>
+<p>‘옮겨 보기’가 필요한 이유: 벽 0.27 m 옆에 선 <code class="docutils literal notranslate"><span class="pre">a1_2</span></code> 가 534 s 동안 계획 61 번을 모두 0.01 s 만에 실패한 적이 있습니다. SLAM 지도에서는 로봇이 벽선 위에 있었는데, 당시 slam_toolbox 설정은 0.2 m 넘게 움직여야 스캔을 넣어, 서 있는 동안 어긋남이 영영 안 고쳐지는 교착이었습니다.</p>
+</div>
+</section>
+<section id="id4">
+<h3>완료와 홈 복귀<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<p>다음 중 하나면 탐색 완료로 보고 이번 세트 홈으로 Nav2 계획·추종을 합니다(실패하면 8 번까지 재시도, 300 s 한도).</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">frontier_options</span></code> 가 <strong>10 s 동안 0</strong> (W1 2026-11-27, 그 전 30 s) 이고 실행기가 IDLE.</p></li>
+<li><p>탐색 중 IDLE 인 채 <strong>90 s 동안 한 번도 추종을 시작 못 함</strong> (남은 프런티어가 전부 블랙리스트·구역 검사에 걸림). 이 타이머는 세트마다 초기화합니다.</p></li>
+<li><p>단계가 REGROUP 이 됨.</p></li>
+</ul>
+<p>도착하면 <code class="docutils literal notranslate"><span class="pre">DONE</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/set_done</span> <span class="pre">=</span> <span class="pre">k</span></code> (latched) 를 냅니다.</p>
+</section>
+</section>
+<section id="nav2">
+<h2>8. Nav2 설정<a class="headerlink" href="#nav2" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>항목</p></th>
+<th class="head"><p>값</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>계획기</p></td>
+<td><p>NavFn, <strong>다익스트라</strong> (<code class="docutils literal notranslate"><span class="pre">use_astar:</span> <span class="pre">false</span></code>), tolerance 0.25 m, 미탐색 칸 통과 허용</p></td>
+</tr>
+<tr class="row-odd"><td><p>전역 비용지도</p></td>
+<td><p>SLAM 지도(static) + 지형 층 + 팽창 <strong>0.70 m</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>국소 비용지도</p></td>
+<td><p>3 × 3 m 롤링 창, 5 Hz, 라이다 장애물 층 + 상대 A1 층 + 지형 층 + 팽창 0.35 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>footprint</p></td>
+<td><p>0.60 × 0.32 m 사각형 (전에는 반경 0.23 m 원 → Husky 옆 0.5 m 틈 통과 불가)</p></td>
+</tr>
+<tr class="row-even"><td><p>추종기</p></td>
+<td><p>MPPI (<code class="docutils literal notranslate"><span class="pre">nav2_mppi_controller</span></code>, DiffDrive): (vx, wz) 잡음을 섞은 궤적 1000 개를 4 s (40 × 0.1 s) 앞까지 굴려 비용(발자국 충돌·경로 추종·목표)으로 가중 평균. 후진·옆걸음 없음. 2026-11-19 DWB 에서 바꿈 (<a class="reference internal" href="../results/test_results.html"><span class="doc">시험 결과</span></a>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>속도</p></td>
+<td><p>최대 0.35 m/s (2026-11-26 전 0.2), 0.5 rad/s</p></td>
+</tr>
+<tr class="row-even"><td><p>도착</p></td>
+<td><p>xy 0.20 m, 방향 무관</p></td>
+</tr>
+<tr class="row-odd"><td><p>진행 확인</p></td>
+<td><p>10 s 에 0.3 m 못 가면 실패</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">팁</p>
+<p>A* 를 끈 이유: NavFn A* 모드에서 ‘Failed to create a plan from potential’ 오류로 0 점 경로가 나와 복귀 계획이 실패하고 A1 이 건물 안에 남았습니다. 다익스트라로 바꾼 뒤 그 오류는 실행마다 0~1 건입니다.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="transit_following.html" class="btn btn-neutral float-left" title="이동: Husky 주행과 A1 추종" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="terrain_perception.html" class="btn btn-neutral float-right" title="지형 인식" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, nhd2642.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Troubleshooting &mdash; Disaster Exploration Sim Docs</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=566599ef" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=0feac86c"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=a5fa425f"></script>
+        <script src="../_static/design-tabs.js?v=f930bc37"></script>
+        <script src="../_static/js/lang_switch.js?v=fc8f32b2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Reference" href="../reference/index.html" />
+    <link rel="prev" title="Tune Parameters" href="tune_parameters.html" />
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="doc-lang" content="en">
+  <meta name="doc-other-lang" content="ko">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Disaster Exploration Sim
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch">
+    <span class="lang-current">English</span>
+    <a class="lang-other" href="#" data-other-lang="ko">한국어</a>
+  </div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/overview.html">Project Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quickstart.html">Quickstart: Your First Mission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/first_mission.html">1. Run and Watch a Full Mission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/gui_manual_start.html">2. Start It by Hand with the GUI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/comm_loss.html">3. Comm Loss and Return</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/partial_sets.html">4. Run a Single Set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/reading_results.html">5. Read a Result Folder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/editing_world.html">6. Change the World Layout</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/mission_state_machine.html">Mission State Machine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/world_layout.html">World &amp; Layout Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/transit_following.html">Transit: Husky Drive &amp; A1 Follow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/exploration.html">Exploration: SLAM to Nav2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/terrain_perception.html">Terrain Perception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/survivor_detection.html">Person Detection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/communication_return.html">Comm, Return &amp; Arbitration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/coordinates_time.html">Frames &amp; Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/locomotion.html">A1 Locomotion (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">How-To Guides</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="run_unit_tests.html">Run the Unit Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docker.html">Check the build and unit tests with Docker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="teleop.html">Drive an A1 by Hand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html">Use the Diagnostic Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure_gait.html">Measure the Gait Speed Response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tune_parameters.html">Tune Parameters</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/packages.html">Packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/interfaces.html">Mission interfaces (mission_interfaces)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/nodes.html">Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/topics.html">Topics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/launch_and_scripts.html">Launch Files &amp; Scripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/results_format.html">Result File Formats</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../service/deployment.html">Service design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../results/index.html">Results and limits</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../results/test_results.html">Test Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/limitations.html">Known Limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/history.html">History &amp; Previous Architecture</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/docs_guide.html">Writing &amp; Building These Docs</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Disaster Exploration Sim</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">How-To Guides</a></li>
+      <li class="breadcrumb-item active">Troubleshooting</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="tune_parameters.html" class="btn btn-neutral float-left" title="Tune Parameters" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../reference/index.html" class="btn btn-neutral float-right" title="Reference" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="troubleshooting">
+<h1>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading"></a></h1>
+<p>Symptoms, where to look, and what to do.</p>
+<section id="startup">
+<h2>Startup<a class="headerlink" href="#startup" title="Link to this heading"></a></h2>
+<dl class="simple myst">
+<dt>Nav2 servers don’t come up (<code class="docutils literal notranslate"><span class="pre">실패:</span> <span class="pre">Nav2</span> <span class="pre">서버</span> <span class="pre">4</span> <span class="pre">개</span> <span class="pre">active</span></code> — “failed: 4 Nav2 servers active”)</dt><dd><p>An occasional startup fault (apparently a lifecycle response timeout; cause not checked). <code class="docutils literal notranslate"><span class="pre">run_mission.sh</span></code> automatically restarts only Nav2 up to twice, then the whole stack once. If it still fails, run <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">run_mission.sh</span> <span class="pre">clean</span></code> and try again.</p>
+</dd>
+<dt>A1 controllers never activate (<code class="docutils literal notranslate"><span class="pre">실패:</span> <span class="pre">두</span> <span class="pre">A1</span> <span class="pre">컨트롤러</span> <span class="pre">활성</span></code>)</dt><dd><p>Check <code class="docutils literal notranslate"><span class="pre">sim.log</span></code>. A leftover Gazebo from a previous run conflicts → <code class="docutils literal notranslate"><span class="pre">bash</span> <span class="pre">run_mission.sh</span> <span class="pre">clean</span></code>. If the error says <code class="docutils literal notranslate"><span class="pre">ign_ros2_control</span></code> is missing, redo step 2 of <a class="reference internal" href="../getting_started/installation.html"><span class="doc">Installation</span></a>.</p>
+</dd>
+<dt>Two runs at the same time</dt><dd><p>They get different <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code>s, but the CPU runs short and both break. Run one at a time.</p>
+</dd>
+</dl>
+</section>
+<section id="sim-performance">
+<h2>Sim performance<a class="headerlink" href="#sim-performance" title="Link to this heading"></a></h2>
+<dl class="simple myst">
+<dt>RTF below 0.2</dt><dd><p>Turn off the GUI (<code class="docutils literal notranslate"><span class="pre">GUI=1</span></code>, RViz). Visualization has dropped the RTF from 0.6 to the 0.2 range. Python nodes must be remapped to <code class="docutils literal notranslate"><span class="pre">/clock_slow</span></code> (50 Hz) — if you added a node, use the <code class="docutils literal notranslate"><span class="pre">node()</span></code> helper in <code class="docutils literal notranslate"><span class="pre">mission.launch.py</span></code>.</p>
+</dd>
+<dt>Every lidar value is 0.15 m (range_min)</dt><dd><p>A GPU lidar range problem. The sim server must run with software rendering (<code class="docutils literal notranslate"><span class="pre">software_rendering:=true</span></code>, the default). <code class="docutils literal notranslate"><span class="pre">tools/lidar_check.sh</span></code> compares the values across rendering modes.</p>
+</dd>
+</dl>
+</section>
+<section id="mission-progress">
+<h2>Mission progress<a class="headerlink" href="#mission-progress" title="Link to this heading"></a></h2>
+<dl class="simple myst">
+<dt>The Husky doesn’t leave</dt><dd><p>the mission request may not have arrived. Check the phase with <code class="docutils literal notranslate"><span class="pre">ros2</span> <span class="pre">topic</span> <span class="pre">echo</span> <span class="pre">/mission/state</span></code> and the result folder’s <code class="docutils literal notranslate"><span class="pre">action.log</span></code>. If it is <code class="docutils literal notranslate"><span class="pre">IDLE</span></code>, send the <code class="docutils literal notranslate"><span class="pre">RunMission</span></code> goal again (<a class="reference internal" href="../reference/interfaces.html"><span class="doc">Mission interfaces (mission_interfaces)</span></a>). Make sure <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code> matches the script.</p>
+</dd>
+<dt>The Husky stays in HOLD</dt><dd><p>A following A1 is more than 2.5 m behind. Check <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/slot_error</span></code>. The A1 may have fallen (<code class="docutils literal notranslate"><span class="pre">FALLEN</span></code>) or be blocked.</p>
+</dd>
+<dt>One A1 doesn’t leave</dt><dd><p>It once mistook the small wall at the start for the Husky (now clusters more than 0.7 m from the received Husky pose are discarded). If you changed the world, make sure nothing of similar size sits near the Husky.</p>
+</dd>
+<dt>A set never finishes</dt><dd><p>Usually a frontier that never clears gets revisited. Three arrivals at the same spot ends it for that set. Count <code class="docutils literal notranslate"><span class="pre">실패</span></code> (failure) and <code class="docutils literal notranslate"><span class="pre">도착</span></code> (arrived) per robot in <code class="docutils literal notranslate"><span class="pre">mission.log</span></code>. After 1,500 s it moves to REGROUP.</p>
+</dd>
+<dt>An A1 enters a room and can’t get out</dt><dd><p>Usually a narrow entrance. Entrances around a wall end must be at least 2.4 m (<a class="reference internal" href="../concepts/world_layout.html"><span class="doc">World &amp; Layout Rules</span></a>).</p>
+</dd>
+</dl>
+</section>
+<section id="position-and-map">
+<h2>Position and map<a class="headerlink" href="#position-and-map" title="Link to this heading"></a></h2>
+<dl class="simple myst">
+<dt>An A1 walks into the next building’s door</dt><dd><p>The SLAM map drifted more than 1 m. Check <code class="docutils literal notranslate"><span class="pre">mission.log</span></code> for the Husky-referenced correction on set arrival (<code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/pose_fix</span></code>). The odom scale (<code class="docutils literal notranslate"><span class="pre">odom_scaler</span></code>) may also be off (<a class="reference internal" href="measure_gait.html"><span class="doc">Measure the Gait Speed Response</span></a>).</p>
+</dd>
+<dt>Position suddenly jumps 2 m in a tight spot</dt><dd><p>slam_toolbox loop closure was the suspected cause, so <code class="docutils literal notranslate"><span class="pre">do_loop_closing:</span> <span class="pre">false</span></code>. Don’t turn it on.</p>
+</dd>
+<dt>An A1 walks in place and its SLAM position drifts</dt><dd><p>It is stuck and only its legs move. Leg odom keeps advancing and SLAM follows. Beyond removing trap features (rails, narrow gaps) from the layout there is no real fix.</p>
+</dd>
+</dl>
+</section>
+<section id="person-detection">
+<h2>Person detection<a class="headerlink" href="#person-detection" title="Link to this heading"></a></h2>
+<dl class="simple myst">
+<dt>No people found at all</dt><dd><p>Look for a model warning in <code class="docutils literal notranslate"><span class="pre">mission.log</span></code>. <code class="docutils literal notranslate"><span class="pre">ws/person_ai_models/yolov4-tiny/</span></code> must contain <code class="docutils literal notranslate"><span class="pre">yolov4-tiny.cfg</span></code> and <code class="docutils literal notranslate"><span class="pre">yolov4-tiny.weights</span></code> and <code class="docutils literal notranslate"><span class="pre">python3</span> <span class="pre">-c</span> <span class="pre">&quot;import</span> <span class="pre">cv2&quot;</span></code> must work.</p>
+</dd>
+<dt>More reports than people</dt><dd><p>Positions more than 1 m off, or low-score false positives. Raising <code class="docutils literal notranslate"><span class="pre">conf</span></code> reduces them but may miss people (<a class="reference internal" href="tune_parameters.html"><span class="doc">Tune Parameters</span></a>).</p>
+</dd>
+</dl>
+</section>
+<section id="cleanup">
+<h2>Cleanup<a class="headerlink" href="#cleanup" title="Link to this heading"></a></h2>
+<dl class="simple myst">
+<dt>Kill everything left over</dt><dd><div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>~/ros2_hw/ws/src/comm_relay/tools/run_mission.sh<span class="w"> </span>clean
+</pre></div>
+</div>
+<p>Cleans up Gazebo, CHAMP, Nav2, SLAM, mission nodes, shared memory (<code class="docutils literal notranslate"><span class="pre">/dev/shm/fastrtps_*</span></code>) and the ROS 2 daemon.</p>
+</dd>
+</dl>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tune_parameters.html" class="btn btn-neutral float-left" title="Tune Parameters" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../reference/index.html" class="btn btn-neutral float-right" title="Reference" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, nhd2642.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

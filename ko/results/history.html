@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>개발 이력과 이전 구조 &mdash; 재난 탐색 시뮬레이션 문서</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=566599ef" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=d8b12da4"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=a5fa425f"></script>
+        <script src="../_static/translations.js?v=e33e7ba0"></script>
+        <script src="../_static/design-tabs.js?v=f930bc37"></script>
+        <script src="../_static/js/lang_switch.js?v=fc8f32b2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="문서 작성·빌드 가이드" href="../contributing/docs_guide.html" />
+    <link rel="prev" title="남은 한계" href="limitations.html" />
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="doc-lang" content="ko">
+  <meta name="doc-other-lang" content="en">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            재난 탐색 시뮬레이션
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch">
+    <span class="lang-current">한국어</span>
+    <a class="lang-other" href="#" data-other-lang="en">English</a>
+  </div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">튜토리얼</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/overview.html">프로젝트 개요</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">설치</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quickstart.html">빠른 시작: 첫 임무 실행</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/first_mission.html">1. 전체 임무 실행하고 지켜보기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/gui_manual_start.html">2. 화면 보며 직접 시작하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/comm_loss.html">3. 통신 끊김과 복귀 시험</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/partial_sets.html">4. 세트 하나만 돌리기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/reading_results.html">5. 결과 폴더 읽기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/editing_world.html">6. 월드 배치 바꾸기</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">개념</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/architecture.html">시스템 구조</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/mission_state_machine.html">임무 상태기계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/world_layout.html">월드와 배치 규칙</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/transit_following.html">이동: Husky 주행과 A1 추종</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/exploration.html">탐색: SLAM부터 Nav2까지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/terrain_perception.html">지형 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/survivor_detection.html">사람 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/communication_return.html">통신·복귀·명령 중재</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/coordinates_time.html">좌표계와 시간</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/locomotion.html">A1 보행 (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../how_to/index.html">How-To 가이드</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/run_unit_tests.html">단위 시험 실행하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/docker.html">Docker 로 빌드와 단위 시험 확인하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/teleop.html">A1 직접 조종하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/diagnostics.html">진단 도구 쓰기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/measure_gait.html">보행 속도 응답 재기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/tune_parameters.html">파라미터 조정하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/troubleshooting.html">문제 해결</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">레퍼런스</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/packages.html">패키지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/interfaces.html">임무 인터페이스 (mission_interfaces)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/nodes.html">노드</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/topics.html">토픽</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/launch_and_scripts.html">launch 와 스크립트</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/results_format.html">결과 파일 형식</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../service/deployment.html">서비스 설계</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">결과와 한계</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="test_results.html">시험 결과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="limitations.html">남은 한계</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">개발 이력과 이전 구조</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/docs_guide.html">문서 작성·빌드 가이드</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">재난 탐색 시뮬레이션</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">결과와 한계</a></li>
+      <li class="breadcrumb-item active">개발 이력과 이전 구조</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="limitations.html" class="btn btn-neutral float-left" title="남은 한계" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../contributing/docs_guide.html" class="btn btn-neutral float-right" title="문서 작성·빌드 가이드" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>개발 이력과 이전 구조<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2>단계별 이력 (2026-11-03 ~ 11-28)<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>단계</p></th>
+<th class="head"><p>기간</p></th>
+<th class="head"><p>내용</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>1. A1 보행</p></td>
+<td><p>11-03 ~ 04</p></td>
+<td><p>Gazebo Classic 에서 CHAMP A1 전진/후진 비대칭 조사, 강화학습 보행(rl_sar) 시험. 보행을 다시 맞춰 CHAMP 로 진행</p></td>
+</tr>
+<tr class="row-odd"><td><p>2. 통신·복귀·Nav2·지형</p></td>
+<td><p>11-06 ~ 07</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">comm_relay</span></code> 다시 작성 (복귀, 중재, 필터, 실행기). CHAMP odom 고장 수정. 새 패키지 <code class="docutils literal notranslate"><span class="pre">terrain_perception</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>3. Nav2 추종</p></td>
+<td><p>11-08</p></td>
+<td><p>목표 판정 창, 먼저 돌기, 미탐색 칸 통과, 결과 기록 체계</p></td>
+</tr>
+<tr class="row-odd"><td><p>4. 구역·완료·통신·사람</p></td>
+<td><p>11-09 ~ 10</p></td>
+<td><p>국소 비용지도 라이다 층 수정(<code class="docutils literal notranslate"><span class="pre">max_obstacle_height</span></code>), 구역 분담, 완료 → 복귀, 사용자 통신 on/off, 사람 인식</p></td>
+</tr>
+<tr class="row-even"><td><p>5. Gazebo Sim 이전</p></td>
+<td><p>11-10</p></td>
+<td><p>Fortress 로 이전, 소프트웨어 렌더링, 시뮬 시간 한도, SAHI 사람 인식, footprint 사각형</p></td>
+</tr>
+<tr class="row-odd"><td><p>6. 정지·갇힘</p></td>
+<td><p>11-10 ~ 11</p></td>
+<td><p>fix9~fix15: DWB 정지 궤적 제외, 폐경로</p></td>
+</tr>
+<tr class="row-even"><td><p>7. 실험 규칙</p></td>
+<td><p>11-11 ~ 12</p></td>
+<td><p>한 변경·2 회·같은 시점 비교 규칙, fix16~19</p></td>
+</tr>
+<tr class="row-odd"><td><p>8. 임무 v2</p></td>
+<td><p>11-12 ~ 14</p></td>
+<td><p>세트 3 개 + 공동 건물, Husky 자율주행, A1 추종, Husky 기준 보정 → 전체 임무 PASS</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>9. 강건성 실험</strong></p></td>
+<td><p>11-19 ~ 20</p></td>
+<td><p>규칙 밖 세트 4 추가, 멈춤 진단 도구, 국소 컨트롤러 DWB → MPPI 채택 (후진·Smac·옆걸음·SLAM 파라미터는 기각·중단)</p></td>
+</tr>
+<tr class="row-odd"><td><p>10. 인터페이스·탐색·인식</p></td>
+<td><p>11-26 ~ 27</p></td>
+<td><p>직접 정의한 action·service·msg, 재탐색 방지, 탐색 0.35 m/s, 사람 인식 YOLOv4-tiny, 경사 위 SLAM (S3), 세트 끝 대기 10 s (W1)</p></td>
+</tr>
+<tr class="row-even"><td><p>11. SLAM 방향·분석</p></td>
+<td><p>11-28</p></td>
+<td><p>SLAM 공유 자세 방향 보정 (R1), A1 근접·중복 보고 분석</p></td>
+</tr>
+<tr class="row-odd"><td><p>12. A1 접촉 대책</p></td>
+<td><p>11-29</p></td>
+<td><p>상대 A1 을 국소 비용지도에 표시 (P1)</p></td>
+</tr>
+<tr class="row-even"><td><p>13. 중복 보고 대책</p></td>
+<td><p>11-30</p></td>
+<td><p>Husky 병합 거리 1.5 → 3.0 m (M1)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="fix15-2026-11-11">
+<h2>이전 구조 (fix15 기준, 2026-11-11)<a class="headerlink" href="#fix15-2026-11-11" title="Link to this heading"></a></h2>
+<p>임무 v2 전에는 <strong>건물 한 채, Husky 고정</strong> 구조였습니다. 두 A1 이 Husky 를 경계(y = 0)로 남·북 구역을 탐색하고, 다 보면 스폰으로 돌아왔습니다.</p>
+<figure class="align-default" id="id5">
+<a class="reference internal image-reference" href="../_images/flowchart.png"><img alt="../_images/flowchart.png" src="../_images/flowchart.png" style="width: 70%;" /></a>
+<figcaption>
+<p><span class="caption-text">이전 구조의 로봇별 동작 순서도. 계획 실패·도착·실패 처리는 모두 프런티어 탐지로 돌아가고, 자기 구역에 갈 프런티어가 30 초 없으면 스폰으로 복귀.</span><a class="headerlink" href="#id5" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id6">
+<a class="reference internal image-reference" href="../_images/rqt_graph_1_exploration.png"><img alt="../_images/rqt_graph_1_exploration.png" src="../_images/rqt_graph_1_exploration.png" style="width: 80%;" /></a>
+<figcaption>
+<p><span class="caption-text">이전 구조 rqt_graph 1: 탐색·내비게이션 (타원 = 노드, 사각형 = 토픽, 점선 = 액션).</span><a class="headerlink" href="#id6" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id7">
+<a class="reference internal image-reference" href="../_images/rqt_graph_2_command_comm.png"><img alt="../_images/rqt_graph_2_command_comm.png" src="../_images/rqt_graph_2_command_comm.png" style="width: 80%;" /></a>
+<figcaption>
+<p><span class="caption-text">이전 구조 rqt_graph 2: 명령·통신·사람 인식.</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<section id="id3">
+<h3>이전 구조에서 바뀐 것<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>이전</p></th>
+<th class="head"><p>지금 (임무 v2)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>건물 한 채 (<code class="docutils literal notranslate"><span class="pre">disaster.world</span></code>)</p></td>
+<td><p>세트 4 개 + 공동 건물 (<code class="docutils literal notranslate"><span class="pre">mission.world</span></code>, <code class="docutils literal notranslate"><span class="pre">make_world.py</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p>Husky 정지</p></td>
+<td><p>Husky 자율주행 (<code class="docutils literal notranslate"><span class="pre">husky_driver</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>구역 경계 y = 0 고정 (<code class="docutils literal notranslate"><span class="pre">husky_zone_planner</span></code>)</p></td>
+<td><p>세트마다 구역 사각형 (<code class="docutils literal notranslate"><span class="pre">/mission/state</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">husky_comm_switch</span></code>, <code class="docutils literal notranslate"><span class="pre">husky_survivor_board</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">husky_mission</span></code> 하나로</p></td>
+</tr>
+<tr class="row-even"><td><p>스폰으로 복귀</p></td>
+<td><p>세트마다 탐색 시작 위치로 복귀</p></td>
+</tr>
+<tr class="row-odd"><td><p>지도 병합 = 스폰 자세</p></td>
+<td><p>+ 세트 도착 때 Husky 기준 보정</p></td>
+</tr>
+<tr class="row-even"><td><p>—</p></td>
+<td><p>A1 추종 (<code class="docutils literal notranslate"><span class="pre">a1_follower</span></code>)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h3>이전 구조 성능 (참고)<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>실행 (시뮬 시간)</p></th>
+<th class="head"><p>면적 300 s m²</p></th>
+<th class="head"><p>면적 600 s m²</p></th>
+<th class="head"><p>멈춤 합 s</p></th>
+<th class="head"><p>홈 도착</p></th>
+<th class="head"><p>마네킹 /3</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>fix13 (900 s)</p></td>
+<td><p>106.5</p></td>
+<td><p>118.5</p></td>
+<td><p>304</p></td>
+<td><p>1/2</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>fix12 (900 s)</p></td>
+<td><p>88.7</p></td>
+<td><p>110.3</p></td>
+<td><p>104</p></td>
+<td><p>0/2</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>fix12 (600 s)</p></td>
+<td><p>104.9</p></td>
+<td><p>115.7</p></td>
+<td><p>60</p></td>
+<td><p>1/2</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>fix7 (600 s)</p></td>
+<td><p>82.6</p></td>
+<td><p>97.8</p></td>
+<td><p>104</p></td>
+<td><p>0/2</p></td>
+<td><p>1</p></td>
+</tr>
+</tbody>
+</table>
+<p>탐색 면적 차이는 실행 간 잡음(±20 m²) 안이었고, 이 경험에서 ‘한 변경·2 회·같은 시점 비교’ 실험 규칙이 나왔습니다.</p>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="limitations.html" class="btn btn-neutral float-left" title="남은 한계" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../contributing/docs_guide.html" class="btn btn-neutral float-right" title="문서 작성·빌드 가이드" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, nhd2642.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

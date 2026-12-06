@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="./">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>재난 탐색 시뮬레이션 문서 &mdash; 재난 탐색 시뮬레이션 문서</title>
+      <link rel="stylesheet" type="text/css" href="_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="_static/css/custom.css?v=566599ef" />
+
+  
+    <link rel="shortcut icon" href="_static/logo.svg"/>
+  <!--[if lt IE 9]>
+    <script src="_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="_static/jquery.js?v=5d32c60e"></script>
+        <script src="_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="_static/documentation_options.js?v=d8b12da4"></script>
+        <script src="_static/doctools.js?v=9a2dae69"></script>
+        <script src="_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="_static/copybutton.js?v=a5fa425f"></script>
+        <script src="_static/translations.js?v=e33e7ba0"></script>
+        <script src="_static/design-tabs.js?v=f930bc37"></script>
+        <script src="_static/js/lang_switch.js?v=fc8f32b2"></script>
+    <script src="_static/js/theme.js"></script>
+    <link rel="index" title="색인" href="genindex.html" />
+    <link rel="search" title="검색" href="search.html" />
+    <link rel="next" title="튜토리얼" href="tutorials/index.html" />
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="doc-lang" content="ko">
+  <meta name="doc-other-lang" content="en">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="#" class="icon icon-home">
+            재난 탐색 시뮬레이션
+              <img src="_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch">
+    <span class="lang-current">한국어</span>
+    <a class="lang-other" href="#" data-other-lang="en">English</a>
+  </div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">튜토리얼</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting_started/overview.html">프로젝트 개요</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started/installation.html">설치</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started/quickstart.html">빠른 시작: 첫 임무 실행</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/first_mission.html">1. 전체 임무 실행하고 지켜보기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/gui_manual_start.html">2. 화면 보며 직접 시작하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/comm_loss.html">3. 통신 끊김과 복귀 시험</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/partial_sets.html">4. 세트 하나만 돌리기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/reading_results.html">5. 결과 폴더 읽기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/editing_world.html">6. 월드 배치 바꾸기</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="concepts/index.html">개념</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="concepts/architecture.html">시스템 구조</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/mission_state_machine.html">임무 상태기계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/world_layout.html">월드와 배치 규칙</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/transit_following.html">이동: Husky 주행과 A1 추종</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/exploration.html">탐색: SLAM부터 Nav2까지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/terrain_perception.html">지형 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/survivor_detection.html">사람 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/communication_return.html">통신·복귀·명령 중재</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/coordinates_time.html">좌표계와 시간</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/locomotion.html">A1 보행 (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="how_to/index.html">How-To 가이드</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="how_to/run_unit_tests.html">단위 시험 실행하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how_to/docker.html">Docker 로 빌드와 단위 시험 확인하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how_to/teleop.html">A1 직접 조종하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how_to/web_control.html">웹 관제로 임무 지켜보기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how_to/diagnostics.html">진단 도구 쓰기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how_to/measure_gait.html">보행 속도 응답 재기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how_to/tune_parameters.html">파라미터 조정하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how_to/troubleshooting.html">문제 해결</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/index.html">레퍼런스</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/packages.html">패키지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/interfaces.html">임무 인터페이스 (mission_interfaces)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/nodes.html">노드</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/topics.html">토픽</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/launch_and_scripts.html">launch 와 스크립트</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/results_format.html">결과 파일 형식</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="service/deployment.html">서비스 설계</a></li>
+<li class="toctree-l1"><a class="reference internal" href="results/index.html">결과와 한계</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="results/test_results.html">시험 결과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="results/limitations.html">남은 한계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="results/history.html">개발 이력과 이전 구조</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="contributing/docs_guide.html">문서 작성·빌드 가이드</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="#">재난 탐색 시뮬레이션</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="#" class="icon icon-home" aria-label="Home"></a></li>
+      <li class="breadcrumb-item active">재난 탐색 시뮬레이션 문서</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="tutorials/index.html" class="btn btn-neutral float-right" title="튜토리얼" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>재난 탐색 시뮬레이션 문서<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>재난 탐색 시뮬레이션의 통합 문서입니다. 튜토리얼, 개념, How-To 가이드, 레퍼런스, 서비스 설계, 시험 결과를 한 곳에 모았습니다.</p>
+<p><a class="reference external" href="https://gazebosim.org/">Gazebo Sim</a> 위에 만든 재난 현장에서 <strong>로봇 세 대가 한 팀으로</strong> 움직입니다.</p>
+<ul class="simple">
+<li><p><strong>Husky (Clearpath A200)</strong> 는 바퀴 로봇입니다. 도로를 따라 각 건물 세트 앞 주차점까지 자율주행하고, 임무 단계를 정하며, A1 이 찾은 사람을 모읍니다.</p></li>
+<li><p><strong>A1 두 대 (<code class="docutils literal notranslate"><span class="pre">a1_1</span></code>, <code class="docutils literal notranslate"><span class="pre">a1_2</span></code>)</strong> 는 <a class="reference external" href="https://github.com/chvmp/champ">CHAMP</a> 보행 제어기로 걷는 사족 로봇입니다. 이동할 때는 Husky 뒤 자기 자리를 따라가고, 도착하면 남쪽(<code class="docutils literal notranslate"><span class="pre">a1_1</span></code>)·북쪽(<code class="docutils literal notranslate"><span class="pre">a1_2</span></code>) 건물에 들어가 프런티어 탐색으로 지도를 만듭니다.</p></li>
+<li><p>사람(마네킹)을 카메라로 찾으면 1 초 멈추고 위치를 Husky 에 보냅니다. Husky 와 통신이 끊기면 지나온 길을 되짚어 돌아옵니다.</p></li>
+</ul>
+<p>전체 임무(세트 4개 + 공동 건물, 사람 11명)는 시뮬 시간 약 880~1,130 초, 실제로는 약 50 분 걸립니다. 최종 설정을 10 회 반복했을 때 <strong>9 회 성공, 사람 110 명 중 109 명을 1 m 안으로 발견, 넘어짐 0</strong> 이었습니다 (<a class="reference internal" href="results/test_results.html"><span class="doc">시험 결과</span></a>).</p>
+<p><img alt="임무 배치도" src="_images/mission_layout.png" /></p>
+<section id="id2">
+<h2>이 사이트 사용법<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><a class="reference internal" href="tutorials/index.html"><span class="doc">튜토리얼</span></a>: 설치부터 첫 임무 실행, 결과 읽기까지 따라 하며 배웁니다.</p></li>
+<li><p><a class="reference internal" href="concepts/index.html"><span class="doc">개념</span></a>: 왜 이렇게 설계했고 안에서 어떻게 동작하는지 설명합니다.</p></li>
+<li><p><a class="reference internal" href="how_to/index.html"><span class="doc">How-To 가이드</span></a>: “이걸 하려면 어떻게 하지?”에 답합니다.</p></li>
+<li><p><a class="reference internal" href="reference/index.html"><span class="doc">레퍼런스</span></a>: 패키지, 노드, 토픽, 인터페이스, 파일 형식을 찾아봅니다.</p></li>
+<li><p><a class="reference internal" href="service/deployment.html"><span class="doc">서비스 정의와 실제 구현 설계</span></a>: 제안하는 생존자 탐색 서비스와 실제 구현 설계입니다.</p></li>
+<li><p><a class="reference internal" href="results/index.html"><span class="doc">결과와 한계</span></a>: 반복 시험 수치, 남은 한계, 개발 이력입니다.</p></li>
+<li><p><a class="reference internal" href="contributing/docs_guide.html"><span class="doc">문서 작성·빌드 가이드</span></a>: 이 사이트를 고치고 빌드하는 방법입니다.</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>목차<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/index.html">튜토리얼</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="getting_started/overview.html">프로젝트 개요</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started/installation.html">설치</a></li>
+<li class="toctree-l2"><a class="reference internal" href="getting_started/quickstart.html">빠른 시작: 첫 임무 실행</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/first_mission.html">1. 전체 임무 실행하고 지켜보기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/gui_manual_start.html">2. 화면 보며 직접 시작하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/comm_loss.html">3. 통신 끊김과 복귀 시험</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/partial_sets.html">4. 세트 하나만 돌리기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/reading_results.html">5. 결과 폴더 읽기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tutorials/editing_world.html">6. 월드 배치 바꾸기</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="concepts/index.html">개념</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="concepts/architecture.html">시스템 구조</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/mission_state_machine.html">임무 상태기계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/world_layout.html">월드와 배치 규칙</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/transit_following.html">이동: Husky 주행과 A1 추종</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/exploration.html">탐색: SLAM부터 Nav2까지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/terrain_perception.html">지형 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/survivor_detection.html">사람 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/communication_return.html">통신·복귀·명령 중재</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/coordinates_time.html">좌표계와 시간</a></li>
+<li class="toctree-l2"><a class="reference internal" href="concepts/locomotion.html">A1 보행 (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="how_to/index.html">How-To 가이드</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="how_to/run_unit_tests.html">단위 시험 실행하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how_to/docker.html">Docker 로 빌드와 단위 시험 확인하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how_to/teleop.html">A1 직접 조종하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how_to/web_control.html">웹 관제로 임무 지켜보기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how_to/diagnostics.html">진단 도구 쓰기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how_to/measure_gait.html">보행 속도 응답 재기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how_to/tune_parameters.html">파라미터 조정하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="how_to/troubleshooting.html">문제 해결</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="reference/index.html">레퍼런스</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="reference/packages.html">패키지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/interfaces.html">임무 인터페이스 (mission_interfaces)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/nodes.html">노드</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/topics.html">토픽</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/launch_and_scripts.html">launch 와 스크립트</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/results_format.html">결과 파일 형식</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="service/deployment.html">서비스 설계</a></li>
+<li class="toctree-l1"><a class="reference internal" href="results/index.html">결과와 한계</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="results/test_results.html">시험 결과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="results/limitations.html">남은 한계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="results/history.html">개발 이력과 이전 구조</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="contributing/docs_guide.html">문서 작성·빌드 가이드</a></li>
+</ul>
+</div>
+</section>
+<section id="id4">
+<h2>처음이라면 이 순서로<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<ol class="arabic simple">
+<li><p><a class="reference internal" href="getting_started/overview.html"><span class="doc">프로젝트 개요</span></a> — 무엇이 어떻게 움직이는지 5 분 개요</p></li>
+<li><p><a class="reference internal" href="service/deployment.html"><span class="doc">서비스 정의와 실제 구현 설계</span></a> → <a class="reference internal" href="reference/interfaces.html"><span class="doc">임무 인터페이스 (mission_interfaces)</span></a> — 어떤 서비스이고 어떻게 요청하는지</p></li>
+<li><p><a class="reference internal" href="getting_started/installation.html"><span class="doc">설치</span></a> → <a class="reference internal" href="getting_started/quickstart.html"><span class="doc">빠른 시작: 첫 임무 실행</span></a> — 설치하고 임무 한 번 돌리기</p></li>
+<li><p><a class="reference internal" href="tutorials/reading_results.html"><span class="doc">5. 결과 폴더 읽기</span></a> — 결과 폴더 읽는 법</p></li>
+<li><p><a class="reference internal" href="concepts/architecture.html"><span class="doc">시스템 구조</span></a> — 노드와 토픽이 어떻게 이어지는지</p></li>
+</ol>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="tutorials/index.html" class="btn btn-neutral float-right" title="튜토리얼" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, nhd2642.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

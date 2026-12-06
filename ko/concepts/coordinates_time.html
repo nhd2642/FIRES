@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>좌표계와 시간 &mdash; 재난 탐색 시뮬레이션 문서</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=566599ef" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=d8b12da4"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=a5fa425f"></script>
+        <script src="../_static/translations.js?v=e33e7ba0"></script>
+        <script src="../_static/design-tabs.js?v=f930bc37"></script>
+        <script src="../_static/js/lang_switch.js?v=fc8f32b2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="A1 보행 (CHAMP)" href="locomotion.html" />
+    <link rel="prev" title="통신·복귀·명령 중재" href="communication_return.html" />
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="doc-lang" content="ko">
+  <meta name="doc-other-lang" content="en">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            재난 탐색 시뮬레이션
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch">
+    <span class="lang-current">한국어</span>
+    <a class="lang-other" href="#" data-other-lang="en">English</a>
+  </div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">튜토리얼</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/overview.html">프로젝트 개요</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">설치</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quickstart.html">빠른 시작: 첫 임무 실행</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/first_mission.html">1. 전체 임무 실행하고 지켜보기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/gui_manual_start.html">2. 화면 보며 직접 시작하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/comm_loss.html">3. 통신 끊김과 복귀 시험</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/partial_sets.html">4. 세트 하나만 돌리기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/reading_results.html">5. 결과 폴더 읽기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/editing_world.html">6. 월드 배치 바꾸기</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">개념</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">시스템 구조</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mission_state_machine.html">임무 상태기계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="world_layout.html">월드와 배치 규칙</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transit_following.html">이동: Husky 주행과 A1 추종</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exploration.html">탐색: SLAM부터 Nav2까지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="terrain_perception.html">지형 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="survivor_detection.html">사람 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="communication_return.html">통신·복귀·명령 중재</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">좌표계와 시간</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locomotion.html">A1 보행 (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../how_to/index.html">How-To 가이드</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/run_unit_tests.html">단위 시험 실행하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/docker.html">Docker 로 빌드와 단위 시험 확인하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/teleop.html">A1 직접 조종하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/diagnostics.html">진단 도구 쓰기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/measure_gait.html">보행 속도 응답 재기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/tune_parameters.html">파라미터 조정하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/troubleshooting.html">문제 해결</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">레퍼런스</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/packages.html">패키지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/interfaces.html">임무 인터페이스 (mission_interfaces)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/nodes.html">노드</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/topics.html">토픽</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/launch_and_scripts.html">launch 와 스크립트</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/results_format.html">결과 파일 형식</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../service/deployment.html">서비스 설계</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../results/index.html">결과와 한계</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../results/test_results.html">시험 결과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/limitations.html">남은 한계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/history.html">개발 이력과 이전 구조</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/docs_guide.html">문서 작성·빌드 가이드</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">재난 탐색 시뮬레이션</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">개념</a></li>
+      <li class="breadcrumb-item active">좌표계와 시간</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="communication_return.html" class="btn btn-neutral float-left" title="통신·복귀·명령 중재" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="locomotion.html" class="btn btn-neutral float-right" title="A1 보행 (CHAMP)" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>좌표계와 시간<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<section id="id2">
+<h2>좌표계<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<div class="graphviz"><object data="../_images/graphviz-a3422d931abf065fbaeb3357a087ab340cfc09e3.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph frames {
+  rankdir=TB; nodesep=0.4; ranksep=0.4;
+  node [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#1F242B&quot;, fontcolor=&quot;white&quot;, color=&quot;#1F242B&quot;, margin=&quot;0.15,0.06&quot;, fontsize=11];
+  edge [color=&quot;#7A8494&quot;, arrowsize=0.7, fontsize=9];
+  world [label=&quot;world (Gazebo)\n= shared_map frame&quot;, fillcolor=&quot;#C8102E&quot;, color=&quot;#C8102E&quot;];
+  m1 [label=&quot;a1_1 map&quot;]; o1 [label=&quot;a1_1 odom&quot;]; b1 [label=&quot;a1_1 base_footprint&quot;];
+  m2 [label=&quot;a1_2 map&quot;]; o2 [label=&quot;a1_2 odom&quot;]; b2 [label=&quot;a1_2 base_footprint&quot;];
+  hp [label=&quot;/husky/pose\n(world, wheel speed x IMU yaw)&quot;, fillcolor=&quot;#3A4250&quot;, color=&quot;#3A4250&quot;];
+  world -&gt; m1 [label=&quot; spawn pose\n+ pose_fix shift&quot;]; world -&gt; m2 [label=&quot; spawn pose\n+ pose_fix shift&quot;];
+  m1 -&gt; o1 [label=&quot; slam_toolbox&quot;]; o1 -&gt; b1 [label=&quot; EKF&quot;]; m2 -&gt; o2 [label=&quot; slam_toolbox&quot;]; o2 -&gt; b2 [label=&quot; EKF&quot;];
+  world -&gt; hp [style=dashed];
+}</p></object></div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>프레임</p></th>
+<th class="head"><p>누가 정함</p></th>
+<th class="head"><p>쓰는 곳</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">world</span></code></p></td>
+<td><p>Gazebo 월드</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mission.yaml</span></code> 의 모든 좌표, <code class="docutils literal notranslate"><span class="pre">/husky/pose</span></code>, <code class="docutils literal notranslate"><span class="pre">/husky/goal</span></code>, 구역 사각형, <code class="docutils literal notranslate"><span class="pre">pose_fix</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">shared_map</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nav_goal_bridge</span></code> (= world 와 같은 방향·원점)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/shared_map</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/pose_shared</span></code>, 프런티어 후보, 목표 배정, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/home_shared</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;ns&gt;</span></code> 의 <code class="docutils literal notranslate"><span class="pre">map</span></code></p></td>
+<td><p>slam_toolbox</p></td>
+<td><p>그 로봇의 SLAM 지도, Nav2 전역 계획, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/nav_goal_local</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/home_local</span></code>, 사람 표시</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;ns&gt;</span></code> 의 <code class="docutils literal notranslate"><span class="pre">odom</span></code></p></td>
+<td><p>EKF (<code class="docutils literal notranslate"><span class="pre">state_estimation</span></code>)</p></td>
+<td><p>Nav2 국소 계획, breadcrumb 복귀, 지형 층</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">&lt;ns&gt;</span></code> 의 <code class="docutils literal notranslate"><span class="pre">base_footprint</span></code></p></td>
+<td><p>EKF</p></td>
+<td><p>로봇 몸</p></td>
+</tr>
+</tbody>
+</table>
+<section id="tf">
+<h3>로봇마다 TF 가 따로<a class="headerlink" href="#tf" title="Link to this heading"></a></h3>
+<p>A1 두 대는 각자 <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/tf</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/tf_static</span></code> 에 TF 를 냅니다(프레임 이름은 둘 다 <code class="docutils literal notranslate"><span class="pre">map</span></code>, <code class="docutils literal notranslate"><span class="pre">odom</span></code>, <code class="docutils literal notranslate"><span class="pre">base_footprint</span></code>). 그래서 RViz 는 로봇마다 하나씩, <code class="docutils literal notranslate"><span class="pre">/tf:=/&lt;ns&gt;/tf</span></code> 로 리맵해서 띄웁니다. 두 로봇을 한 좌표에서 보는 곳은 <code class="docutils literal notranslate"><span class="pre">shared_map</span></code> 입니다.</p>
+</section>
+<section id="map">
+<h3>map → 월드 정렬<a class="headerlink" href="#map" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">nav_goal_bridge</span></code> 는 각 로봇 map 을 <strong>스폰 자세만큼 평행이동</strong>해서 월드에 놓습니다. 처음 회전은 0 입니다 — map 은 IMU 의 ENU 방향으로 시작하므로 이미 월드와 같은 방향입니다. 세트 도착 때 <code class="docutils literal notranslate"><span class="pre">pose_fix</span></code> 를 받으면 그만큼 더 옮깁니다.</p>
+<p>SLAM 지도는 임무 동안 월드에 비해 조금씩 돕니다 (0.5~2.8°). 그래서 탐색 단계로 넘어갈 때마다 정렬의 회전을 odom(IMU) 방향에 맞춥니다 (R1, 2026-11-28: 직전 5 s map→odom 방향 평균, 로봇 위치 중심). 정렬 (x, y, θ, <code class="docutils literal notranslate"><span class="pre">공유</span> <span class="pre">=</span> <span class="pre">R(θ)·map</span> <span class="pre">+</span> <span class="pre">(x,</span> <span class="pre">y)</span></code>) 은 <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/map_anchor</span></code> 로 내보내고 <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code> 이 사람 위치 변환에 같은 값을 씁니다.</p>
+<p>이 방식은 <strong>스폰 자세를 안다</strong>는 가정에 기대고 있습니다. 시작 위치가 바뀌면 어긋나며, 지도끼리 스캔 매칭으로 맞추는 방식은 아닙니다.</p>
+</section>
+<section id="husky">
+<h3>좌표 기준은 Husky<a class="headerlink" href="#husky" title="Link to this heading"></a></h3>
+<p>A1 의 SLAM 은 흐르지만 Husky 자세 추정(바퀴 속도 × IMU yaw)은 40 m 에 0.15 m 안이었습니다. 그래서 세트마다 A1 지도를 Husky 기준으로 다시 맞춥니다 (<a class="reference internal" href="transit_following.html"><span class="doc">이동: Husky 주행과 A1 추종</span></a>).</p>
+</section>
+<section id="id3">
+<h3>평가용 정답<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<p><code class="docutils literal notranslate"><span class="pre">mission_watch.py</span></code> 는 Gazebo 정답(<code class="docutils literal notranslate"><span class="pre">/&lt;이름&gt;/odom/ground_truth</span></code>)으로 위치·오차·거리를 잽니다. <strong>로봇 노드는 이 값을 쓰지 않습니다.</strong> 평가 전용입니다.</p>
+</section>
+</section>
+<section id="id4">
+<h2>시간<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<section id="id5">
+<h3>시뮬 시간이 기준<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<p>모든 노드는 <code class="docutils literal notranslate"><span class="pre">use_sim_time:</span> <span class="pre">true</span></code> 입니다. 임무의 한도(탐색 1,500 s, 완료 판정 10 s, 목표 90 s …)는 전부 시뮬 초입니다. RTF 가 0.2~0.4 라서 시뮬 약 1,000 s 임무가 실제로 약 50 분입니다.</p>
+<p>예외는 두 곳입니다.</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">return_relay</span></code> 의 하트비트 끊김 판정 (벽시계 1 s) — 사용자가 체감하는 통신 단절 시간과 맞추려고.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> 의 옮겨 보기 최대 시간 <code class="docutils literal notranslate"><span class="pre">nudge_time</span></code> (벽시계 20 s).</p></li>
+</ul>
+</section>
+<section id="clock-slow">
+<h3>/clock_slow<a class="headerlink" href="#clock-slow" title="Link to this heading"></a></h3>
+<p>Gazebo 는 시뮬 스텝마다(1 kHz) <code class="docutils literal notranslate"><span class="pre">/clock</span></code> 을 냅니다. CHAMP 보행 제어(C++)는 이 속도가 필요하지만, rclpy 노드는 <code class="docutils literal notranslate"><span class="pre">/clock</span></code> 을 받는 것만으로 노드마다 CPU 약 20 % 를 썼습니다(2026-11-12 측정 당시 파이썬 노드 14 개, RTF 0.36).</p>
+<p><code class="docutils literal notranslate"><span class="pre">clock_throttle</span></code> 노드가 <code class="docutils literal notranslate"><span class="pre">/clock</span></code> 을 받아 <strong>50 Hz <code class="docutils literal notranslate"><span class="pre">/clock_slow</span></code></strong> 로 다시 냅니다. <code class="docutils literal notranslate"><span class="pre">mission.launch.py</span></code> 는 파이썬 노드 전부를 <code class="docutils literal notranslate"><span class="pre">/clock:=/clock_slow</span></code> 로 리맵해서 띄웁니다. TF 발행도 200 → 50 Hz 로 낮췄습니다.</p>
+<div class="admonition tip">
+<p class="admonition-title">팁</p>
+<p>새 파이썬 노드를 추가할 때는 <code class="docutils literal notranslate"><span class="pre">mission.launch.py</span></code> 의 <code class="docutils literal notranslate"><span class="pre">node()</span></code> 도우미를 쓰면 리맵이 자동으로 들어갑니다. 직접 띄울 때는 <code class="docutils literal notranslate"><span class="pre">-r</span> <span class="pre">/clock:=/clock_slow</span></code> 를 잊지 마세요.</p>
+</div>
+</section>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="communication_return.html" class="btn btn-neutral float-left" title="통신·복귀·명령 중재" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="locomotion.html" class="btn btn-neutral float-right" title="A1 보행 (CHAMP)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, nhd2642.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

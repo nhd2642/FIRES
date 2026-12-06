@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>패키지 &mdash; 재난 탐색 시뮬레이션 문서</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=566599ef" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=d8b12da4"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=a5fa425f"></script>
+        <script src="../_static/translations.js?v=e33e7ba0"></script>
+        <script src="../_static/design-tabs.js?v=f930bc37"></script>
+        <script src="../_static/js/lang_switch.js?v=fc8f32b2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="임무 인터페이스 (mission_interfaces)" href="interfaces.html" />
+    <link rel="prev" title="레퍼런스" href="index.html" />
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="doc-lang" content="ko">
+  <meta name="doc-other-lang" content="en">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            재난 탐색 시뮬레이션
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch">
+    <span class="lang-current">한국어</span>
+    <a class="lang-other" href="#" data-other-lang="en">English</a>
+  </div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">튜토리얼</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/overview.html">프로젝트 개요</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">설치</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quickstart.html">빠른 시작: 첫 임무 실행</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/first_mission.html">1. 전체 임무 실행하고 지켜보기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/gui_manual_start.html">2. 화면 보며 직접 시작하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/comm_loss.html">3. 통신 끊김과 복귀 시험</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/partial_sets.html">4. 세트 하나만 돌리기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/reading_results.html">5. 결과 폴더 읽기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/editing_world.html">6. 월드 배치 바꾸기</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">개념</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/architecture.html">시스템 구조</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/mission_state_machine.html">임무 상태기계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/world_layout.html">월드와 배치 규칙</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/transit_following.html">이동: Husky 주행과 A1 추종</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/exploration.html">탐색: SLAM부터 Nav2까지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/terrain_perception.html">지형 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/survivor_detection.html">사람 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/communication_return.html">통신·복귀·명령 중재</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/coordinates_time.html">좌표계와 시간</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/locomotion.html">A1 보행 (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../how_to/index.html">How-To 가이드</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/run_unit_tests.html">단위 시험 실행하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/docker.html">Docker 로 빌드와 단위 시험 확인하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/teleop.html">A1 직접 조종하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/diagnostics.html">진단 도구 쓰기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/measure_gait.html">보행 속도 응답 재기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/tune_parameters.html">파라미터 조정하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/troubleshooting.html">문제 해결</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">레퍼런스</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">패키지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interfaces.html">임무 인터페이스 (mission_interfaces)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nodes.html">노드</a></li>
+<li class="toctree-l2"><a class="reference internal" href="topics.html">토픽</a></li>
+<li class="toctree-l2"><a class="reference internal" href="launch_and_scripts.html">launch 와 스크립트</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="results_format.html">결과 파일 형식</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../service/deployment.html">서비스 설계</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../results/index.html">결과와 한계</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../results/test_results.html">시험 결과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/limitations.html">남은 한계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/history.html">개발 이력과 이전 구조</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/docs_guide.html">문서 작성·빌드 가이드</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">재난 탐색 시뮬레이션</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">레퍼런스</a></li>
+      <li class="breadcrumb-item active">패키지</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="index.html" class="btn btn-neutral float-left" title="레퍼런스" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="interfaces.html" class="btn btn-neutral float-right" title="임무 인터페이스 (mission_interfaces)" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>패키지<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>모든 패키지는 <code class="docutils literal notranslate"><span class="pre">code/ros2_hw_gz_src/</span></code> 에 있습니다 (<code class="docutils literal notranslate"><span class="pre">ws/src</span></code> 가 이곳을 가리킴).</p>
+<section id="comm-relay-ament-python">
+<h2>comm_relay (ament_python)<a class="headerlink" href="#comm-relay-ament-python" title="Link to this heading"></a></h2>
+<p>임무 계층. 이 프로젝트에서 새로 만든 코드 대부분.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>경로</p></th>
+<th class="head"><p>내용</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">comm_relay/husky_mission.py</span></code></p></td>
+<td><p>임무 단계, 사용자 요청(액션·서비스), 하트비트, 사람 집계</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">comm_relay/husky_driver.py</span></code></p></td>
+<td><p>Husky 주행·위치 추정</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">comm_relay/a1_follower.py</span></code></p></td>
+<td><p>A1 추종, Husky 기준 자세 보정</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">comm_relay/nav_executor.py</span></code></p></td>
+<td><p>Nav2 계획·추종·실패 처리·완료·홈 복귀</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">comm_relay/return_relay.py</span></code></p></td>
+<td><p>통신 끊김 복귀</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">comm_relay/cmd_vel_arbiter.py</span></code></p></td>
+<td><p>속도 명령 중재</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">comm_relay/frontier_comm_filter.py</span></code></p></td>
+<td><p>구역·블랙리스트 프런티어 필터</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">comm_relay/survivor_detector.py</span></code></p></td>
+<td><p>사람 인식·위치·보고</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">comm_relay/clock_throttle.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/clock</span></code> → <code class="docutils literal notranslate"><span class="pre">/clock_slow</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">comm_relay/*_logic.py</span></code></p></td>
+<td><p>ROS 없는 판단 로직 (<code class="docutils literal notranslate"><span class="pre">drive</span></code>, <code class="docutils literal notranslate"><span class="pre">mission</span></code>, <code class="docutils literal notranslate"><span class="pre">return</span></code>, <code class="docutils literal notranslate"><span class="pre">nudge</span></code>, <code class="docutils literal notranslate"><span class="pre">survivor</span></code>, <code class="docutils literal notranslate"><span class="pre">arbiter</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">launch/mission.launch.py</span></code></p></td>
+<td><p>임무 계층 전체</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">tools/</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">run_mission.sh</span></code>, <code class="docutils literal notranslate"><span class="pre">mission_watch.py</span></code>, 진단 도구들</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">test/</span></code></p></td>
+<td><p>단위 시험</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="mission-interfaces-ament-cmake">
+<h2>mission_interfaces (ament_cmake)<a class="headerlink" href="#mission-interfaces-ament-cmake" title="Link to this heading"></a></h2>
+<p>직접 정의한 임무 인터페이스. 자세한 형식은 <a class="reference internal" href="interfaces.html"><span class="doc">임무 인터페이스 (mission_interfaces)</span></a>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>파일</p></th>
+<th class="head"><p>내용</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">action/RunMission.action</span></code></p></td>
+<td><p>임무 요청 (목표 세트 수 → 피드백 단계·찾은 수 → 결과 생존자 목록)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">srv/SetComm.srv</span></code>, <code class="docutils literal notranslate"><span class="pre">srv/GetSurvivors.srv</span></code></p></td>
+<td><p>통신 켜기/끄기, 생존자 조회</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">msg/MissionState.msg</span></code>, <code class="docutils literal notranslate"><span class="pre">msg/Zone.msg</span></code></p></td>
+<td><p>임무 단계·세트·로봇별 구역·통신</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">msg/SurvivorReport.msg</span></code>, <code class="docutils literal notranslate"><span class="pre">msg/SurvivorList.msg</span></code></p></td>
+<td><p>생존자 발견 보고, 확인한 생존자 목록</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a1-exploration-ament-cmake">
+<h2>a1_exploration (ament_cmake)<a class="headerlink" href="#a1-exploration-ament-cmake" title="Link to this heading"></a></h2>
+<p>SLAM·Nav2 launch 와 탐색 스크립트 (팀원 코드 기반).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>경로</p></th>
+<th class="head"><p>내용</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">launch/dual_slam.launch.py</span></code></p></td>
+<td><p>로봇별 slam_toolbox + scan_ready_relay</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">launch/slam.launch.py</span></code></p></td>
+<td><p>로봇 한 대 SLAM</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">launch/nav2_planners.launch.py</span></code></p></td>
+<td><p>로봇별 planner_server + 전역 비용지도</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">launch/nav2_controllers.launch.py</span></code></p></td>
+<td><p>로봇별 controller_server (MPPI) + 국소 비용지도</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">config/slam_params.yaml</span></code></p></td>
+<td><p>slam_toolbox 설정</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scripts/nav_goal_bridge.py</span></code></p></td>
+<td><p>지도 병합(<code class="docutils literal notranslate"><span class="pre">shared_map_with_robots</span></code> 상속), 좌표 변환</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scripts/frontier_detector.py</span></code></p></td>
+<td><p>프런티어 추출</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scripts/goal_assigner.py</span></code></p></td>
+<td><p>두 로봇 목표 배정</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scripts/scan_ready_relay.py</span></code></p></td>
+<td><p>스캔 전처리 (기울기·다른 로봇)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scripts/shared_map_merger.py</span></code>, <code class="docutils literal notranslate"><span class="pre">shared_map_with_robots.py</span></code></p></td>
+<td><p>병합 기반 클래스</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scripts/preview_nav2_paths.py</span></code>, <code class="docutils literal notranslate"><span class="pre">test_follow_paths.py</span></code></p></td>
+<td><p>개발용</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="terrain-perception-ament-python">
+<h2>terrain_perception (ament_python)<a class="headerlink" href="#terrain-perception-ament-python" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>경로</p></th>
+<th class="head"><p>내용</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">terrain_perception/terrain_node.py</span></code></p></td>
+<td><p>깊이 점구름 → 위험 칸 / 빈 칸</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">terrain_perception/grid.py</span></code></p></td>
+<td><p>위험 판정·기억 (ROS 없음)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">terrain_perception/nav2_patch.py</span></code></p></td>
+<td><p>Nav2 launch 에 지형 층 패치</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">launch/terrain.launch.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">max_step</span></code>, <code class="docutils literal notranslate"><span class="pre">cloud_frame</span></code> 인자</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tools/terrain_setup.sh</span></code>, <code class="docutils literal notranslate"><span class="pre">tools/fake_depth.py</span></code></p></td>
+<td><p>패치 적용, 가짜 깊이 입력</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="disaster-sim-ament-cmake">
+<h2>disaster_sim (ament_cmake)<a class="headerlink" href="#disaster-sim-ament-cmake" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>경로</p></th>
+<th class="head"><p>내용</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scripts/make_world.py</span></code></p></td>
+<td><p><strong>배치 원본</strong> → <code class="docutils literal notranslate"><span class="pre">worlds/mission.world</span></code>, <code class="docutils literal notranslate"><span class="pre">config/mission.yaml</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">launch/sim.launch.py</span></code></p></td>
+<td><p>월드 + Husky + A1 두 대 (<code class="docutils literal notranslate"><span class="pre">gui</span></code>, <code class="docutils literal notranslate"><span class="pre">start_set</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">launch/world.launch.py</span></code></p></td>
+<td><p>월드만 (<code class="docutils literal notranslate"><span class="pre">world</span></code>, <code class="docutils literal notranslate"><span class="pre">gui</span></code>, <code class="docutils literal notranslate"><span class="pre">render_engine</span></code>, <code class="docutils literal notranslate"><span class="pre">software_rendering</span></code> …)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">models/husky/</span></code></p></td>
+<td><p>Husky A200 (DiffDrive, 2D 라이다, IMU)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">models/person_standing/</span></code></p></td>
+<td><p>사람 모델</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">worlds/disaster.world</span></code></p></td>
+<td><p>이전 구조의 원본 맵</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a1-champ-ament-cmake">
+<h2>a1_champ (ament_cmake)<a class="headerlink" href="#a1-champ-ament-cmake" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>경로</p></th>
+<th class="head"><p>내용</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">urdf/a1.urdf.xacro</span></code></p></td>
+<td><p>A1 모델 + 센서 + ros2_control</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">config/gait.yaml</span></code>, <code class="docutils literal notranslate"><span class="pre">joints.yaml</span></code>, <code class="docutils literal notranslate"><span class="pre">links.yaml</span></code>, <code class="docutils literal notranslate"><span class="pre">ros_control.yaml</span></code></p></td>
+<td><p>CHAMP 설정</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">launch/a1.launch.py</span></code></p></td>
+<td><p>로봇 한 대 (<code class="docutils literal notranslate"><span class="pre">robot_ns</span></code>, <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code>, <code class="docutils literal notranslate"><span class="pre">z</span></code>, <code class="docutils literal notranslate"><span class="pre">yaw</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">launch/gait_test.launch.py</span></code>, <code class="docutils literal notranslate"><span class="pre">worlds/gait_test.world</span></code></p></td>
+<td><p>평지 보행 시험</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">scripts/gait_eval.py</span></code>, <code class="docutils literal notranslate"><span class="pre">joint_tracking.py</span></code>, <code class="docutils literal notranslate"><span class="pre">run_exp.sh</span></code></p></td>
+<td><p>보행 평가</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id2">
+<h2>그 밖<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>패키지</p></th>
+<th class="head"><p>내용</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">champ/</span></code></p></td>
+<td><p>CHAMP 보행 제어기 (<code class="docutils literal notranslate"><span class="pre">champ</span></code>, <code class="docutils literal notranslate"><span class="pre">champ_base</span></code>, <code class="docutils literal notranslate"><span class="pre">champ_msgs</span></code>, <code class="docutils literal notranslate"><span class="pre">champ_bringup</span></code>, <code class="docutils literal notranslate"><span class="pre">champ_description</span></code>, <code class="docutils literal notranslate"><span class="pre">champ_gazebo</span></code>, <code class="docutils literal notranslate"><span class="pre">champ_config</span></code>, <code class="docutils literal notranslate"><span class="pre">champ_navigation</span></code>)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">champ_teleop</span></code></p></td>
+<td><p>키보드·조이스틱 조종</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">a1_rl</span></code></p></td>
+<td><p>강화학습 보행 실험 (지금 임무에서는 안 씀)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="레퍼런스" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="interfaces.html" class="btn btn-neutral float-right" title="임무 인터페이스 (mission_interfaces)" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, nhd2642.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

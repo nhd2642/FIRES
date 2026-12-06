@@ -1,0 +1,1249 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Test Results &mdash; Disaster Exploration Sim Docs</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=566599ef" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=0feac86c"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=a5fa425f"></script>
+        <script src="../_static/design-tabs.js?v=f930bc37"></script>
+        <script src="../_static/js/lang_switch.js?v=fc8f32b2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Known Limitations" href="limitations.html" />
+    <link rel="prev" title="Results and limits" href="index.html" />
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="doc-lang" content="en">
+  <meta name="doc-other-lang" content="ko">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Disaster Exploration Sim
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch">
+    <span class="lang-current">English</span>
+    <a class="lang-other" href="#" data-other-lang="ko">한국어</a>
+  </div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/overview.html">Project Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quickstart.html">Quickstart: Your First Mission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/first_mission.html">1. Run and Watch a Full Mission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/gui_manual_start.html">2. Start It by Hand with the GUI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/comm_loss.html">3. Comm Loss and Return</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/partial_sets.html">4. Run a Single Set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/reading_results.html">5. Read a Result Folder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/editing_world.html">6. Change the World Layout</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/mission_state_machine.html">Mission State Machine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/world_layout.html">World &amp; Layout Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/transit_following.html">Transit: Husky Drive &amp; A1 Follow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/exploration.html">Exploration: SLAM to Nav2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/terrain_perception.html">Terrain Perception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/survivor_detection.html">Person Detection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/communication_return.html">Comm, Return &amp; Arbitration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/coordinates_time.html">Frames &amp; Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/locomotion.html">A1 Locomotion (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../how_to/index.html">How-To Guides</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/run_unit_tests.html">Run the Unit Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/docker.html">Check the build and unit tests with Docker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/teleop.html">Drive an A1 by Hand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/web_control.html">Watching a mission in the web control</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/diagnostics.html">Use the Diagnostic Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/measure_gait.html">Measure the Gait Speed Response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/tune_parameters.html">Tune Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/troubleshooting.html">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/packages.html">Packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/interfaces.html">Mission interfaces (mission_interfaces)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/nodes.html">Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/topics.html">Topics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/launch_and_scripts.html">Launch Files &amp; Scripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/results_format.html">Result File Formats</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../service/deployment.html">Service design</a></li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Results and limits</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Test Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="limitations.html">Known Limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="history.html">History &amp; Previous Architecture</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/docs_guide.html">Writing &amp; Building These Docs</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Disaster Exploration Sim</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Results and limits</a></li>
+      <li class="breadcrumb-item active">Test Results</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="index.html" class="btn btn-neutral float-left" title="Results and limits" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="limitations.html" class="btn btn-neutral float-right" title="Known Limitations" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="test-results">
+<h1>Test Results<a class="headerlink" href="#test-results" title="Link to this heading"></a></h1>
+<p>Test setup: Gazebo Sim headless, WSL2, RTF about 0.3 (2026-11-12 to 28). Positions and person truth come from Gazebo ground truth and are used <strong>for evaluation only</strong>.</p>
+<p>Verdict (<code class="docutils literal notranslate"><span class="pre">mission_watch.py</span></code>): <strong>PASS</strong> = reached the end + 0 falls + 0 exploration timeouts (REGROUP) + every person of the assigned sets reported within 1.0 m of truth + 0 home failures (added 2026-11-19; before that an A1 that gave up after 8 return attempts and stopped where it was still counted as returned).</p>
+<section id="summary">
+<h2>Summary<a class="headerlink" href="#summary" title="Link to this heading"></a></h2>
+<p>The final setup, repeated 10 times (2026-11-30 to 12-01, same code and same map). Criteria were written before the first run: <code class="docutils literal notranslate"><span class="pre">docs/experiments/Final2_반복_기준.txt</span></code> (Korean). A run succeeds only with PASS, exactly 11 person reports, all 11 within 1 m and no traceback in the logs.</p>
+<div class="sd-container-fluid sd-sphinx-override sd-mb-4 docutils">
+<div class="sd-row sd-row-cols-2 sd-row-cols-xs-2 sd-row-cols-sm-2 sd-row-cols-md-4 sd-row-cols-lg-4 sd-g-2 sd-g-xs-2 sd-g-sm-2 sd-g-md-2 sd-g-lg-2 docutils">
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-text-center docutils">
+<div class="sd-card-header docutils">
+<p class="sd-card-text"><strong>9 / 10</strong></p>
+</div>
+<div class="sd-card-body docutils">
+<p class="sd-card-text">successful runs (one-sided 95% lower bound 61%)</p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-text-center docutils">
+<div class="sd-card-header docutils">
+<p class="sd-card-text"><strong>109 / 110</strong></p>
+</div>
+<div class="sd-card-body docutils">
+<p class="sd-card-text">people found within 1 m</p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-text-center docutils">
+<div class="sd-card-header docutils">
+<p class="sd-card-text"><strong>0</strong></p>
+</div>
+<div class="sd-card-body docutils">
+<p class="sd-card-text">falls and return failures</p>
+</div>
+</div>
+</div>
+<div class="sd-col sd-d-flex-row docutils">
+<div class="sd-card sd-sphinx-override sd-w-100 sd-shadow-sm sd-text-center docutils">
+<div class="sd-card-header docutils">
+<p class="sd-card-text"><strong>879-1,132 s</strong></p>
+</div>
+<div class="sd-card-body docutils">
+<p class="sd-card-text">sim time (median 920 s)</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Run</p></th>
+<th class="head"><p>Result</p></th>
+<th class="head"><p>Sim time</p></th>
+<th class="head"><p>Person reports</p></th>
+<th class="head"><p>Max person position error</p></th>
+<th class="head"><p>SLAM max</p></th>
+<th class="head"><p>A1 footprint overlaps</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261130_235410_set0_rep_01</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>934 s</p></td>
+<td><p>11</p></td>
+<td><p>0.56 m</p></td>
+<td><p>0.29 m</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261201_011938_set0_rep_02</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>879 s</p></td>
+<td><p>11</p></td>
+<td><p>0.50 m</p></td>
+<td><p>0.22 m</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261201_021131_set0_rep_03</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>910 s</p></td>
+<td><p>11</p></td>
+<td><p>0.66 m</p></td>
+<td><p>0.28 m</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261201_030525_set0_rep_04</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>883 s</p></td>
+<td><p>11</p></td>
+<td><p>0.55 m</p></td>
+<td><p>0.28 m</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261201_040048_set0_rep_05</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>894 s</p></td>
+<td><p>11</p></td>
+<td><p>0.96 m</p></td>
+<td><p>0.31 m</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261201_045442_set0_rep_06</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>992 s</p></td>
+<td><p>11</p></td>
+<td><p>0.67 m</p></td>
+<td><p>0.36 m</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261201_055136_set0_rep_07</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>929 s</p></td>
+<td><p>11</p></td>
+<td><p>0.99 m</p></td>
+<td><p>0.28 m</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261201_064559_set0_rep_08</span></code></p></td>
+<td><p><strong>FAIL</strong> (10/11)</p></td>
+<td><p>1132 s</p></td>
+<td><p>11</p></td>
+<td><p>1.24 m</p></td>
+<td><p>0.30 m</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261201_075223_set0_rep_09</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>957 s</p></td>
+<td><p>11</p></td>
+<td><p>0.86 m</p></td>
+<td><p>0.28 m</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261201_084717_set0_rep_10</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>911 s</p></td>
+<td><p>11</p></td>
+<td><p>0.62 m</p></td>
+<td><p>0.36 m</p></td>
+<td><p>0</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>Person position error over 110 observations: mean 0.33 m, median 0.25 m, max 1.24 m. The observations repeat the same spots on one map, so they are not independent.</p></li>
+<li><p>The failed run (8th): one person in the common building was reported 1.24 m off. The first report was about 2.3 m wrong and averaging it with a later one did not bring it within 1 m. With the old 1.5 m merge distance it would have been 12 reports, which also fails (approximate, re-merged from the log). The range estimate is the unfixed cause.</p></li>
+<li><p>All reports counted exactly 11 in all 10 runs. In the 4th run Nav2 failed to come up three times and the script restarted the whole stack by itself.</p></li>
+<li><p>The A1 footprints overlapped once each in 2 runs (7.5 s and 5.0 s).</p></li>
+</ul>
+<section id="earlier-11-runs-while-the-setup-was-changing-11-27-to-30">
+<h3>Earlier 11 runs while the setup was changing (11-27 to 30)<a class="headerlink" href="#earlier-11-runs-while-the-setup-was-changing-11-27-to-30" title="Link to this heading"></a></h3>
+<p>All 11 passed (all 11 people each run, 0 falls). Sim time 872-1,046 s.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Run</p></th>
+<th class="head"><p>Changes by then</p></th>
+<th class="head"><p>Sim time</p></th>
+<th class="head"><p>Person reports</p></th>
+<th class="head"><p>SLAM max (a1_1, a1_2)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261127_085716_set0_s3full_2</span></code></p></td>
+<td><p>S3</p></td>
+<td><p>979 s</p></td>
+<td><p>12</p></td>
+<td><p>0.50, 0.44 m</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261127_095400_set0_s3full_1b</span></code></p></td>
+<td><p>S3</p></td>
+<td><p>1046 s</p></td>
+<td><p>12</p></td>
+<td><p>0.37, 0.28 m</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261127_212737_set0_w1full_1</span></code></p></td>
+<td><p>+ W1</p></td>
+<td><p>1006 s</p></td>
+<td><p>13</p></td>
+<td><p>0.35, 0.68 m</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261127_223034_set0_w1full_2</span></code></p></td>
+<td><p>+ W1</p></td>
+<td><p>987 s</p></td>
+<td><p>11</p></td>
+<td><p>0.25, 0.96 m</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261127_234156_set0_g1diag_1</span></code></p></td>
+<td><p>W1 (diagnostic columns only)</p></td>
+<td><p>904 s</p></td>
+<td><p>11</p></td>
+<td><p>0.28, 0.31 m</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261128_005121_set0_r1full_1</span></code></p></td>
+<td><p>+ R1</p></td>
+<td><p>872 s</p></td>
+<td><p>11</p></td>
+<td><p>0.23, 0.26 m</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261128_013855_set0_r1full_2</span></code></p></td>
+<td><p>+ R1</p></td>
+<td><p>1019 s</p></td>
+<td><p>12</p></td>
+<td><p>0.45, 0.23 m</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261129_201427_set0_p1full_1</span></code></p></td>
+<td><p>+ P1</p></td>
+<td><p>900 s</p></td>
+<td><p>12</p></td>
+<td><p>0.27, 0.22 m</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261129_212245_set0_p1full_2</span></code></p></td>
+<td><p>+ P1</p></td>
+<td><p>948 s</p></td>
+<td><p>12</p></td>
+<td><p>0.26, 0.25 m</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261130_110114_set0_m1full_1b</span></code></p></td>
+<td><p>+ M1</p></td>
+<td><p>930 s</p></td>
+<td><p>11</p></td>
+<td><p>0.27, 0.22 m</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261130_121006_set0_m1full_2</span></code></p></td>
+<td><p>+ M1</p></td>
+<td><p>906 s</p></td>
+<td><p>11</p></td>
+<td><p>0.22, 0.22 m</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>Runs of S4 (rejected) in the same period, and <code class="docutils literal notranslate"><span class="pre">s3full_1</span></code>, which never started because Nav2 failed to come up, and <code class="docutils literal notranslate"><span class="pre">m1full_1</span></code> (2026-11-30), where <code class="docutils literal notranslate"><span class="pre">a1_2</span></code> odom stopped at startup and exploration never began, are left out.</p></li>
+<li><p>A1-to-A1 contact and duplicate reports are not part of the PASS verdict (<a class="reference internal" href="limitations.html"><span class="doc">Known Limitations</span></a>).</p></li>
+</ul>
+</section>
+</section>
+<section id="robustness-experiments-2026-11-19-to-20">
+<h2>Robustness experiments (2026-11-19 to 20)<a class="headerlink" href="#robustness-experiments-2026-11-19-to-20" title="Link to this heading"></a></h2>
+<p>Complex obstacles are what shows robustness, so the layout was kept (a rule-breaking set 4 was even added) and navigation, gait and SLAM were changed instead.</p>
+<ul class="simple">
+<li><p><strong>Method</strong>: one behavior change per bundle, verdict criteria written before running, and the number of times the changed behavior actually fired counted first. The benchmark is a partial run of three hard scenes (set 2 south hall, set 4, common building) × 2.</p></li>
+<li><p><strong>Diagnosis</strong>: <code class="docutils literal notranslate"><span class="pre">motion.csv</span></code> + <code class="docutils literal notranslate"><span class="pre">stuck_report.py</span></code> split stalls (5 s of following with under 0.1 m of true motion) into gait vs. navigation. 99 % of baseline stall time was navigation (DWB zero commands, oscillation, turning in place).</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Bundle</p></th>
+<th class="head"><p>Change</p></th>
+<th class="head"><p>Benchmark result (6 runs)</p></th>
+<th class="head"><p>Verdict</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>baseline</p></td>
+<td><p>DWB + NavFn</p></td>
+<td><p>PASS 5/6, 1 home failure, stall total 397 s, 24 “Failed to make progress”, exploration total 2470 s</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>N2</p></td>
+<td><p>DWB reverse allowed + progress check 0.2 m</p></td>
+<td><p>PASS 1 of 5, 3 home failures, stalls up in every scene (back-and-forth oscillation, odom drift up to 4.19 m)</p></td>
+<td><p>rejected</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>N1</strong></p></td>
+<td><p><strong>local controller DWB → MPPI</strong> (forward 0-0.2 m/s, no reverse)</p></td>
+<td><p><strong>PASS 6/6, 0 home failures, stall total 56 s, 3 “Failed to make progress”, exploration total 2061 s</strong></p></td>
+<td><p><strong>adopted</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p>N3</p></td>
+<td><p>global planner NavFn → Smac 2D</p></td>
+<td><p>PASS 4 of 5, no exploration-time gain</p></td>
+<td><p>rejected</p></td>
+</tr>
+<tr class="row-even"><td><p>G2</p></td>
+<td><p>MPPI sideways steps (Omni, vy 0.1 m/s)</p></td>
+<td><p>PASS 6/6, stall 0 s, exploration total 2058 s</p></td>
+<td><p>adopted, then reverted</p></td>
+</tr>
+<tr class="row-odd"><td><p>S1</p></td>
+<td><p>slam_toolbox matching window / minimum travel</p></td>
+<td><p>8 replays of the same bag with the same settings gave max error 0.97-4.03 m — not reproducible</p></td>
+<td><p>stopped</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>E1</strong> (11-26)</p></td>
+<td><p><strong>custom interfaces + frontiers within 1 m of reached goals removed, frontiers under 0.5 m ignored + exploration max 0.35 m/s</strong> (tested together)</p></td>
+<td><p><strong>PASS 6/6, 0 home failures, exploration total 1281 s (−38 % vs N1), revisit ratio 17.6 → 14.0 %, mean follow speed 0.22-0.29 m/s</strong></p></td>
+<td><p><strong>adopted</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>S3</strong> (11-27)</p></td>
+<td><p><strong>slam_toolbox <code class="docutils literal notranslate"><span class="pre">minimum_travel_distance</span></code> 0.2 → 0</strong> (scans processed while turning in place on a slope)</p></td>
+<td><p><strong>ramp bench ×3: scans processed during the turn 0-1 → 30-33, max error 1.12-1.26 → 0.07-0.16 m. Full missions 2/2 PASS</strong> (below)</p></td>
+<td><p><strong>adopted</strong></p></td>
+</tr>
+<tr class="row-even"><td><p>S4 (11-27)</p></td>
+<td><p>gate which scans go to SLAM (<code class="docutils literal notranslate"><span class="pre">scan_ready_relay</span></code>: first by odom motion, then by walk/turn command)</p></td>
+<td><p>bench passed but full missions 0/2 PASS (people 10/11, 8/11). “no reachable goal for 90 s” 0 → 4-6, closed paths 0 → 39-58 lines</p></td>
+<td><p>rejected (keep S3)</p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>W1</strong> (11-27)</p></td>
+<td><p><strong>end-of-set wait <code class="docutils literal notranslate"><span class="pre">done_after</span></code> 30 → 10 s</strong> (“walking looks slow” check: both robots stood 30 s at every set end)</p></td>
+<td><p><strong>full missions 2/2 PASS (11/11), idle wait while exploring −99 / −105 s per robot, total 996 s (S3 1012 s, −1.6 %), sets ended early 0</strong> (below)</p></td>
+<td><p><strong>adopted</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>R1</strong> (11-28)</p></td>
+<td><p><strong>align the SLAM shared-pose heading to the odom (IMU) heading at every set</strong> (<code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/map_anchor</span></code>)</p></td>
+<td><p><strong>full missions 2/2 PASS (11/11), heading corrections 10/10, common-building SLAM max mean 0.22 m (baseline 0.34 m), distance-proportional error 0 cases (baseline 3 of 10)</strong> (below; only 2 runs, weak evidence). The later 10 repeat runs had overlaps in 2</p></td>
+<td><p><strong>adopted</strong></p></td>
+</tr>
+<tr class="row-odd"><td><p><strong>P1</strong> (11-29)</p></td>
+<td><p><strong>mark the other A1 in the local costmap</strong> (<code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/peer_obstacles</span></code>, <code class="docutils literal notranslate"><span class="pre">peer_layer</span></code>)</p></td>
+<td><p><strong>full missions 2/2 PASS (11/11), footprint overlaps 0 (5 of the previous 7 runs had one), standing robot pushed 0.</strong> Cost: one mutual standoff of about 22 s (below; only 2 runs, weak evidence)</p></td>
+<td><p><strong>adopted</strong></p></td>
+</tr>
+<tr class="row-even"><td><p><strong>M1</strong> (11-30)</p></td>
+<td><p><strong>distance within which the Husky merges person reports: 1.5 → 3.0 m</strong> (<code class="docutils literal notranslate"><span class="pre">SurvivorTally</span></code>)</p></td>
+<td><p><strong>full missions 2/2 PASS, exactly 11 reports, 11/11 people within 1 m.</strong> Two people closer than 3 m become one (below; only 2 runs, weak evidence)</p></td>
+<td><p><strong>adopted</strong></p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p><strong>Why G2 was reverted</strong>: while following, the body heading differed from the direction of travel by more than 20° in 45-50 % of samples (N1: 1-2 %). Walking at a slant half the time, the camera did not look where the robot was going, and in a full mission a person was missed at 0.63 m because they were outside the field of view. The stall reduction was also 0 s under N3 (DiffDrive), so it was taken as run-to-run noise.</p></li>
+<li><p><strong>Cost of MPPI</strong>: thousands of “control loop missed its desired rate” warnings per run (8,474-9,868 in the 10 repeat runs of the final setup; 10 Hz wall clock; DWB 0). See <a class="reference internal" href="limitations.html"><span class="doc">Known Limitations</span></a>.</p></li>
+<li><p><strong>E1 revisit numbers</strong>: revisit ratio = distance walked over 0.5 m cells already crossed more than 60 s earlier / distance walked (return path included). It dropped a lot for <code class="docutils literal notranslate"><span class="pre">a1_1</span></code> (set4 31 → 22/25 %, common 30/19 → 1/10 %); <code class="docutils literal notranslate"><span class="pre">a1_2</span></code> was higher than baseline in set4 run 2 (27 %) and common run 1 (21 %). The exploration-time gain comes from both speed and fewer revisits and was not split.</p></li>
+</ul>
+</section>
+<section id="full-missions-with-the-e1-setup-n1-custom-interfaces-revisit-prevention-0-35-m-s-5-sets-11-people">
+<h2>Full missions with the E1 setup (N1 + custom interfaces + revisit prevention + 0.35 m/s) — 5 sets, 11 people<a class="headerlink" href="#full-missions-with-the-e1-setup-n1-custom-interfaces-revisit-prevention-0-35-m-s-5-sets-11-people" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Run</p></th>
+<th class="head"><p>Result</p></th>
+<th class="head"><p>People</p></th>
+<th class="head"><p>Home fail / falls</p></th>
+<th class="head"><p>Sim time</p></th>
+<th class="head"><p>Exploration (set 1 / 2 / 3 / 4 / common)</p></th>
+<th class="head"><p>Stall</p></th>
+<th class="head"><p>SLAM max (a1_1, a1_2)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261126_162742_set0_e1full_1</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>11/11</p></td>
+<td><p>0 / 0</p></td>
+<td><p>1059 s</p></td>
+<td><p>113 / 128 / 132 / 216 / 263 s</p></td>
+<td><p>6 s</p></td>
+<td><p>0.22, 0.41 m</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261126_173431_set0_e1full_2</span></code></p></td>
+<td><p>FAIL</p></td>
+<td><p>10/11</p></td>
+<td><p>0 / 0</p></td>
+<td><p>1268 s</p></td>
+<td><p>129 / 136 / 137 / 225 / 416 s</p></td>
+<td><p>70 s</p></td>
+<td><p>0.61, 0.53 m</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>PASS 1/2, the same as the N1 full missions below (1/2). Total time 1910 / 1582 s → 1059 / 1268 s, revisit ratio 25.4 / 18.7 → 15.2 / 12.7 %.</p></li>
+<li><p>The person missed in run 2 (corner of the cluttered north room of set 4) was within the field of view of <code class="docutils literal notranslate"><span class="pre">a1_2</span></code> for over 10 s from 1.1 m away but was dropped by detection: the camera saw it at 0.93, but no lidar points were found in that direction (likely hidden behind boxes and pillars). Fewer revisits may have meant fewer second looks (one case).</p></li>
+</ul>
+</section>
+<section id="d1-11-26-to-27-person-detection-mobilenet-ssd-yolov4-tiny-locating-fixed-full-missions">
+<h2>D1 (11-26 to 27): person detection MobileNet-SSD → YOLOv4-tiny, locating fixed — full missions<a class="headerlink" href="#d1-11-26-to-27-person-detection-mobilenet-ssd-yolov4-tiny-locating-fixed-full-missions" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Run</p></th>
+<th class="head"><p>Result</p></th>
+<th class="head"><p>People</p></th>
+<th class="head"><p>Home fail / falls</p></th>
+<th class="head"><p>Sim time</p></th>
+<th class="head"><p>Exploration (set 1 / 2 / 3 / 4 / common)</p></th>
+<th class="head"><p>Stall</p></th>
+<th class="head"><p>SLAM max (a1_1, a1_2)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261127_000932_set0_d1bfull_1</span></code></p></td>
+<td><p>FAIL</p></td>
+<td><p>2/11</p></td>
+<td><p>0 / 0</p></td>
+<td><p>(stuck)</p></td>
+<td><p>stuck in transit after set 1</p></td>
+<td><p>-</p></td>
+<td><p>over 4 m (a1_1)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261127_011132_set0_d1bfull_2</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>11/11</p></td>
+<td><p>0 / 0</p></td>
+<td><p>1094 s</p></td>
+<td><p>118 / 158 / 125 / 205 / 262 s</p></td>
+<td><p>11 s</p></td>
+<td><p>0.21, 0.24 m</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>Cause 1 (miss in E1 run 2): SSD could not see people from the side (north person of set 4: 0.00 in 21 of 26 frames at 2-6.6 m). YOLOv4-tiny scored 0.53-0.94 on the same frames with 0 false positives. Set 4 partial runs: 2/2 PASS, that person found at 6.2-6.3 m (2.6-4.9 m with SSD).</p></li>
+<li><p>Cause 2 (north person of set 3 missed in the first YOLO-only full run): detected three times but dropped by locating. The depth estimated from the box height was compared with the straight-line lidar range (1/cos off at the edge of the view), and YOLO boxes are taller so the 1.75 m reference height underestimated the distance → compare depths, reference height 2.0 m.</p></li>
+<li><p>Two runs after the fix: run 1 stopped in transit because <code class="docutils literal notranslate"><span class="pre">a1_1</span></code>’s SLAM drifted 1.7 m on the south ramp of set 1 (unrelated to detection); run 2 PASS 11/11. Details in <code class="docutils literal notranslate"><span class="pre">docs/experiments/D1_기준.txt</span></code>.</p></li>
+</ul>
+</section>
+<section id="s3-11-27-slam-gets-no-scans-while-turning-in-place-on-a-slope-minimum-travel-distance-0-2-0">
+<h2>S3 (11-27): SLAM gets no scans while turning in place on a slope → <code class="docutils literal notranslate"><span class="pre">minimum_travel_distance</span></code> 0.2 → 0<a class="headerlink" href="#s3-11-27-slam-gets-no-scans-while-turning-in-place-on-a-slope-minimum-travel-distance-0-2-0" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Trigger: in run 1 after the D1 fix, <code class="docutils literal notranslate"><span class="pre">a1_1</span></code> turned in place for 7.5 s with MPPI at the north end of the ramp in the south room of set 1. The body was pushed 0.67 m while leg odom saw almost nothing; walking across the slope then added 0.6 m more slip, and the SLAM error went 1.7 m → 4.3 m.</p></li>
+<li><p>Cause: slam_toolbox (Humble) gates the next scan on odom travel distance only (<code class="docutils literal notranslate"><span class="pre">minimum_travel_distance</span></code> 0.2 m; rotation is not considered). Turning in place barely adds odom distance, so during a 16 s full turn only 0-1 scans were processed and the slip went unseen (map→odom constant through the turn). Walking speed was not the cause (slip per minute on the slope was similar at 0.2 and 0.35 m/s over 10 full missions).</p></li>
+<li><p>Fix: <code class="docutils literal notranslate"><span class="pre">minimum_travel_distance</span></code> 0.0 in <code class="docutils literal notranslate"><span class="pre">a1_exploration/config/slam_params.yaml</span></code> → a scan every <code class="docutils literal notranslate"><span class="pre">minimum_time_interval</span></code> (0.5 s).</p></li>
+<li><p>Ramp bench <code class="docutils literal notranslate"><span class="pre">comm_relay/tools/ramp_check.sh</span></code> (sim + SLAM only, no Nav2, about 5 min per run): <code class="docutils literal notranslate"><span class="pre">a1_1</span></code> is placed in front of the ramp in the south room of set 1 at (6.4, -2.4) and walks up, turns 360° in place on the slope, crosses the slope with a 180° turn, walks down to the flat, turns 180° and stands — twice. Each phase writes slip (true motion minus odom motion), SLAM error and the number of scans SLAM processed to <code class="docutils literal notranslate"><span class="pre">ramp.txt</span></code>.</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Bench, 3 runs each (6 × 360° turns)</p></th>
+<th class="head"><p>baseline (0.2)</p></th>
+<th class="head"><p>S3 (0.0)</p></th>
+<th class="head"><p>criterion (set before running)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>scans processed during the 360° turn on the slope</p></td>
+<td><p>0-1</p></td>
+<td><p>30-33</p></td>
+<td><p>mean ≥ 8</p></td>
+</tr>
+<tr class="row-odd"><td><p>mean SLAM error right after the turn</p></td>
+<td><p>0.81 m</p></td>
+<td><p>0.01 m</p></td>
+<td><p>≤ 0.40 m</p></td>
+</tr>
+<tr class="row-even"><td><p>SLAM error standing on the flat, mean / max</p></td>
+<td><p>0.53 / 1.13 m</p></td>
+<td><p>0.01 / 0.02 m</p></td>
+<td><p>≤ 0.37 / 0.6 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>max SLAM error in the run</p></td>
+<td><p>1.12-1.26 m</p></td>
+<td><p>0.07-0.16 m</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p>slip per turn (slope / flat)</p></td>
+<td><p>0.47-0.53 / 0.07-0.10 m</p></td>
+<td><p>0.44-0.51 / 0.10-0.16 m</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>falls</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+<td><p>0</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Run</p></th>
+<th class="head"><p>Result</p></th>
+<th class="head"><p>People</p></th>
+<th class="head"><p>Home fail / falls</p></th>
+<th class="head"><p>Sim time</p></th>
+<th class="head"><p>Exploration (set 1 / 2 / 3 / 4 / common)</p></th>
+<th class="head"><p>Stall</p></th>
+<th class="head"><p>SLAM max (a1_1, a1_2)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261127_085716_set0_s3full_2</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>11/11</p></td>
+<td><p>0 / 0</p></td>
+<td><p>979 s</p></td>
+<td><p>114 / 135 / 137 / 175 / 211 s</p></td>
+<td><p>0 s</p></td>
+<td><p>0.50, 0.44 m</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261127_095400_set0_s3full_1b</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>11/11</p></td>
+<td><p>0 / 0</p></td>
+<td><p>1046 s</p></td>
+<td><p>136 / 110 / 144 / 171 / 256 s</p></td>
+<td><p>0 s</p></td>
+<td><p>0.37, 0.28 m</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>The slip itself is unchanged. What changed is that SLAM now gets scans during the turn and corrects the slip.</p></li>
+<li><p>Full missions: 0 slam_toolbox processing-delay warnings, RTF 0.28 / 0.32 (D1 PASS 0.31). The max SLAM error is higher than the D1 PASS (0.21 / 0.24 m), mostly in set 4 and the common building (sets 1-3: 0.12-0.27 m), and within the range of earlier MPPI full missions (0.21-0.72 m).</p></li>
+<li><p>Nav2 failed to come up at startup in 3 of 5 starts (earlier about 5 in 30). <code class="docutils literal notranslate"><span class="pre">20261127_085156_set0_s3full_1</span></code> failed both starts and ended without a mission, so it was rerun as 1b. (These counts are as recorded on 11-27; for later figures see <a class="reference internal" href="limitations.html"><span class="doc">Known Limitations</span></a>.) Whether this is related to the setting (processing at 2 Hz even when standing) was not checked. Details in <code class="docutils literal notranslate"><span class="pre">docs/experiments/S3_기준.txt</span></code>.</p></li>
+</ul>
+</section>
+<section id="s4-11-27-rejected-feed-fewer-scans-to-slam-while-standing">
+<h2>S4 (11-27, rejected): feed fewer scans to SLAM while standing<a class="headerlink" href="#s4-11-27-rejected-feed-fewer-scans-to-slam-while-standing" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Why: after S3 the common-building SLAM max error (0.43 / 0.34 m) was above the earlier MPPI median of 0.22 m. S3 processes at 2 Hz even when standing.</p></li>
+<li><p>First version (forward every 0.18 m of odom motion or 20° of turn): while a turn stalled on the slope and the body slid 0.4 m over 4.5 s, odom saw only 0.03 m, so no scans went through. Max error during the turn 0.35-0.48 m. Dropped.</p></li>
+<li><p>Second version S4c (forward everything within 1 s of a walk/turn command, one scan every 5 s when the command is zero): bench ×3 passed (31-34 scans in the turn, mean max error 0.17 m, 2 scans while standing).</p></li>
+<li><p>Full missions ×2: FAIL / FAIL (people 10/11, 8/11, home failures 0). “no reachable goal for 90 s” appeared 4 / 6 times and closed-path lines 39 / 58, none of which appeared in the 5 S3/E1/D1 full missions.
+This looks related to map and pose updates stopping while standing, but was not checked. → keep S3, code reverted. Record in <code class="docutils literal notranslate"><span class="pre">docs/experiments/S4_기준.txt</span></code>.</p></li>
+</ul>
+</section>
+<section id="w1-11-27-end-of-set-wait-30-10-s-comm-0-1-with-the-new-interface">
+<h2>W1 (11-27): end-of-set wait 30 → 10 s, comm 0/1 with the new interface<a class="headerlink" href="#w1-11-27-end-of-set-wait-30-10-s-comm-0-1-with-the-new-interface" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Why: “walking looks slow” was broken down from the logs (S3 full missions ×2, motion.csv). The gait was not the cause: on flat ground it follows 95-108 % of 0.1-0.5 m/s commands.
+25-40 % of exploration time was standing still, and all 20 set ends were the “0 reachable frontiers for 30 s” check, so both robots stood 30 s at every set end.
+Much of what looks slow on screen is RTF 0.3 (0.35 m/s in sim looks like about 0.1 m/s).</p></li>
+<li><p>Change: <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> <code class="docutils literal notranslate"><span class="pre">done_after</span></code> 30 → 10 s. Criteria written before running: <code class="docutils literal notranslate"><span class="pre">docs/experiments/W1_기준.txt</span></code>.</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Run</p></th>
+<th class="head"><p>Result</p></th>
+<th class="head"><p>People</p></th>
+<th class="head"><p>Home fail / falls</p></th>
+<th class="head"><p>Total sim time</p></th>
+<th class="head"><p>Exploration (set 1 / 2 / 3 / 4 / common)</p></th>
+<th class="head"><p>Idle wait while exploring (a1_1, a1_2)</p></th>
+<th class="head"><p>SLAM max (a1_1, a1_2)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261127_212737_set0_w1full_1</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>11/11</p></td>
+<td><p>0 / 0</p></td>
+<td><p>1006 s</p></td>
+<td><p>129 / 173 / 125 / 148 / 221 s</p></td>
+<td><p>102, 60 s</p></td>
+<td><p>0.35, 0.68 m</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261127_223034_set0_w1full_2</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>11/11</p></td>
+<td><p>0 / 0</p></td>
+<td><p>987 s</p></td>
+<td><p>94 / 93 / 126 / 136 / 332 s</p></td>
+<td><p>60, 56 s</p></td>
+<td><p>0.25, 0.96 m</p></td>
+</tr>
+<tr class="row-even"><td><p>(S3) <code class="docutils literal notranslate"><span class="pre">s3full_2</span></code>, <code class="docutils literal notranslate"><span class="pre">s3full_1b</span></code></p></td>
+<td><p>PASS, PASS</p></td>
+<td><p>11/11</p></td>
+<td><p>0 / 0</p></td>
+<td><p>979, 1046 s</p></td>
+<td><p>114/135/137/175/211, 136/110/144/171/256 s</p></td>
+<td><p>185/160, 176/166 s</p></td>
+<td><p>0.50/0.44, 0.37/0.28 m</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>All 20 set ends used the new 10 s check. From the <code class="docutils literal notranslate"><span class="pre">frontier_options</span></code> log recorded alongside, a frontier never came back within 30 s after being 0 for over 10 s,
+so the old rule would have ended at the same points (no area skipped by ending early).</p></li>
+<li><p>The wait dropped by about 100 s per robot but total time only by 16 s: the slower robot decides when a set ends, so the faster robot’s saved wait just becomes waiting in DONE.
+−16 s is inside run-to-run spread (S3 979-1046 s), so two runs do not show it is faster.</p></li>
+<li><p>In <code class="docutils literal notranslate"><span class="pre">w1full_2</span></code>, the a1_2 SLAM max of 0.96 m happened mid-exploration in the common building (t = 810 s), above the earlier MPPI range (0.21-0.72 m). W1 only changes when a robot leaves at the set end, so it does not look like the direct cause, but this was not checked.</p></li>
+<li><p>Comm 0/1 tested for the first time through the new <code class="docutils literal notranslate"><span class="pre">SetComm</span></code> service (<code class="docutils literal notranslate"><span class="pre">20261127_211326_set0_commcheck2</span></code>, set 1, off 80 s into exploration, on 60 s later): PASS. Both A1s went RETURNING after 1.1 s, then STOPPING → NORMAL on 1.
+<code class="docutils literal notranslate"><span class="pre">GetSurvivors</span></code> answered correctly for all (11 configured) and per set (<code class="docutils literal notranslate"><span class="pre">set1</span></code>, 2 configured), and an unknown set name gives <code class="docutils literal notranslate"><span class="pre">success:</span> <span class="pre">false</span></code>.
+Nothing was detected while disconnected, so “buffer and send on reconnect” was not exercised in sim this time (unit tests only). Record in <code class="docutils literal notranslate"><span class="pre">docs/experiments/C2_통신시험_기준.txt</span></code>.</p></li>
+</ul>
+</section>
+<section id="g1-and-r1-11-28-slam-shared-pose-heading-correction">
+<h2>G1 and R1 (11-28): SLAM shared-pose heading correction<a class="headerlink" href="#g1-and-r1-11-28-slam-shared-pose-heading-correction" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Why: in the common building the SLAM shared-pose error grew in proportion to the distance from the exploration start (3 of 8 cases in the 4 S3/W1 runs had r &gt; 0.9, slope 1.1-2.5°).
+It was larger than the odom-only error (0.03-0.23 m). Shared pose = SLAM map pose + a translation-only anchor (rotation fixed at 0, <code class="docutils literal notranslate"><span class="pre">pose_fix</span></code> also only translates),
+so if the SLAM map rotates relative to the world, the error grows with distance from the correction point.</p></li>
+<li><p>G1 diagnosis (<code class="docutils literal notranslate"><span class="pre">20261127_234156_set0_g1diag_1</span></code>, no behavior change, shared-pose columns <code class="docutils literal notranslate"><span class="pre">sl_x/sl_y/sl_yaw</span></code> added to motion.csv): that run had small errors (max 0.28 / 0.31 m),
+so rotation vs. scale could not be decided. But while not turning, the heading error |median| was 0.50 / 0.45° for SLAM and 0.11 / 0.00° for odom (IMU): odom heading is over 4× more accurate.
+Record in <code class="docutils literal notranslate"><span class="pre">docs/experiments/G1_SLAM진단_기준.txt</span></code>.</p></li>
+<li><p>Change R1: every time the mission enters exploration (each set), <code class="docutils literal notranslate"><span class="pre">nav_goal_bridge</span></code> sets the anchor rotation to minus the circular mean of the map→odom heading over the last 5 s
+(samples where the body turns faster than 5°/s are dropped, no correction with fewer than 5 samples, a step over 10° is discarded). The rotation is about the robot’s current position, so that point keeps its shared coordinates.
+Result: shared-pose heading = odom heading. The anchor (x, y, θ) is published on <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/map_anchor</span></code> (<code class="docutils literal notranslate"><span class="pre">Pose2D</span></code>, latched) and <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code> uses it to convert person reports
+(before, it added spawn + <code class="docutils literal notranslate"><span class="pre">pose_fix</span></code> on its own). Criteria written before running: <code class="docutils literal notranslate"><span class="pre">docs/experiments/R1_방향보정_기준.txt</span></code>.</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Run</p></th>
+<th class="head"><p>Result</p></th>
+<th class="head"><p>People</p></th>
+<th class="head"><p>Home fail / falls</p></th>
+<th class="head"><p>Heading corrections (count, step size)</p></th>
+<th class="head"><p>Accumulated rotation after set 5 (a1_1, a1_2)</p></th>
+<th class="head"><p>Common-building SLAM max (a1_1, a1_2)</p></th>
+<th class="head"><p>Duplicate reports / A1-A1 min</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261128_005121_set0_r1full_1</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>11/11</p></td>
+<td><p>0 / 0</p></td>
+<td><p>10, −0.59 to +0.86°</p></td>
+<td><p>−0.33, +2.35°</p></td>
+<td><p>0.23, 0.24 m</p></td>
+<td><p>0 / 0.61 m</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261128_013855_set0_r1full_2</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>11/11</p></td>
+<td><p>0 / 0</p></td>
+<td><p>10, −1.50 to +0.60°</p></td>
+<td><p>−2.82, +0.48°</p></td>
+<td><p>0.26, 0.16 m</p></td>
+<td><p>1 / 0.32 m</p></td>
+</tr>
+<tr class="row-even"><td><p>(baseline, 5 runs: S3 ×2, W1 ×2, G1 ×1)</p></td>
+<td><p>PASS 5/5</p></td>
+<td><p>11/11</p></td>
+<td><p>0 / 0</p></td>
+<td><p>—</p></td>
+<td><p>—</p></td>
+<td><p>mean 0.34 m (0.12-0.95 m)</p></td>
+<td><p>0-2 / 0.27-0.54 m</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>All 4 criteria passed → adopted. Common-building SLAM max mean 0.22 m (baseline 0.34 m), distance-proportional cases 0 (baseline 3 of 10; this time r −0.50 to 0.28).</p></li>
+<li><p>The accumulated rotation reached 0.3-2.8° over a mission, consistent with the hypothesis that the SLAM map slowly rotates.</p></li>
+<li><p>The evidence is weak: only 3 of 10 baseline cases were large, so all 4 coming out small has about a 0.24 chance (0.7⁴) by luck alone.</p></li>
+<li><p>While not turning, the shared-pose heading error |median| was 0.56-0.82°, not smaller than G1 (0.45-0.50°). The correction runs only at set start, so the error grows again within a set.</p></li>
+<li><p>Duplicate reports and A1s getting close to each other are the same as baseline; they do not look caused by SLAM heading (cause not checked).</p></li>
+<li><p>Known approximation (not fixed): the <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> zone check converts with a translation (shared goal − map goal), so with 1-2° rotation a path point 5 m from the goal is off by 0.1-0.2 m.</p></li>
+</ul>
+</section>
+<section id="p1-11-29-a1-to-a1-contact">
+<h2>P1 (11-29): A1-to-A1 contact<a class="headerlink" href="#p1-11-29-a1-to-a1-contact" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Why: the lidar plane is above the A1 body, so only the other robot’s lidar puck (3 cm radius) was seen and the local costmap allowed center distances down to about 0.33 m (<code class="docutils literal notranslate"><span class="pre">docs/experiments/A1_근접중복_분석.txt</span></code>, Korean).</p></li>
+<li><p>Change: <code class="docutils literal notranslate"><span class="pre">scan_ready_relay</span></code> publishes A1-sized points at the other robot’s <code class="docutils literal notranslate"><span class="pre">pose_shared</span></code> position on <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/peer_obstacles</span></code>, marked by the local costmap’s <code class="docutils literal notranslate"><span class="pre">peer_layer</span></code>. Criteria written before running: <code class="docutils literal notranslate"><span class="pre">docs/experiments/P1_근접대책_기준.txt</span></code>.</p></li>
+<li><p>Stationary check: all points of the other robot were marked and cleared once out of the window. The offset was about the difference of the two SLAM position errors.</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Run</p></th>
+<th class="head"><p>Result</p></th>
+<th class="head"><p>Sim time</p></th>
+<th class="head"><p>Footprint overlaps / standing robot pushed</p></th>
+<th class="head"><p>Min A1-A1 distance</p></th>
+<th class="head"><p>Goal failures</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261129_201427_set0_p1full_1</span></code></p></td>
+<td><p>PASS 11/11</p></td>
+<td><p>900 s</p></td>
+<td><p>0 / 0</p></td>
+<td><p>0.62 m</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261129_212245_set0_p1full_2</span></code></p></td>
+<td><p>PASS 11/11</p></td>
+<td><p>948 s</p></td>
+<td><p>0 / 0</p></td>
+<td><p>0.41 m</p></td>
+<td><p>5</p></td>
+</tr>
+<tr class="row-even"><td><p>(baseline, 7 runs)</p></td>
+<td><p>PASS 7/7</p></td>
+<td><p>872-1,046 s</p></td>
+<td><p>overlap in 5 runs / 3 cases</p></td>
+<td><p>0.27-0.61 m</p></td>
+<td><p>0-8</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>All 4 criteria passed (PASS, 0 overlaps, 0 pushes, sim time ≤ 1,100 s) → adopted.</p></li>
+<li><p>Cost (run 2): the robots made no headway for about 22 s at 0.75-0.82 m, until both abandoned their goals on path-following failure. Once they passed at 0.43 m (about 2 cm gap) and both went into an escape move.
+Time stalled while FOLLOWING was 31 s, the longest of the 9 runs (baseline 0-8 s).</p></li>
+<li><p>The evidence is weak: 2 of the 7 baseline runs also had no overlap, so the chance of 0 in both runs by luck is about 0.1. The minimum distance overlaps the baseline range.</p></li>
+<li><p>In the later 10 repeat runs of the final setup (11-30 to 12-01), 2 runs had one overlap each. Counting all runs after P1 it is 2 of 14 (before: 5 of 7). Overlaps became rarer but did not disappear.</p></li>
+</ul>
+</section>
+<section id="m1-11-30-duplicate-person-reports">
+<h2>M1 (11-30): duplicate person reports<a class="headerlink" href="#m1-11-30-duplicate-person-reports" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Why: 6 of 9 full missions reported more than 11 people. The extras were two reports of the same person in the common building, 1.6-2.6 m apart.</p></li>
+<li><p>Change: the merge distance of <code class="docutils literal notranslate"><span class="pre">SurvivorTally</span></code> in <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code>, 1.5 → 3.0 m. The range estimate itself is not fixed. Criteria written before running: <code class="docutils literal notranslate"><span class="pre">docs/experiments/M1_중복보고_기준.txt</span></code> (Korean).</p></li>
+</ul>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Run</p></th>
+<th class="head"><p>Result</p></th>
+<th class="head"><p>Sim time</p></th>
+<th class="head"><p>A1 → Husky messages / Husky list</p></th>
+<th class="head"><p>With 1.5 m</p></th>
+<th class="head"><p>Distances merged beyond 1.5 m</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261130_110114_set0_m1full_1b</span></code></p></td>
+<td><p>PASS 11/11</p></td>
+<td><p>930 s</p></td>
+<td><p>18 / 11</p></td>
+<td><p>13</p></td>
+<td><p>1.51, 1.87 m</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261130_121006_set0_m1full_2</span></code></p></td>
+<td><p>PASS 11/11</p></td>
+<td><p>906 s</p></td>
+<td><p>15 / 11</p></td>
+<td><p>12</p></td>
+<td><p>2.17 m</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>“With 1.5 m” is counted by re-merging the coordinates in the log (approximate).</p></li>
+<li><p>The evidence is weak. Re-merging the reports of the 9 earlier runs at 3.0 m gives 11 in all of them, but in 2 one person’s averaged position was more than 1 m off (1.66, 1.32 m), so they would not have passed.</p></li>
+<li><p>Limit: two people within 3 m are counted as one. The value fits this map (closest two people are 5.95 m apart).</p></li>
+</ul>
+</section>
+<section id="full-missions-with-the-n1-setup-11-20-baseline-mppi-5-sets-11-people">
+<h2>Full missions with the N1 setup (11-20, baseline + MPPI) — 5 sets, 11 people<a class="headerlink" href="#full-missions-with-the-n1-setup-11-20-baseline-mppi-5-sets-11-people" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Run</p></th>
+<th class="head"><p>Result</p></th>
+<th class="head"><p>People</p></th>
+<th class="head"><p>Home fail / falls</p></th>
+<th class="head"><p>Sim time</p></th>
+<th class="head"><p>Exploration (set 1 / 2 / 3 / 4 / common)</p></th>
+<th class="head"><p>Stall</p></th>
+<th class="head"><p>SLAM max (a1_1, a1_2)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261120_184028_set0_finaln1_1</span></code></p></td>
+<td><p><strong>PASS</strong></p></td>
+<td><p>11/11</p></td>
+<td><p>0 / 0</p></td>
+<td><p>1910 s</p></td>
+<td><p>228 / 405 / 400 / 348 / 324 s</p></td>
+<td><p>18 s</p></td>
+<td><p>0.72, 0.48 m</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261120_203446_set0_finaln1_2</span></code></p></td>
+<td><p>FAIL</p></td>
+<td><p>10/11</p></td>
+<td><p>0 / 0</p></td>
+<td><p>1582 s</p></td>
+<td><p>169 / 262 / 221 / 304 / 397 s</p></td>
+<td><p>6 s</p></td>
+<td><p>0.25, 0.23 m</p></td>
+</tr>
+<tr class="row-even"><td><p>(G2) <code class="docutils literal notranslate"><span class="pre">20261120_134110_set0_final_1</span></code></p></td>
+<td><p>FAIL</p></td>
+<td><p>10/11</p></td>
+<td><p>0 / 0</p></td>
+<td><p>1738 s</p></td>
+<td><p>181 / 428 / 232 / 358 / 315 s</p></td>
+<td><p>0 s</p></td>
+<td><p>0.26, 0.32 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>(G2) <code class="docutils literal notranslate"><span class="pre">20261120_153450_set0_final_2</span></code></p></td>
+<td><p>PASS</p></td>
+<td><p>11/11</p></td>
+<td><p>0 / 0</p></td>
+<td><p>1548 s</p></td>
+<td><p>178 / 266 / 203 / 361 / 334 s</p></td>
+<td><p>0 s</p></td>
+<td><p>0.43, 0.43 m</p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>4 MPPI full missions: 2 PASS, 2 FAIL (each missed one person). All four finished all five sets with 0 home failures, falls, timeouts and “Failed to make progress”. The last full mission with the baseline code (<code class="docutils literal notranslate"><span class="pre">20261118_220301_set0</span></code>, before set 4 was added) failed with 3 home failures, SLAM max 0.83 / 0.86 m.</p></li>
+<li><p><strong>Person missed in N1 run 2</strong>: the inner room at the end of the set 4 south L-shaped corridor. a1_1 failed path following twice near the 1.0 m door → “close as dead end and back off” → goals toward the inner room were then dropped as “passes a closed dead end” and exploration ended (2.6 m from the person, behind the corridor wall). The other 7 MPPI runs all found this person.</p></li>
+<li><p>One of the 12 reports in N1 run 1 was a duplicate of the set 3 north person (1.5 m from truth).</p></li>
+<li><p>2D time-lapse video for presentations: <code class="docutils literal notranslate"><span class="pre">results/20261120_184028_set0_finaln1_1/mission_x20.mp4</span></code> (<code class="docutils literal notranslate"><span class="pre">tools/mission_anim.py</span></code>, 20×, 96 s). Set 4 3D scene clip: <code class="docutils literal notranslate"><span class="pre">results/20261120_224610_set3_clip/set4_x8.mp4</span></code> (final setup, set 4 partial run PASS, 8×, 39 s, stitched from Gazebo GUI screenshots taken every 0.5 s of sim time).</p></li>
+</ul>
+</section>
+<section id="last-pass-in-the-dwb-era-results-20261114-062151-set0-3-sets-common-building">
+<h2>Last PASS in the DWB era — <code class="docutils literal notranslate"><span class="pre">results/20261114_062151_set0</span></code> (3 sets + common building)<a class="headerlink" href="#last-pass-in-the-dwb-era-results-20261114-062151-set0-3-sets-common-building" title="Link to this heading"></a></h2>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../_images/phase_timeline.png"><img alt="../_images/phase_timeline.png" src="../_images/phase_timeline.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-text">Per-phase times of the two passing runs from the DWB era. Red = exploration, grey = transit.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>This run includes a comm 0/1 toggle during set 1 exploration.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Phase</p></th>
+<th class="head"><p>Sim time</p></th>
+<th class="head"><p>People (within 1 m / configured)</p></th>
+<th class="head"><p>Returned</p></th>
+<th class="head"><p>SLAM shared-pose error mean / max (a1_1, a1_2)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>transit → set 1</p></td>
+<td><p>57 s</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>explore set 1 (incl. 60 s comm loss)</p></td>
+<td><p>265 s</p></td>
+<td><p>2/2</p></td>
+<td><p>both</p></td>
+<td><p>0.52 / 0.97, 0.10 / 0.12 m</p></td>
+</tr>
+<tr class="row-even"><td><p>transit → set 2</p></td>
+<td><p>49 s</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>explore set 2</p></td>
+<td><p>787 s</p></td>
+<td><p>2/2</p></td>
+<td><p>both</p></td>
+<td><p>0.27 / 0.38, 0.13 / 0.19 m</p></td>
+</tr>
+<tr class="row-even"><td><p>transit → set 3</p></td>
+<td><p>49 s</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>explore set 3</p></td>
+<td><p>260 s</p></td>
+<td><p>2/2</p></td>
+<td><p>both</p></td>
+<td><p>0.20 / 0.30, 0.13 / 0.19 m</p></td>
+</tr>
+<tr class="row-even"><td><p>transit → common</p></td>
+<td><p>19 s</p></td>
+<td><p></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p>explore common</p></td>
+<td><p>421 s</p></td>
+<td><p>3/3</p></td>
+<td><p>both</p></td>
+<td><p>0.58 / 0.99, 0.15 / 0.28 m</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>total</strong></p></td>
+<td><p><strong>1907 s</strong></p></td>
+<td><p><strong>9/9</strong></p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="../_images/trajectories.png"><img alt="../_images/trajectories.png" src="../_images/trajectories.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-text">Robot paths (ground truth, 10 s apart).</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="../_images/slam_error.png"><img alt="../_images/slam_error.png" src="../_images/slam_error.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-text">SLAM shared-pose error. On arrival at set 2 the 1.37 m correction of a1_1 drops its error from 1.27 to 0.05 m.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<ul class="simple">
+<li><p>0 falls, 0 timeouts, 0 plan failures (0 NavFn errors). Exactly 9 person reports (no duplicates or false positives).</p></li>
+<li><p><strong>Comm 0 (144-194 s)</strong>: both A1s went RETURNING 1.1 s later and the Husky stopped. <code class="docutils literal notranslate"><span class="pre">a1_1</span></code> reached HOLD 50 s later (in front of the door, 0.85 m from the explore start — retracing uses odom, so it is off by the odom drift); <code class="docutils literal notranslate"><span class="pre">a1_2</span></code> was still retracing. Comm 1: STOPPING (1 s) → NORMAL.</p></li>
+<li><p><strong>Husky-referenced pose correction</strong> (on set arrival): <code class="docutils literal notranslate"><span class="pre">a1_1</span></code> <strong>1.37 m</strong> at set 2, 0.71 m at set 3, 0.25 m at common. <code class="docutils literal notranslate"><span class="pre">a1_2</span></code> 0.14 / 0.21 / 0.17 m. The <code class="docutils literal notranslate"><span class="pre">a1_1</span></code> map drifted sideways up to 1.3 m, but following was anchored to the Husky seen by lidar, so the real position stayed in the lane (|y| 0.72-0.82 m in transit).</p></li>
+<li><p>Follow failures: <code class="docutils literal notranslate"><span class="pre">a1_1</span></code> 7, return attempts 5 / <code class="docutils literal notranslate"><span class="pre">a1_2</span></code> 3 and 6 (all four sets eventually reached). The 787 s of set 2 exploration is <code class="docutils literal notranslate"><span class="pre">a1_1</span></code> working through the remaining frontiers in the south hall (3 pillars, 2 boxes).</p></li>
+<li><p><strong>Common building cooperation</strong>: <code class="docutils literal notranslate"><span class="pre">a1_1</span></code> spent 79 % of exploration time in the south, <code class="docutils literal notranslate"><span class="pre">a1_2</span></code> 90 % in the north. 31 / 23 visited 1 m cells, 5 overlapping.</p></li>
+<li><p><strong>Closest approaches</strong> (center distance, 1 Hz): A1 to A1 <strong>0.46 m</strong> (body length 0.6 m — they may have touched; contact was not measured), a1_1-Husky 1.49 m, a1_2-Husky 1.39 m.</p></li>
+</ul>
+<figure class="align-default" id="id4">
+<a class="reference internal image-reference" href="../_images/people.png"><img alt="../_images/people.png" src="../_images/people.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-text">Person reports received by the Husky.</span><a class="headerlink" href="#id4" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+<section id="earlier-dwb-era-pass-results-20261113-035152-set0-no-comm-toggle">
+<h2>Earlier DWB-era PASS — <code class="docutils literal notranslate"><span class="pre">results/20261113_035152_set0</span></code> (no comm toggle)<a class="headerlink" href="#earlier-dwb-era-pass-results-20261113-035152-set0-no-comm-toggle" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Phase</p></th>
+<th class="head"><p>Sim time</p></th>
+<th class="head"><p>People</p></th>
+<th class="head"><p>SLAM error mean / max (a1_1, a1_2)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>transit → set 1 / explore</p></td>
+<td><p>60 / 184 s</p></td>
+<td><p>2/2</p></td>
+<td><p>0.17 / 0.55, 0.12 / 0.18 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>transit → set 2 / explore</p></td>
+<td><p>49 / 240 s</p></td>
+<td><p>2/2</p></td>
+<td><p>0.11 / 0.17, 0.08 / 0.20 m</p></td>
+</tr>
+<tr class="row-even"><td><p>transit → set 3 / explore</p></td>
+<td><p>49 / 207 s</p></td>
+<td><p>2/2</p></td>
+<td><p>0.13 / 0.20, 0.43 / 0.78 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>transit → common / explore</p></td>
+<td><p>19 / 566 s</p></td>
+<td><p>3/3</p></td>
+<td><p>0.13 / 0.24, 0.16 / 0.65 m</p></td>
+</tr>
+<tr class="row-even"><td><p><strong>total</strong></p></td>
+<td><p><strong>1375 s</strong> (about 80 min real)</p></td>
+<td><p><strong>9/9</strong></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+<ul class="simple">
+<li><p>11 person reports: 9 true + 2 with off positions in the common building.</p></li>
+<li><p>Following in transit: both A1s about 1.9 m behind the Husky in ±0.65 m lanes (at that time the Husky center estimate was biased 0.15 m inward → later fixed with the box fit).</p></li>
+</ul>
+</section>
+<section id="reproducibility-dwb-era">
+<h2>Reproducibility (DWB era)<a class="headerlink" href="#reproducibility-dwb-era" title="Link to this heading"></a></h2>
+<p>Counting from the first PASS, <strong>7 full missions were run, 4 reached the end, and 2 of those passed (counting home failures)</strong> (<code class="docutils literal notranslate"><span class="pre">20261113_035152_set0</span></code>, <code class="docutils literal notranslate"><span class="pre">20261114_062151_set0</span></code>). Each run fixed the problem found in the previous one, so the code differs slightly between runs.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Run</p></th>
+<th class="head"><p>Change</p></th>
+<th class="head"><p>Result</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261113_091042_set0</span></code></p></td>
+<td><p>(same code as the first PASS)</p></td>
+<td><p>stopped in set 1: a1_1 returned by the 90 s rule after an inner-room follow failure (people 1/2), a1_2 failed its return plan 3 times (NavFn A* error)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261113_100158_set0</span></code></p></td>
+<td><p>NavFn Dijkstra, retry failed goals after 60 s</p></td>
+<td><p>sets 1 and 2 passed, 0 plan failures. Stuck in set 2 at a 1.6 m turning entrance</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261113_113239_set0</span></code></p></td>
+<td><p>turning entrances 2.4 m</p></td>
+<td><p>revisited a never-clearing frontier in set 2 south; no end after 700 s</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261113_123720_set0</span></code></p></td>
+<td><p>limit of 3 visits to the same spot</p></td>
+<td><p><strong>reached the end</strong> (2007 s). People 7/9 (entrance follow failures, a timer bug), a1_1 home failure in the common building</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">20261114_011715_set0</span></code></p></td>
+<td><p>“no goal” timer reset every set</p></td>
+<td><p>PASS at the time, <strong>FAIL</strong> by the current rule: a1_1 home failure in the common building. 1895 s, 9/9 (2 extra reports, scores 0.52 and 0.56)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">20261114_062151_set0</span></code></p></td>
+<td><p>Husky box fit</p></td>
+<td><p><strong>PASS</strong> 1907 s, 9/9, 0 extra reports</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="causes-found-in-testing-and-fixes">
+<h2>Causes found in testing and fixes<a class="headerlink" href="#causes-found-in-testing-and-fixes" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Symptom</p></th>
+<th class="head"><p>Cause</p></th>
+<th class="head"><p>Fix</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>a1_2 walks 11° askew while following</p></td>
+<td><p>shared-frame alignment trusted the spawn yaw (body rotates 10° when standing up)</p></td>
+<td><p>alignment rotation 0</p></td>
+</tr>
+<tr class="row-odd"><td><p>no exploration candidates inside buildings</p></td>
+<td><p>the top 15 frontiers were all on the road</p></td>
+<td><p>search inside the zone only</p></td>
+</tr>
+<tr class="row-even"><td><p>smeared map, position off by 2.3 m</p></td>
+<td><p>the moving Husky and other A1 left trails in the map</p></td>
+<td><p>erase beams hitting other robots</p></td>
+</tr>
+<tr class="row-odd"><td><p>return plan fails (hazard line along the road)</p></td>
+<td><p>terrain layer marked the back of the Husky ahead as a step</p></td>
+<td><p>terrain only in exploration phases + mask other robots</p></td>
+</tr>
+<tr class="row-even"><td><p>2.3 m position jump in a tight room</p></td>
+<td><p>suspected loop closure</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">do_loop_closing:</span> <span class="pre">false</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>every remaining goal rejected as “closed path”</p></td>
+<td><p>closed-spot radius 0.8 m blocked a whole door</p></td>
+<td><p>radius 0.4 m + done after 90 s without a goal</p></td>
+</tr>
+<tr class="row-even"><td><p>no goal in the common building</p></td>
+<td><p>start position 4 m from the door</p></td>
+<td><p>approach goal while outside the zone</p></td>
+</tr>
+<tr class="row-odd"><td><p>return fails on a person model’s base</p></td>
+<td><p>goal cells allowed 0.15 m from obstacles</p></td>
+<td><p>goal cells at least 0.4 m from obstacles</p></td>
+</tr>
+<tr class="row-even"><td><p>a1_2 enters the next building after 40 m</p></td>
+<td><p>1 m SLAM drift</p></td>
+<td><p>Husky-anchored following + per-set correction + <code class="docutils literal notranslate"><span class="pre">odom_scaler</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>a1_1 doesn’t leave</p></td>
+<td><p>took the small wall for the Husky</p></td>
+<td><p>drop clusters more than 0.7 m from the received pose</p></td>
+</tr>
+<tr class="row-even"><td><p>14 person reports / 7 matched</p></td>
+<td><p>located by the nearest lidar point</p></td>
+<td><p>point matching the box-height range, 7 m range</p></td>
+</tr>
+<tr class="row-odd"><td><p>return plan with a zero-point path</p></td>
+<td><p>NavFn A* error</p></td>
+<td><p>Dijkstra</p></td>
+</tr>
+<tr class="row-even"><td><p>one follow failure abandons a room</p></td>
+<td><p>failure exclusion 120 s &gt; “no goal” 90 s</p></td>
+<td><p>retry after 60 s, up to 3 failures per place</p></td>
+</tr>
+<tr class="row-odd"><td><p>a set runs over 700 s</p></td>
+<td><p>revisiting never-clearing frontiers</p></td>
+<td><p>stop after 3 arrivals at the same spot</p></td>
+</tr>
+<tr class="row-even"><td><p>returns right away in a new set</p></td>
+<td><p>timer based on the previous set</p></td>
+<td><p>reset every set</p></td>
+</tr>
+<tr class="row-odd"><td><p>0.47 m wrong pose correction</p></td>
+<td><p>Husky center estimated 0.4 m along the line of sight</p></td>
+<td><p>box fit</p></td>
+</tr>
+<tr class="row-even"><td><p>low RTF</p></td>
+<td><p>every Python node receiving /clock at 1 kHz</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/clock_slow</span></code> 50 Hz, TF 200 → 50 Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p>stalls while following, 6-32 “Failed to make progress” per run</p></td>
+<td><p>99 % of stall time was navigation (DWB zero commands, oscillation, turning in place)</p></td>
+<td><p>MPPI local controller (N1)</p></td>
+</tr>
+<tr class="row-even"><td><p>more home failures and stalls after allowing reverse</p></td>
+<td><p>reverse amplified back-and-forth oscillation and odom drift</p></td>
+<td><p>keep no reverse (N2 rejected)</p></td>
+</tr>
+<tr class="row-odd"><td><p>person missed at close range after allowing sideways steps</p></td>
+<td><p>45-50 % of travel at a slant, camera not facing the path</p></td>
+<td><p>sideways off (G2 reverted)</p></td>
+</tr>
+<tr class="row-even"><td><p>SLAM parameters can’t be compared</p></td>
+<td><p>replays of the same bag are not reproducible (cause unknown)</p></td>
+<td><p>S1 stopped; fixed the replay tool’s orphan-node bug</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a1-gait">
+<h2>A1 gait<a class="headerlink" href="#a1-gait" title="Link to this heading"></a></h2>
+<p>See <a class="reference internal" href="../how_to/measure_gait.html"><span class="doc">Measure the Gait Speed Response</span></a>. Forward actual/commanded 95-108 %, tilt 2.3-5.5° (0.1-0.5 m/s). Measured 2026-11-19: 0.05 m/s gives 81 %, sideways ±0.1 / ±0.2 m/s 105-108 %, turning in place ±0.3 / ±0.5 rad/s 107-109 %.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Results and limits" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="limitations.html" class="btn btn-neutral float-right" title="Known Limitations" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, nhd2642.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

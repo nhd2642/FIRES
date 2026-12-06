@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Architecture &mdash; Disaster Exploration Sim Docs</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=566599ef" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=0feac86c"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=a5fa425f"></script>
+        <script src="../_static/design-tabs.js?v=f930bc37"></script>
+        <script src="../_static/js/lang_switch.js?v=fc8f32b2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Mission State Machine" href="mission_state_machine.html" />
+    <link rel="prev" title="Concepts" href="index.html" />
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="doc-lang" content="en">
+  <meta name="doc-other-lang" content="ko">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Disaster Exploration Sim
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch">
+    <span class="lang-current">English</span>
+    <a class="lang-other" href="#" data-other-lang="ko">한국어</a>
+  </div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/overview.html">Project Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quickstart.html">Quickstart: Your First Mission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/first_mission.html">1. Run and Watch a Full Mission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/gui_manual_start.html">2. Start It by Hand with the GUI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/comm_loss.html">3. Comm Loss and Return</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/partial_sets.html">4. Run a Single Set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/reading_results.html">5. Read a Result Folder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/editing_world.html">6. Change the World Layout</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Concepts</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mission_state_machine.html">Mission State Machine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="world_layout.html">World &amp; Layout Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transit_following.html">Transit: Husky Drive &amp; A1 Follow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exploration.html">Exploration: SLAM to Nav2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="terrain_perception.html">Terrain Perception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="survivor_detection.html">Person Detection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="communication_return.html">Comm, Return &amp; Arbitration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coordinates_time.html">Frames &amp; Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locomotion.html">A1 Locomotion (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../how_to/index.html">How-To Guides</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/run_unit_tests.html">Run the Unit Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/docker.html">Check the build and unit tests with Docker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/teleop.html">Drive an A1 by Hand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/diagnostics.html">Use the Diagnostic Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/measure_gait.html">Measure the Gait Speed Response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/tune_parameters.html">Tune Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/troubleshooting.html">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/packages.html">Packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/interfaces.html">Mission interfaces (mission_interfaces)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/nodes.html">Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/topics.html">Topics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/launch_and_scripts.html">Launch Files &amp; Scripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/results_format.html">Result File Formats</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../service/deployment.html">Service design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../results/index.html">Results and limits</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../results/test_results.html">Test Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/limitations.html">Known Limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/history.html">History &amp; Previous Architecture</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/docs_guide.html">Writing &amp; Building These Docs</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Disaster Exploration Sim</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Concepts</a></li>
+      <li class="breadcrumb-item active">Architecture</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="index.html" class="btn btn-neutral float-left" title="Concepts" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mission_state_machine.html" class="btn btn-neutral float-right" title="Mission State Machine" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="architecture">
+<h1>Architecture<a class="headerlink" href="#architecture" title="Link to this heading"></a></h1>
+<p>This page explains how packages and nodes form layers, which topics connect them, and in what order they start.</p>
+<section id="layers">
+<h2>Layers<a class="headerlink" href="#layers" title="Link to this heading"></a></h2>
+<div class="graphviz"><object data="../_images/graphviz-954b9b19a3066623ad83b151b0046707efcdeeab.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph architecture {
+  rankdir=TB; nodesep=0.3; ranksep=0.55; compound=true; splines=spline;
+  node [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#1F242B&quot;, fontcolor=&quot;white&quot;, color=&quot;#1F242B&quot;, margin=&quot;0.16,0.07&quot;, fontsize=11];
+  edge [color=&quot;#7A8494&quot;, arrowsize=0.7, fontsize=9, fontcolor=&quot;#4A515C&quot;];
+
+  subgraph cluster_mission { label=&quot;Mission layer  (comm_relay)&quot;; fontcolor=&quot;#C8102E&quot;; color=&quot;#C8102E&quot;; style=&quot;rounded&quot;; penwidth=2; fontsize=12;
+    husky_mission [label=&quot;husky_mission\nphases, zones, comm 0/1, survivors&quot;, fillcolor=&quot;#C8102E&quot;, color=&quot;#C8102E&quot;];
+    { rank=same; husky_driver [label=&quot;husky_driver&quot;]; a1_follower [label=&quot;a1_follower\n(TRANSIT)&quot;]; nav_executor [label=&quot;nav_executor\n(EXPLORE)&quot;]; return_relay [label=&quot;return_relay\n(comm lost)&quot;]; survivor_detector [label=&quot;survivor_detector&quot;]; }
+    cmd_vel_arbiter [label=&quot;cmd_vel_arbiter  (per A1)&quot;, fillcolor=&quot;#8F0B20&quot;, color=&quot;#8F0B20&quot;];
+  }
+  subgraph cluster_expl { label=&quot;Exploration  (a1_exploration)&quot;; color=&quot;#3A4250&quot;; style=&quot;rounded&quot;; fontsize=12;
+    expl [label=&quot;nav_goal_bridge  -&gt;  frontier_detector  -&gt;  frontier_comm_filter  -&gt;  goal_assigner\nshared map, frontiers, goal per robot&quot;];
+  }
+  subgraph cluster_nav { label=&quot;Navigation &amp; perception  (per A1)&quot;; color=&quot;#3A4250&quot;; style=&quot;rounded&quot;; fontsize=12;
+    { rank=same; slam [label=&quot;slam_toolbox\n+ scan_ready_relay&quot;]; nav2 [label=&quot;Nav2\nplanner + controller&quot;]; terrain [label=&quot;terrain_node&quot;]; }
+  }
+  subgraph cluster_sim { label=&quot;Simulation  (disaster_sim, a1_champ, champ)&quot;; color=&quot;#3A4250&quot;; style=&quot;rounded&quot;; fontsize=12;
+    { rank=same; husky_model [label=&quot;Husky A200\nDiffDrive, lidar, IMU&quot;, fillcolor=&quot;#3A4250&quot;, color=&quot;#3A4250&quot;]; gz [label=&quot;Gazebo Sim\nmission.world&quot;, fillcolor=&quot;#3A4250&quot;, color=&quot;#3A4250&quot;]; champ [label=&quot;A1 x2\nCHAMP gait + EKF&quot;, fillcolor=&quot;#3A4250&quot;, color=&quot;#3A4250&quot;]; }
+  }
+
+  husky_mission -&gt; {husky_driver a1_follower nav_executor return_relay} [label=&quot; /mission/state&quot;];
+  survivor_detector -&gt; husky_mission [label=&quot; report&quot;, constraint=false];
+  {a1_follower return_relay survivor_detector} -&gt; cmd_vel_arbiter;
+  nav_executor -&gt; expl [dir=back, label=&quot; nav_goal_local&quot;, color=&quot;#C8102E&quot;, fontcolor=&quot;#C8102E&quot;];
+  nav_executor -&gt; nav2 [label=&quot; actions&quot;, style=dashed, color=&quot;#C8102E&quot;, fontcolor=&quot;#C8102E&quot;];
+  expl -&gt; slam [dir=back, label=&quot; /&lt;ns&gt;/map&quot;];
+  terrain -&gt; nav2 [label=&quot; hazards&quot;];
+  nav2 -&gt; cmd_vel_arbiter [label=&quot; cmd_vel_nav_test&quot;, constraint=false];
+  husky_driver -&gt; husky_model [label=&quot; /husky/cmd_vel&quot;];
+  cmd_vel_arbiter -&gt; champ [label=&quot; /&lt;ns&gt;/cmd_vel&quot;, color=&quot;#C8102E&quot;, fontcolor=&quot;#C8102E&quot;, penwidth=2];
+  champ -&gt; slam [label=&quot; scan, odom&quot;, constraint=false];
+  gz -&gt; champ [dir=both, arrowsize=0.5]; gz -&gt; husky_model [dir=both, arrowsize=0.5];
+}</p></object></div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Layer</p></th>
+<th class="head"><p>Packages</p></th>
+<th class="head"><p>What this project did</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Mission</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">comm_relay</span></code></p></td>
+<td><p>almost all new: mission phases, Husky drive, A1 follow, Nav2 executor, comm return, person detection, arbitration</p></td>
+</tr>
+<tr class="row-odd"><td><p>Exploration</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">a1_exploration</span></code></p></td>
+<td><p>on top of teammate code (frontiers, goal assignment, map merge) added zones, blacklists, pose correction, etc.</p></td>
+</tr>
+<tr class="row-even"><td><p>Navigation &amp; perception</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code>, Nav2, <code class="docutils literal notranslate"><span class="pre">terrain_perception</span></code></p></td>
+<td><p>SLAM and Nav2 configuration, a new terrain layer</p></td>
+</tr>
+<tr class="row-odd"><td><p>Simulation</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">disaster_sim</span></code>, <code class="docutils literal notranslate"><span class="pre">a1_champ</span></code>, <code class="docutils literal notranslate"><span class="pre">champ</span></code></p></td>
+<td><p>new mission v2 world and Husky model, ported to Gazebo Sim</p></td>
+</tr>
+</tbody>
+</table>
+<p>A few design principles run through everything.</p>
+<ul class="simple">
+<li><p><strong>Coordinates come from one config file.</strong> Nodes keep no positions in code; they only read <code class="docutils literal notranslate"><span class="pre">mission.yaml</span></code> (<a class="reference internal" href="world_layout.html"><span class="doc">World &amp; Layout Rules</span></a>).</p></li>
+<li><p><strong>Decisions are separate from ROS.</strong> <code class="docutils literal notranslate"><span class="pre">*_logic.py</span></code> is pure logic testable without ROS; node files only convert messages (<a class="reference internal" href="../how_to/run_unit_tests.html"><span class="doc">Run the Unit Tests</span></a>).</p></li>
+<li><p><strong>Only one thing writes to CHAMP.</strong> All five velocity sources go through <code class="docutils literal notranslate"><span class="pre">cmd_vel_arbiter</span></code> (<a class="reference internal" href="communication_return.html"><span class="doc">Comm, Return &amp; Arbitration</span></a>).</p></li>
+<li><p><strong>Nav2 is only the planner and controller servers.</strong> With no <code class="docutils literal notranslate"><span class="pre">bt_navigator</span></code> or recovery behaviors, <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> does plan → follow → failure handling itself (<a class="reference internal" href="exploration.html"><span class="doc">Exploration: SLAM to Nav2</span></a>).</p></li>
+</ul>
+</section>
+<section id="which-node-drives-in-which-phase">
+<h2>Which node drives in which phase<a class="headerlink" href="#which-node-drives-in-which-phase" title="Link to this heading"></a></h2>
+<p>The same A1 is driven by different nodes depending on the mission phase.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Phase</p></th>
+<th class="head"><p>Node driving the A1</p></th>
+<th class="head"><p>Velocity topic</p></th>
+<th class="head"><p>Arbiter priority</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>TRANSIT (road)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">a1_follower</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_follow</span></code></p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>EXPLORE / REGROUP</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> → Nav2 controller</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_nav_test</span></code></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>comm lost</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">return_relay</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_return</span></code></p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>person found (1 s)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">survivor_detector</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_hold</span></code></p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>human teleop</p></td>
+<td><p>teleop</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_teleop</span></code></p></td>
+<td><p>4</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="main-topic-flows">
+<h2>Main topic flows<a class="headerlink" href="#main-topic-flows" title="Link to this heading"></a></h2>
+<p><strong>Mission state broadcast</strong> — <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code> publishes <code class="docutils literal notranslate"><span class="pre">/mission/state</span></code> (<code class="docutils literal notranslate"><span class="pre">MissionState</span></code>, <a class="reference internal" href="../reference/interfaces.html"><span class="doc">Mission interfaces (mission_interfaces)</span></a>) at 1 Hz with the phase, set number, per-robot zone rectangles and comm state. <code class="docutils literal notranslate"><span class="pre">a1_follower</span></code>, <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code>, <code class="docutils literal notranslate"><span class="pre">return_relay</span></code>, <code class="docutils literal notranslate"><span class="pre">frontier_detector</span></code>, <code class="docutils literal notranslate"><span class="pre">frontier_comm_filter</span></code>, <code class="docutils literal notranslate"><span class="pre">goal_assigner</span></code> and <code class="docutils literal notranslate"><span class="pre">terrain_node</span></code> change behavior based on it. The user requests the mission with the action <code class="docutils literal notranslate"><span class="pre">/husky/run_mission</span></code> and toggles the link or queries survivors with the services <code class="docutils literal notranslate"><span class="pre">/husky/set_comm</span></code> and <code class="docutils literal notranslate"><span class="pre">/husky/get_survivors</span></code>.</p>
+<p><strong>Exploration goals</strong> — SLAM map → <code class="docutils literal notranslate"><span class="pre">nav_goal_bridge</span></code> (shared map) → <code class="docutils literal notranslate"><span class="pre">frontier_detector</span></code> → <code class="docutils literal notranslate"><span class="pre">frontier_comm_filter</span></code> → <code class="docutils literal notranslate"><span class="pre">goal_assigner</span></code> → <code class="docutils literal notranslate"><span class="pre">nav_goal_bridge</span></code> (to robot map coordinates) → <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> → Nav2. Details in <a class="reference internal" href="exploration.html"><span class="doc">Exploration: SLAM to Nav2</span></a>.</p>
+<p><strong>Person reports</strong> — <code class="docutils literal notranslate"><span class="pre">survivor_detector</span></code> → <code class="docutils literal notranslate"><span class="pre">/husky/survivor_report</span></code> (<code class="docutils literal notranslate"><span class="pre">SurvivorReport</span></code>) → <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code> merges the same person and tallies on <code class="docutils literal notranslate"><span class="pre">/husky/survivors</span></code> (<code class="docutils literal notranslate"><span class="pre">SurvivorList</span></code>).</p>
+<p><strong>Set completion</strong> — when <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> reaches home, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/set_done</span></code> (latched) → <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code>.</p>
+<p>Full list in <a class="reference internal" href="../reference/topics.html"><span class="doc">Topics</span></a>.</p>
+</section>
+<section id="startup-order">
+<h2>Startup order<a class="headerlink" href="#startup-order" title="Link to this heading"></a></h2>
+<div class="graphviz"><object data="../_images/graphviz-8b43c86f3faddbcbeabf7d8a8b9ad9f1aaa3827c.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph launch_order {
+  rankdir=LR; nodesep=0.25; ranksep=0.35;
+  node [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#1F242B&quot;, fontcolor=&quot;white&quot;, color=&quot;#1F242B&quot;, margin=&quot;0.15,0.08&quot;, fontsize=11];
+  edge [color=&quot;#C8102E&quot;, arrowsize=0.7, penwidth=1.6];
+  s1 [label=&quot;1  sim.launch.py\nworld + Husky + a1_1, a1_2\n(wait: 2 controllers active)&quot;];
+  s2 [label=&quot;2  dual_slam.launch.py\nslam_toolbox x2&quot;];
+  s3 [label=&quot;3  nav2_planners / nav2_controllers\n(wait: 4 servers active)&quot;];
+  s4 [label=&quot;4  terrain.launch.py&quot;];
+  s5 [label=&quot;5  mission.launch.py\nmission layer nodes&quot;];
+  s6 [label=&quot;6  RunMission action\n/husky/run_mission&quot;, fillcolor=&quot;#C8102E&quot;, color=&quot;#C8102E&quot;];
+  s1 -&gt; s2 -&gt; s3 -&gt; s4 -&gt; s5 -&gt; s6;
+}</p></object></div>
+<p>Why the order matters:</p>
+<ol class="arabic simple">
+<li><p><strong>Sim first.</strong> Without <code class="docutils literal notranslate"><span class="pre">/clock</span></code>, every node on sim time stalls. The A1s must have active joint controllers and stand stably (about 8 s) before SLAM starts, or SLAM gets tilted scans.</p></li>
+<li><p><strong>SLAM → Nav2.</strong> The Nav2 global costmap uses the SLAM map (<code class="docutils literal notranslate"><span class="pre">map</span></code> frame) as its static layer.</p></li>
+<li><p><strong>Mission layer last.</strong> <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> only publishes its state heartbeat once the Nav2 action servers are ready.</p></li>
+</ol>
+</section>
+<section id="time-and-cpu">
+<h2>Time and CPU<a class="headerlink" href="#time-and-cpu" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Every decision and limit uses <strong>sim time</strong>. With an RTF of 0.3, 900 s of sim time is about 50 minutes real.</p></li>
+<li><p>CHAMP gait needs <code class="docutils literal notranslate"><span class="pre">/clock</span></code> at 1 kHz, but an rclpy node used about 20 % CPU just receiving <code class="docutils literal notranslate"><span class="pre">/clock</span></code> (14 Python nodes and RTF 0.36 when measured on 2026-11-12). So <code class="docutils literal notranslate"><span class="pre">clock_throttle</span></code> produces a 50 Hz <code class="docutils literal notranslate"><span class="pre">/clock_slow</span></code> and all Python nodes remap <code class="docutils literal notranslate"><span class="pre">/clock:=/clock_slow</span></code> (<a class="reference internal" href="coordinates_time.html"><span class="doc">Frames &amp; Time</span></a>).</p></li>
+<li><p>Exception: the heartbeat timeout (<code class="docutils literal notranslate"><span class="pre">return_relay</span></code>) uses wall-clock time.</p></li>
+</ul>
+</section>
+<section id="differences-from-the-previous-architecture">
+<h2>Differences from the previous architecture<a class="headerlink" href="#differences-from-the-previous-architecture" title="Link to this heading"></a></h2>
+<p>Before mission v2 (2026-11-12 on), there was one building, a stationary Husky, and a fixed zone boundary at y = 0. The old nodes <code class="docutils literal notranslate"><span class="pre">husky_comm_switch</span></code>, <code class="docutils literal notranslate"><span class="pre">husky_zone_planner</span></code> and <code class="docutils literal notranslate"><span class="pre">husky_survivor_board</span></code> were merged into <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code>, and <code class="docutils literal notranslate"><span class="pre">los_checker</span></code>, <code class="docutils literal notranslate"><span class="pre">zones.py</span></code> and <code class="docutils literal notranslate"><span class="pre">comm_zones.yaml</span></code> were replaced by the zone rectangles in <code class="docutils literal notranslate"><span class="pre">/mission/state</span></code>. Old diagrams and records are in <a class="reference internal" href="../results/history.html"><span class="doc">History &amp; Previous Architecture</span></a>.</p>
+<figure class="align-center" id="id1">
+<a class="reference internal image-reference" href="../_images/rqt_graph_v2.png"><img alt="rqt_graph while both A1s were exploring in a set 4 partial mission (our 15 nodes and the topics between them, 2026-11-30). Services do not appear in rqt_graph." src="../_images/rqt_graph_v2.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-text">rqt_graph while both A1s were exploring in a set 4 partial mission (our 15 nodes and the topics between them, 2026-11-30). Services do not appear in rqt_graph.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="Concepts" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mission_state_machine.html" class="btn btn-neutral float-right" title="Mission State Machine" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, nhd2642.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

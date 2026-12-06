@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>6. Change the World Layout &mdash; Disaster Exploration Sim Docs</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=566599ef" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=0feac86c"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=a5fa425f"></script>
+        <script src="../_static/design-tabs.js?v=f930bc37"></script>
+        <script src="../_static/js/lang_switch.js?v=fc8f32b2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Concepts" href="../concepts/index.html" />
+    <link rel="prev" title="5. Read a Result Folder" href="reading_results.html" />
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="doc-lang" content="en">
+  <meta name="doc-other-lang" content="ko">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Disaster Exploration Sim
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch">
+    <span class="lang-current">English</span>
+    <a class="lang-other" href="#" data-other-lang="ko">한국어</a>
+  </div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/overview.html">Project Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quickstart.html">Quickstart: Your First Mission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="first_mission.html">1. Run and Watch a Full Mission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gui_manual_start.html">2. Start It by Hand with the GUI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comm_loss.html">3. Comm Loss and Return</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partial_sets.html">4. Run a Single Set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reading_results.html">5. Read a Result Folder</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">6. Change the World Layout</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/mission_state_machine.html">Mission State Machine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/world_layout.html">World &amp; Layout Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/transit_following.html">Transit: Husky Drive &amp; A1 Follow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/exploration.html">Exploration: SLAM to Nav2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/terrain_perception.html">Terrain Perception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/survivor_detection.html">Person Detection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/communication_return.html">Comm, Return &amp; Arbitration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/coordinates_time.html">Frames &amp; Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/locomotion.html">A1 Locomotion (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../how_to/index.html">How-To Guides</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/run_unit_tests.html">Run the Unit Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/docker.html">Check the build and unit tests with Docker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/teleop.html">Drive an A1 by Hand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/diagnostics.html">Use the Diagnostic Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/measure_gait.html">Measure the Gait Speed Response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/tune_parameters.html">Tune Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/troubleshooting.html">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/packages.html">Packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/interfaces.html">Mission interfaces (mission_interfaces)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/nodes.html">Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/topics.html">Topics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/launch_and_scripts.html">Launch Files &amp; Scripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/results_format.html">Result File Formats</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../service/deployment.html">Service design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../results/index.html">Results and limits</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../results/test_results.html">Test Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/limitations.html">Known Limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/history.html">History &amp; Previous Architecture</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/docs_guide.html">Writing &amp; Building These Docs</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Disaster Exploration Sim</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">6. Change the World Layout</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="reading_results.html" class="btn btn-neutral float-left" title="5. Read a Result Folder" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../concepts/index.html" class="btn btn-neutral float-right" title="Concepts" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="change-the-world-layout">
+<h1>6. Change the World Layout<a class="headerlink" href="#change-the-world-layout" title="Link to this heading"></a></h1>
+<p>To change walls, boxes, ramps or people inside the buildings, edit <strong>only <code class="docutils literal notranslate"><span class="pre">make_world.py</span></code></strong>. It regenerates both the world file and the mission config, so there are no coordinates in node code.</p>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>disaster_sim/scripts/make_world.py   ──►  disaster_sim/worlds/mission.world   (Gazebo world)
+      (the single layout source)     └──►  disaster_sim/config/mission.yaml   (spawn, follow slots, per-set parking/zones/people, person truth)
+</pre></div>
+</div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p><strong>Don’t edit</strong> <code class="docutils literal notranslate"><span class="pre">mission.world</span></code> or <code class="docutils literal notranslate"><span class="pre">mission.yaml</span></code> by hand. The next run of <code class="docutils literal notranslate"><span class="pre">make_world.py</span></code> overwrites them.</p>
+</div>
+<section id="coordinate-conventions">
+<h2>Coordinate conventions<a class="headerlink" href="#coordinate-conventions" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>World coordinates (m), <strong>road = x axis</strong> (3 m wide). The Husky starts at (0, 0).</p></li>
+<li><p>Set 1 = x 4-12, set 2 = x 16-24, set 3 = x 28-36, set 4 = x 40-48, common building = x 52-66, y −6-6.</p></li>
+<li><p>Each set has an 8 × 5 m building pair either side of the road (south = <code class="docutils literal notranslate"><span class="pre">a1_1</span></code>, north = <code class="docutils literal notranslate"><span class="pre">a1_2</span></code>), with a 1.6 m door centered on the road side.</p></li>
+<li><p>Interiors use <strong>building coordinates (u, v)</strong>: u = along the road (door center 0, −4-4), v = inward from the door (0-5). South buildings are mirrored in y.</p></li>
+</ul>
+</section>
+<section id="writing-a-layout">
+<h2>Writing a layout<a class="headerlink" href="#writing-a-layout" title="Link to this heading"></a></h2>
+<p>Add entries per building name (<code class="docutils literal notranslate"><span class="pre">n1</span></code> = set 1 north, <code class="docutils literal notranslate"><span class="pre">s1</span></code> = set 1 south, …) to the <code class="docutils literal notranslate"><span class="pre">INTERIORS</span></code> dict.</p>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">INTERIORS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s1">'n1'</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">walls</span><span class="o">=</span><span class="p">[(</span><span class="o">-</span><span class="mi">4</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">,</span> <span class="o">-</span><span class="mf">1.4</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">),</span> <span class="p">(</span><span class="mf">0.2</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mf">2.6</span><span class="p">)],</span>   <span class="c1"># (u1, v1, u2, v2) wall segments</span>
+               <span class="n">boxes</span><span class="o">=</span><span class="p">[(</span><span class="o">-</span><span class="mf">3.6</span><span class="p">,</span> <span class="mf">1.3</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">)],</span>                       <span class="c1"># (u, v, width, depth) boxes</span>
+               <span class="n">people</span><span class="o">=</span><span class="p">[(</span><span class="mf">2.6</span><span class="p">,</span> <span class="mf">4.6</span><span class="p">)]),</span>                                <span class="c1"># (u, v) people</span>
+    <span class="s1">'s1'</span><span class="p">:</span> <span class="nb">dict</span><span class="p">(</span><span class="n">walls</span><span class="o">=</span><span class="p">[(</span><span class="mf">0.9</span><span class="p">,</span> <span class="mf">1.8</span><span class="p">,</span> <span class="mf">0.9</span><span class="p">,</span> <span class="mi">5</span><span class="p">)],</span>
+               <span class="n">boxes</span><span class="o">=</span><span class="p">[(</span><span class="o">-</span><span class="mf">3.6</span><span class="p">,</span> <span class="mf">4.6</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">,</span> <span class="mf">0.6</span><span class="p">)],</span>
+               <span class="n">ramps</span><span class="o">=</span><span class="p">[(</span><span class="o">-</span><span class="mf">1.55</span><span class="p">,</span> <span class="mf">2.9</span><span class="p">,</span> <span class="s1">'v'</span><span class="p">,</span> <span class="mf">2.37</span><span class="p">)],</span>                     <span class="c1"># (crest u, v, direction 'u'|'v', half width)</span>
+               <span class="n">people</span><span class="o">=</span><span class="p">[(</span><span class="mf">2.5</span><span class="p">,</span> <span class="mf">4.6</span><span class="p">)]),</span>
+    <span class="o">...</span>
+<span class="p">}</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">pillars=[(u,</span> <span class="pre">v)]</span></code> adds pillars.</p>
+</section>
+<section id="layout-rules-you-must-keep">
+<h2>Layout rules you must keep<a class="headerlink" href="#layout-rules-you-must-keep" title="Link to this heading"></a></h2>
+<p>These rules came out of testing. Break them and A1s get stuck or fail to follow paths (reasons in <a class="reference internal" href="../concepts/world_layout.html"><span class="doc">World &amp; Layout Rules</span></a>).</p>
+<div class="admonition important">
+<p class="admonition-title">Important</p>
+<ol class="arabic simple">
+<li><p>Corridors and rooms people walk through: <strong>at least 2.0 m wide</strong>. 1.6 m only for doors and openings passed straight through.</p></li>
+<li><p>Openings that need a turn of more than 90° right after them (a room entrance around a wall end): <strong>at least 2.4 m</strong>.</p></li>
+<li><p>Obstacles and people: <strong>against a wall</strong> (0.4 m from the wall center) <strong>or with 1.3 m clear all around</strong>.</p></li>
+<li><p>Ramps: an up-and-down hump (8°) covering <strong>the full room width wall to wall</strong>, no side edges or rails.</p></li>
+<li><p>Obstacles: <strong>at least 0.5 m tall</strong> (the lidar plane is at 0.30 m; anything lower is invisible to the 2D lidar).</p></li>
+</ol>
+</div>
+</section>
+<section id="regenerating">
+<h2>Regenerating<a class="headerlink" href="#regenerating" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/ros2_hw/ws/src/disaster_sim/scripts
+python3<span class="w"> </span>make_world.py<span class="w">                 </span><span class="c1"># rewrites mission.world and mission.yaml</span>
+python3<span class="w"> </span>make_world.py<span class="w"> </span>layout.png<span class="w">      </span><span class="c1"># + a top-down layout image</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">layout.png</span></code> has the same format as the layout figure in these docs (<code class="docutils literal notranslate"><span class="pre">docs/img/mission_layout.png</span></code>): red star = person, blue square = Husky parking spot, grey = ramp, dashed = zone.</p>
+<p><img alt="Layout" src="../_images/mission_layout.png" /></p>
+<p>If you built with <code class="docutils literal notranslate"><span class="pre">--symlink-install</span></code>, you can start the sim right away without rebuilding.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">SETS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>bash<span class="w"> </span>~/ros2_hw/ws/src/comm_relay/tools/run_mission.sh<span class="w"> </span><span class="m">0</span><span class="w">     </span><span class="c1"># check only the changed set 1</span>
+</pre></div>
+</div>
+</section>
+<section id="the-original-map">
+<h2>The original map<a class="headerlink" href="#the-original-map" title="Link to this heading"></a></h2>
+<p>The single-building map of the previous architecture can be started as a world only (it was not run with the current mission structure).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>launch<span class="w"> </span>disaster_sim<span class="w"> </span>world.launch.py<span class="w"> </span>world:<span class="o">=</span>disaster.world
+</pre></div>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="reading_results.html" class="btn btn-neutral float-left" title="5. Read a Result Folder" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="../concepts/index.html" class="btn btn-neutral float-right" title="Concepts" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, nhd2642.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

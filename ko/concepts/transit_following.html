@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>이동: Husky 주행과 A1 추종 &mdash; 재난 탐색 시뮬레이션 문서</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=566599ef" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=d8b12da4"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=a5fa425f"></script>
+        <script src="../_static/translations.js?v=e33e7ba0"></script>
+        <script src="../_static/design-tabs.js?v=f930bc37"></script>
+        <script src="../_static/js/lang_switch.js?v=fc8f32b2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="탐색: SLAM부터 Nav2까지" href="exploration.html" />
+    <link rel="prev" title="월드와 배치 규칙" href="world_layout.html" />
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="doc-lang" content="ko">
+  <meta name="doc-other-lang" content="en">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            재난 탐색 시뮬레이션
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch">
+    <span class="lang-current">한국어</span>
+    <a class="lang-other" href="#" data-other-lang="en">English</a>
+  </div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">튜토리얼</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/overview.html">프로젝트 개요</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">설치</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quickstart.html">빠른 시작: 첫 임무 실행</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/first_mission.html">1. 전체 임무 실행하고 지켜보기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/gui_manual_start.html">2. 화면 보며 직접 시작하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/comm_loss.html">3. 통신 끊김과 복귀 시험</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/partial_sets.html">4. 세트 하나만 돌리기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/reading_results.html">5. 결과 폴더 읽기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/editing_world.html">6. 월드 배치 바꾸기</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">개념</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="architecture.html">시스템 구조</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mission_state_machine.html">임무 상태기계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="world_layout.html">월드와 배치 규칙</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">이동: Husky 주행과 A1 추종</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exploration.html">탐색: SLAM부터 Nav2까지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="terrain_perception.html">지형 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="survivor_detection.html">사람 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="communication_return.html">통신·복귀·명령 중재</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coordinates_time.html">좌표계와 시간</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locomotion.html">A1 보행 (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../how_to/index.html">How-To 가이드</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/run_unit_tests.html">단위 시험 실행하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/docker.html">Docker 로 빌드와 단위 시험 확인하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/teleop.html">A1 직접 조종하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/diagnostics.html">진단 도구 쓰기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/measure_gait.html">보행 속도 응답 재기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/tune_parameters.html">파라미터 조정하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/troubleshooting.html">문제 해결</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">레퍼런스</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/packages.html">패키지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/interfaces.html">임무 인터페이스 (mission_interfaces)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/nodes.html">노드</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/topics.html">토픽</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/launch_and_scripts.html">launch 와 스크립트</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/results_format.html">결과 파일 형식</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../service/deployment.html">서비스 설계</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../results/index.html">결과와 한계</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../results/test_results.html">시험 결과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/limitations.html">남은 한계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/history.html">개발 이력과 이전 구조</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/docs_guide.html">문서 작성·빌드 가이드</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">재난 탐색 시뮬레이션</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">개념</a></li>
+      <li class="breadcrumb-item active">이동: Husky 주행과 A1 추종</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="world_layout.html" class="btn btn-neutral float-left" title="월드와 배치 규칙" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="exploration.html" class="btn btn-neutral float-right" title="탐색: SLAM부터 Nav2까지" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="husky-a1">
+<h1>이동: Husky 주행과 A1 추종<a class="headerlink" href="#husky-a1" title="Link to this heading"></a></h1>
+<p>TRANSIT 단계에서는 Husky 가 도로를 따라 다음 주차점으로 가고, A1 두 대가 그 뒤를 따릅니다. 이 단계는 <strong>Nav2 를 쓰지 않습니다.</strong> 움직이는 목표를 계속 다시 계획하면 가다 서다 하기 때문에, 라이다로 장애물을 직접 피하는 가벼운 조향을 씁니다.</p>
+<div class="graphviz"><object data="../_images/graphviz-8367cbad0634913f9c0f5690d78eefa9246fed8c.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph transit {
+  rankdir=LR; nodesep=0.3; ranksep=0.5;
+  node [shape=ellipse, style=&quot;filled&quot;, fillcolor=&quot;#1F242B&quot;, fontcolor=&quot;white&quot;, color=&quot;#1F242B&quot;];
+  edge [color=&quot;#7A8494&quot;, arrowsize=0.7, fontsize=9];
+  hm [label=&quot;husky_mission&quot;, fillcolor=&quot;#C8102E&quot;, color=&quot;#C8102E&quot;]; hd [label=&quot;husky_driver\n(Steer + odom x IMU yaw)&quot;]; af [label=&quot;a1_follower\n(Steer + find_body)&quot;];
+  hb [label=&quot;Husky (Gazebo)&quot;, shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#3A4250&quot;, color=&quot;#3A4250&quot;]; arb [label=&quot;cmd_vel_arbiter&quot;]; br [label=&quot;nav_goal_bridge&quot;];
+  hm -&gt; hd [label=&quot; /husky/goal, /husky/go&quot;]; hd -&gt; hb [label=&quot; /husky/cmd_vel&quot;]; hb -&gt; hd [label=&quot; odom, imu, scan&quot;];
+  hd -&gt; af [label=&quot; /husky/pose&quot;]; hd -&gt; hm [label=&quot; /husky/driver_state&quot;];
+  af -&gt; arb [label=&quot; cmd_vel_follow&quot;]; af -&gt; hm [label=&quot; slot_error&quot;]; af -&gt; br [label=&quot; pose_fix (end of TRANSIT)&quot;, color=&quot;#C8102E&quot;, fontcolor=&quot;#C8102E&quot;];
+  hm -&gt; af [label=&quot; /mission/state&quot;]; br -&gt; af [label=&quot; pose_shared&quot;];
+}</p></object></div>
+<section id="drive-logic-steer">
+<h2>공통 조향: drive_logic.Steer<a class="headerlink" href="#drive-logic-steer" title="Link to this heading"></a></h2>
+<p>Husky 주행과 A1 추종은 같은 조향 클래스를 씁니다.</p>
+<ol class="arabic simple">
+<li><p>목표 방위에서 <strong>가까운 순서로</strong> 후보 방향을 훑습니다 (좌우로 0.175 rad 간격, 최대 ±1.75 rad).</p></li>
+<li><p>각 후보 방향으로 <strong>몸 폭 띠</strong>(반폭 <code class="docutils literal notranslate"><span class="pre">half</span></code>) 안에 라이다 점이 <code class="docutils literal notranslate"><span class="pre">min(남은</span> <span class="pre">거리,</span> <span class="pre">look)</span> <span class="pre">+</span> <span class="pre">front</span></code> 까지 없으면 그 방향을 고릅니다.</p></li>
+<li><p>고른 방향이 몸 방향과 <code class="docutils literal notranslate"><span class="pre">turn_first</span></code> 넘게 다르면 <strong>제자리 회전</strong>부터 합니다 (A1 은 옆걸음이 거의 안 나가고, Husky 는 스키드 조향).</p></li>
+<li><p>속도는 고른 방향의 트인 거리와 남은 거리에 비례해 줄입니다. 트인 방향이 하나도 없으면 섭니다(<code class="docutils literal notranslate"><span class="pre">BLOCKED</span></code>).</p></li>
+<li><p>좌우 후보가 비슷할 때 흔들리지 않게 지난번 고른 쪽을 먼저 봅니다.</p></li>
+</ol>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p></p></th>
+<th class="head"><p>Husky (<code class="docutils literal notranslate"><span class="pre">husky_driver</span></code>)</p></th>
+<th class="head"><p>A1 (<code class="docutils literal notranslate"><span class="pre">a1_follower</span></code>)</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>최대 속도</p></td>
+<td><p>0.25 m/s</p></td>
+<td><p>0.35 m/s</p></td>
+</tr>
+<tr class="row-odd"><td><p>최대 회전</p></td>
+<td><p>0.6 rad/s</p></td>
+<td><p>0.5 rad/s</p></td>
+</tr>
+<tr class="row-even"><td><p>몸 반폭 <code class="docutils literal notranslate"><span class="pre">half</span></code></p></td>
+<td><p>0.55 m</p></td>
+<td><p>0.37 m</p></td>
+</tr>
+<tr class="row-odd"><td><p>앞 여유 <code class="docutils literal notranslate"><span class="pre">front</span></code></p></td>
+<td><p>0.8 m</p></td>
+<td><p>0.45 m</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="husky">
+<h2>Husky 위치 추정<a class="headerlink" href="#husky" title="Link to this heading"></a></h2>
+<p>Husky 는 SLAM 을 쓰지 않습니다. <strong>바퀴 odom 의 전진 속도를 IMU yaw 방향으로 적분</strong>합니다. 스키드 조향은 바퀴 odom 의 회전이 부정확하기 때문입니다. 시작 자세는 <code class="docutils literal notranslate"><span class="pre">spawn</span></code> 파라미터입니다. 시험에서 40 m 를 가는 동안 오차는 0.15 m 안이었습니다.</p>
+<p>출력 <code class="docutils literal notranslate"><span class="pre">/husky/pose</span></code> (월드 좌표)는 임무 전체의 <strong>좌표 기준</strong>입니다.</p>
+</section>
+<section id="a1-husky">
+<h2>A1 추종: 눈앞의 Husky 를 기준으로<a class="headerlink" href="#a1-husky" title="Link to this heading"></a></h2>
+<p>A1 은 Husky 뒤 자기 자리(<code class="docutils literal notranslate"><span class="pre">slots</span></code>: 뒤 1.6 m, 좌우 0.8 m)로 갑니다. 문제는 <strong>A1 의 SLAM 자세가 흐른다</strong>는 점입니다. 도로 40 m 를 가는 동안 A1 지도는 1 m 까지 어긋났습니다(odom 눈금 1.3 % 오차 + 스캔 정합 흐름). 받은 Husky 자세와 자기 SLAM 자세만으로 자리를 계산하면, 1 m 어긋난 채로 옆 건물 문으로 들어가는 일이 실제로 있었습니다.</p>
+<p>그래서 <code class="docutils literal notranslate"><span class="pre">a1_follower</span></code> 는 다음처럼 합니다.</p>
+<ol class="arabic simple">
+<li><p>통신으로 받은 Husky 자세를 자기 몸 기준으로 바꿔 <strong>어림 위치</strong>를 얻습니다.</p></li>
+<li><p>그 근처 라이다 점을 묶어 Husky 로 보이는 묶음을 찾습니다(<code class="docutils literal notranslate"><span class="pre">find_body</span></code>). 받은 자세에서 0.7 m 넘게 벗어난 묶음은 버립니다 — 출발점의 작은 벽을 Husky 로 잡은 적이 있었습니다.</p></li>
+<li><p>묶음의 중심은 <strong>Husky 방향에 맞춘 상자 맞춤</strong>(<code class="docutils literal notranslate"><span class="pre">box_center</span></code>, 0.99 × 0.67 m)으로 구합니다. 보이는 면이 하나면 그 면에서 반크기만큼 더 먼 곳, 양 끝이 보이면 가운데.</p></li>
+<li><p>‘라이다로 본 Husky − 어림한 Husky’ 차이를 천천히(0.7/0.3 지수 평활) 따라가며 자리 계산에 더합니다.</p></li>
+<li><p>Husky 를 못 보면(가려짐, 너무 멂) 받은 자세 그대로 씁니다.</p></li>
+</ol>
+<p>결과적으로 SLAM 이 흘러도 <strong>실제 위치는 차선 안</strong>에 있습니다 (마지막 실행: 이동 중 <code class="docutils literal notranslate"><span class="pre">a1_1</span></code> |y| 0.72~0.82 m).</p>
+<div class="admonition note">
+<p class="admonition-title">참고</p>
+<p>처음에는 Husky 중심을 ‘보이는 점 평균에서 시선 방향 0.4 m’ 로 어림했는데, 세트 1 도착 때 0.47 m 틀린 보정이 나왔습니다. 상자 맞춤으로 바꾼 뒤에는 차선이 설정값 ±0.8 m 와 일치합니다(전에는 ±0.65 m).</p>
+</div>
+</section>
+<section id="id1">
+<h2>기다림과 도착<a class="headerlink" href="#id1" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">a1_follower</span></code> 는 자기 자리까지 거리를 <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/slot_error</span></code> 로 냅니다.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">husky_mission</span></code> 은 가장 처진 A1 의 오차가 2.5 m 를 넘으면 <code class="docutils literal notranslate"><span class="pre">/husky/go</span> <span class="pre">=</span> <span class="pre">False</span></code> 로 Husky 를 세우고, 1.5 m 안으로 오면 다시 출발시킵니다.</p></li>
+<li><p>Husky 가 주차점에 도착하고 두 A1 오차가 0.6 m 안이면 EXPLORE 로 넘어갑니다 (A1 이 안 와도 60 s 뒤에는 넘어감).</p></li>
+</ul>
+</section>
+<section id="pose-fix">
+<h2>세트 도착 때 자세 보정 (pose_fix)<a class="headerlink" href="#pose-fix" title="Link to this heading"></a></h2>
+<p>이동이 끝나 탐색으로 넘어갈 때 <code class="docutils literal notranslate"><span class="pre">a1_follower</span></code> 는 한 번, <strong>‘Husky 기준으로 보면 내 공유 자세가 이만큼 틀렸다’</strong> 를 <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/pose_fix</span></code> (월드 dx, dy)로 보냅니다. <code class="docutils literal notranslate"><span class="pre">nav_goal_bridge</span></code>(지도 병합)가 그만큼 그 로봇 지도의 정렬을 옮겨, 구역 사각형(월드)과 A1 지도가 다시 맞습니다.</p>
+<ul class="simple">
+<li><p>0.1 m 미만(보정 불필요)이나 1.5 m 초과(잘못 본 것), Husky 를 3 s 넘게 못 봤으면 보내지 않습니다.</p></li>
+<li><p>마지막 실행에서 <code class="docutils literal notranslate"><span class="pre">a1_1</span></code> 은 세트 2 도착 때 <strong>1.37 m</strong>, 세트 3 0.71 m, 공동 건물 0.25 m 를 고쳤습니다.</p></li>
+<li><p>이 보정이 없던 실행에서는 <code class="docutils literal notranslate"><span class="pre">a1_2</span></code> 가 1 m 어긋난 채 이동하다 세트 3 건물 문으로 들어가 공동 건물 탐색이 실패했습니다.</p></li>
+</ul>
+<p>세트 <strong>안에서</strong> 생긴 흐름은 그대로 남습니다 — <a class="reference internal" href="../results/limitations.html"><span class="doc">남은 한계</span></a>.</p>
+</section>
+<section id="id2">
+<h2>멈추는 조건<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>Husky 자세가 1 s 넘게 안 오거나 자기 자세·스캔이 끊기면 A1 은 섭니다.</p></li>
+<li><p>단계가 TRANSIT 이 아니면 <code class="docutils literal notranslate"><span class="pre">a1_follower</span></code> 는 명령을 내지 않습니다.</p></li>
+<li><p>추종 명령의 우선순위는 가장 낮아서(0), 사람 발견 정지·통신 복귀·조종이 언제든 이깁니다.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="world_layout.html" class="btn btn-neutral float-left" title="월드와 배치 규칙" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="exploration.html" class="btn btn-neutral float-right" title="탐색: SLAM부터 Nav2까지" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, nhd2642.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

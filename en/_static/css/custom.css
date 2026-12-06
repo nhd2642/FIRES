@@ -1,0 +1,29 @@
+/* sphinx_rtd_theme 기본 모양에 MoveIt 문서와 비슷한 색만 입힘. */
+body, h1, h2, h3, h4, h5, h6, legend, .rst-content .toctree-wrapper > p.caption, .wy-side-nav-search > a {
+  font-family: Lato, "Noto Sans KR", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+.wy-nav-side { background: #2e2e38; }
+.wy-side-nav-search, .wy-nav-top { background: #343440; }
+.wy-side-nav-search > a img.logo { max-width: 72px; }
+a, a:visited { color: #0b5cf5; }
+a:hover { color: #0845b8; }
+.wy-menu-vertical a, .wy-menu-vertical a:visited { color: #d9d9d9; }
+.wy-menu-vertical a:hover { color: #fff; }
+.wy-menu-vertical li.current a, .wy-menu-vertical li.current a:visited { color: #404040; }
+
+/* 로고 아래 언어 전환 */
+.lang-switch { margin-top: .8em; display: flex; gap: .4em; justify-content: center; font-size: 85%; }
+.lang-switch span, .lang-switch a { padding: .15em .8em; border-radius: 999px; border: 1px solid #6a6a78; }
+.lang-switch .lang-current { background: #0b5cf5; border-color: #0b5cf5; color: #fff; font-weight: 600; }
+.lang-switch a.lang-other { color: #d9d9d9; }
+.lang-switch a.lang-other:hover { border-color: #fff; color: #fff; }
+
+/* 스크린샷 자리: class 가 "screenshot" 인 안내 상자 */
+.rst-content .admonition.screenshot { background: #f3f4f6; border: 2px dashed #9aa0aa; }
+.rst-content .admonition.screenshot .admonition-title { background: #777986; }
+.rst-content .admonition.screenshot .admonition-title::before { content: "\f030"; }
+
+.rst-content .graphviz { margin: 1.4em 0; text-align: center; overflow-x: auto; }
+.rst-content .graphviz object, .rst-content .graphviz img { max-width: 100%; }
+.wy-table-responsive table td, .wy-table-responsive table th { white-space: normal; }

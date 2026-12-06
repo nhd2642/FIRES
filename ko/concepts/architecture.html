@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>시스템 구조 &mdash; 재난 탐색 시뮬레이션 문서</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=566599ef" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=d8b12da4"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=a5fa425f"></script>
+        <script src="../_static/translations.js?v=e33e7ba0"></script>
+        <script src="../_static/design-tabs.js?v=f930bc37"></script>
+        <script src="../_static/js/lang_switch.js?v=fc8f32b2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="임무 상태기계" href="mission_state_machine.html" />
+    <link rel="prev" title="개념" href="index.html" />
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="doc-lang" content="ko">
+  <meta name="doc-other-lang" content="en">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            재난 탐색 시뮬레이션
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch">
+    <span class="lang-current">한국어</span>
+    <a class="lang-other" href="#" data-other-lang="en">English</a>
+  </div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">튜토리얼</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/overview.html">프로젝트 개요</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">설치</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quickstart.html">빠른 시작: 첫 임무 실행</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/first_mission.html">1. 전체 임무 실행하고 지켜보기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/gui_manual_start.html">2. 화면 보며 직접 시작하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/comm_loss.html">3. 통신 끊김과 복귀 시험</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/partial_sets.html">4. 세트 하나만 돌리기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/reading_results.html">5. 결과 폴더 읽기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/editing_world.html">6. 월드 배치 바꾸기</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">개념</a><ul class="current">
+<li class="toctree-l2 current"><a class="current reference internal" href="#">시스템 구조</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mission_state_machine.html">임무 상태기계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="world_layout.html">월드와 배치 규칙</a></li>
+<li class="toctree-l2"><a class="reference internal" href="transit_following.html">이동: Husky 주행과 A1 추종</a></li>
+<li class="toctree-l2"><a class="reference internal" href="exploration.html">탐색: SLAM부터 Nav2까지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="terrain_perception.html">지형 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="survivor_detection.html">사람 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="communication_return.html">통신·복귀·명령 중재</a></li>
+<li class="toctree-l2"><a class="reference internal" href="coordinates_time.html">좌표계와 시간</a></li>
+<li class="toctree-l2"><a class="reference internal" href="locomotion.html">A1 보행 (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../how_to/index.html">How-To 가이드</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/run_unit_tests.html">단위 시험 실행하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/docker.html">Docker 로 빌드와 단위 시험 확인하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/teleop.html">A1 직접 조종하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/diagnostics.html">진단 도구 쓰기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/measure_gait.html">보행 속도 응답 재기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/tune_parameters.html">파라미터 조정하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/troubleshooting.html">문제 해결</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">레퍼런스</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/packages.html">패키지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/interfaces.html">임무 인터페이스 (mission_interfaces)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/nodes.html">노드</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/topics.html">토픽</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/launch_and_scripts.html">launch 와 스크립트</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/results_format.html">결과 파일 형식</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../service/deployment.html">서비스 설계</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../results/index.html">결과와 한계</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../results/test_results.html">시험 결과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/limitations.html">남은 한계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/history.html">개발 이력과 이전 구조</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/docs_guide.html">문서 작성·빌드 가이드</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">재난 탐색 시뮬레이션</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">개념</a></li>
+      <li class="breadcrumb-item active">시스템 구조</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="index.html" class="btn btn-neutral float-left" title="개념" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mission_state_machine.html" class="btn btn-neutral float-right" title="임무 상태기계" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>시스템 구조<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>이 페이지는 패키지와 노드가 어떻게 계층을 이루고, 어떤 토픽으로 이어지며, 어떤 순서로 뜨는지 설명합니다.</p>
+<section id="id2">
+<h2>계층<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<div class="graphviz"><object data="../_images/graphviz-954b9b19a3066623ad83b151b0046707efcdeeab.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph architecture {
+  rankdir=TB; nodesep=0.3; ranksep=0.55; compound=true; splines=spline;
+  node [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#1F242B&quot;, fontcolor=&quot;white&quot;, color=&quot;#1F242B&quot;, margin=&quot;0.16,0.07&quot;, fontsize=11];
+  edge [color=&quot;#7A8494&quot;, arrowsize=0.7, fontsize=9, fontcolor=&quot;#4A515C&quot;];
+
+  subgraph cluster_mission { label=&quot;Mission layer  (comm_relay)&quot;; fontcolor=&quot;#C8102E&quot;; color=&quot;#C8102E&quot;; style=&quot;rounded&quot;; penwidth=2; fontsize=12;
+    husky_mission [label=&quot;husky_mission\nphases, zones, comm 0/1, survivors&quot;, fillcolor=&quot;#C8102E&quot;, color=&quot;#C8102E&quot;];
+    { rank=same; husky_driver [label=&quot;husky_driver&quot;]; a1_follower [label=&quot;a1_follower\n(TRANSIT)&quot;]; nav_executor [label=&quot;nav_executor\n(EXPLORE)&quot;]; return_relay [label=&quot;return_relay\n(comm lost)&quot;]; survivor_detector [label=&quot;survivor_detector&quot;]; }
+    cmd_vel_arbiter [label=&quot;cmd_vel_arbiter  (per A1)&quot;, fillcolor=&quot;#8F0B20&quot;, color=&quot;#8F0B20&quot;];
+  }
+  subgraph cluster_expl { label=&quot;Exploration  (a1_exploration)&quot;; color=&quot;#3A4250&quot;; style=&quot;rounded&quot;; fontsize=12;
+    expl [label=&quot;nav_goal_bridge  -&gt;  frontier_detector  -&gt;  frontier_comm_filter  -&gt;  goal_assigner\nshared map, frontiers, goal per robot&quot;];
+  }
+  subgraph cluster_nav { label=&quot;Navigation &amp; perception  (per A1)&quot;; color=&quot;#3A4250&quot;; style=&quot;rounded&quot;; fontsize=12;
+    { rank=same; slam [label=&quot;slam_toolbox\n+ scan_ready_relay&quot;]; nav2 [label=&quot;Nav2\nplanner + controller&quot;]; terrain [label=&quot;terrain_node&quot;]; }
+  }
+  subgraph cluster_sim { label=&quot;Simulation  (disaster_sim, a1_champ, champ)&quot;; color=&quot;#3A4250&quot;; style=&quot;rounded&quot;; fontsize=12;
+    { rank=same; husky_model [label=&quot;Husky A200\nDiffDrive, lidar, IMU&quot;, fillcolor=&quot;#3A4250&quot;, color=&quot;#3A4250&quot;]; gz [label=&quot;Gazebo Sim\nmission.world&quot;, fillcolor=&quot;#3A4250&quot;, color=&quot;#3A4250&quot;]; champ [label=&quot;A1 x2\nCHAMP gait + EKF&quot;, fillcolor=&quot;#3A4250&quot;, color=&quot;#3A4250&quot;]; }
+  }
+
+  husky_mission -&gt; {husky_driver a1_follower nav_executor return_relay} [label=&quot; /mission/state&quot;];
+  survivor_detector -&gt; husky_mission [label=&quot; report&quot;, constraint=false];
+  {a1_follower return_relay survivor_detector} -&gt; cmd_vel_arbiter;
+  nav_executor -&gt; expl [dir=back, label=&quot; nav_goal_local&quot;, color=&quot;#C8102E&quot;, fontcolor=&quot;#C8102E&quot;];
+  nav_executor -&gt; nav2 [label=&quot; actions&quot;, style=dashed, color=&quot;#C8102E&quot;, fontcolor=&quot;#C8102E&quot;];
+  expl -&gt; slam [dir=back, label=&quot; /&lt;ns&gt;/map&quot;];
+  terrain -&gt; nav2 [label=&quot; hazards&quot;];
+  nav2 -&gt; cmd_vel_arbiter [label=&quot; cmd_vel_nav_test&quot;, constraint=false];
+  husky_driver -&gt; husky_model [label=&quot; /husky/cmd_vel&quot;];
+  cmd_vel_arbiter -&gt; champ [label=&quot; /&lt;ns&gt;/cmd_vel&quot;, color=&quot;#C8102E&quot;, fontcolor=&quot;#C8102E&quot;, penwidth=2];
+  champ -&gt; slam [label=&quot; scan, odom&quot;, constraint=false];
+  gz -&gt; champ [dir=both, arrowsize=0.5]; gz -&gt; husky_model [dir=both, arrowsize=0.5];
+}</p></object></div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>계층</p></th>
+<th class="head"><p>패키지</p></th>
+<th class="head"><p>이 프로젝트에서 한 일</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>임무</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">comm_relay</span></code></p></td>
+<td><p>거의 전부 새로 작성: 임무 단계, Husky 주행, A1 추종, Nav2 실행기, 통신 복귀, 사람 인식, 중재</p></td>
+</tr>
+<tr class="row-odd"><td><p>탐색</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">a1_exploration</span></code></p></td>
+<td><p>팀원 코드(프런티어·목표 배정·지도 병합) 위에 구역·블랙리스트·자세 보정 등을 덧붙임</p></td>
+</tr>
+<tr class="row-even"><td><p>항법·인식</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">slam_toolbox</span></code>, Nav2, <code class="docutils literal notranslate"><span class="pre">terrain_perception</span></code></p></td>
+<td><p>SLAM·Nav2 설정, 지형 층 새로 작성</p></td>
+</tr>
+<tr class="row-odd"><td><p>시뮬레이션</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">disaster_sim</span></code>, <code class="docutils literal notranslate"><span class="pre">a1_champ</span></code>, <code class="docutils literal notranslate"><span class="pre">champ</span></code></p></td>
+<td><p>임무 v2 월드·Husky 모델 새로 작성, Gazebo Sim 으로 옮김</p></td>
+</tr>
+</tbody>
+</table>
+<p>설계 원칙 몇 가지가 전체에 걸쳐 있습니다.</p>
+<ul class="simple">
+<li><p><strong>좌표는 설정 파일 하나에서.</strong> 노드는 위치를 코드에 두지 않고 <code class="docutils literal notranslate"><span class="pre">mission.yaml</span></code> 만 읽습니다 (<a class="reference internal" href="world_layout.html"><span class="doc">월드와 배치 규칙</span></a>).</p></li>
+<li><p><strong>판단과 ROS 를 나눔.</strong> <code class="docutils literal notranslate"><span class="pre">*_logic.py</span></code> 는 ROS 없이 시험할 수 있는 순수 로직, 노드 파일은 메시지 변환만 (<a class="reference internal" href="../how_to/run_unit_tests.html"><span class="doc">단위 시험 실행하기</span></a>).</p></li>
+<li><p><strong>CHAMP 에 쓰는 쪽은 하나.</strong> 다섯 가지 속도 명령원은 모두 <code class="docutils literal notranslate"><span class="pre">cmd_vel_arbiter</span></code> 를 거칩니다 (<a class="reference internal" href="communication_return.html"><span class="doc">통신·복귀·명령 중재</span></a>).</p></li>
+<li><p><strong>Nav2 는 계획·추종 서버만.</strong> <code class="docutils literal notranslate"><span class="pre">bt_navigator</span></code>·복구 동작 없이, 계획 → 추종 → 실패 처리를 <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> 가 직접 합니다 (<a class="reference internal" href="exploration.html"><span class="doc">탐색: SLAM부터 Nav2까지</span></a>).</p></li>
+</ul>
+</section>
+<section id="id3">
+<h2>단계별로 쓰는 노드<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>같은 A1 이라도 임무 단계에 따라 몰고 가는 노드가 다릅니다.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>단계</p></th>
+<th class="head"><p>A1 을 모는 노드</p></th>
+<th class="head"><p>속도 명령 토픽</p></th>
+<th class="head"><p>중재 우선순위</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>TRANSIT (도로 이동)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">a1_follower</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_follow</span></code></p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p>EXPLORE / REGROUP</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> → Nav2 controller</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_nav_test</span></code></p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p>통신 끊김</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">return_relay</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_return</span></code></p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p>사람 발견 (1 초)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">survivor_detector</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_hold</span></code></p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p>사람이 조종</p></td>
+<td><p>teleop</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_teleop</span></code></p></td>
+<td><p>4</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h2>주요 토픽 흐름<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p><strong>임무 상태 방송</strong> — <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code> 이 1 Hz 로 <code class="docutils literal notranslate"><span class="pre">/mission/state</span></code> (<code class="docutils literal notranslate"><span class="pre">MissionState</span></code>, <a class="reference internal" href="../reference/interfaces.html"><span class="doc">임무 인터페이스 (mission_interfaces)</span></a>)를 냅니다. 여기에 단계, 세트 번호, 로봇별 구역 사각형, 통신 상태가 들어 있고 <code class="docutils literal notranslate"><span class="pre">a1_follower</span></code>, <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code>, <code class="docutils literal notranslate"><span class="pre">return_relay</span></code>, <code class="docutils literal notranslate"><span class="pre">frontier_detector</span></code>, <code class="docutils literal notranslate"><span class="pre">frontier_comm_filter</span></code>, <code class="docutils literal notranslate"><span class="pre">goal_assigner</span></code>, <code class="docutils literal notranslate"><span class="pre">terrain_node</span></code> 가 이것을 보고 동작을 바꿉니다. 사용자는 action <code class="docutils literal notranslate"><span class="pre">/husky/run_mission</span></code> 으로 임무를 요청하고 service <code class="docutils literal notranslate"><span class="pre">/husky/set_comm</span></code>·<code class="docutils literal notranslate"><span class="pre">/husky/get_survivors</span></code> 로 통신을 끄고 켜거나 생존자를 조회합니다.</p>
+<p><strong>탐색 목표</strong> — SLAM 지도 → <code class="docutils literal notranslate"><span class="pre">nav_goal_bridge</span></code>(공유 지도) → <code class="docutils literal notranslate"><span class="pre">frontier_detector</span></code> → <code class="docutils literal notranslate"><span class="pre">frontier_comm_filter</span></code> → <code class="docutils literal notranslate"><span class="pre">goal_assigner</span></code> → <code class="docutils literal notranslate"><span class="pre">nav_goal_bridge</span></code>(로봇 map 좌표로) → <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> → Nav2. 자세한 내용은 <a class="reference internal" href="exploration.html"><span class="doc">탐색: SLAM부터 Nav2까지</span></a>.</p>
+<p><strong>사람 보고</strong> — <code class="docutils literal notranslate"><span class="pre">survivor_detector</span></code> → <code class="docutils literal notranslate"><span class="pre">/husky/survivor_report</span></code> (<code class="docutils literal notranslate"><span class="pre">SurvivorReport</span></code>) → <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code> 이 같은 사람을 묶어 <code class="docutils literal notranslate"><span class="pre">/husky/survivors</span></code> (<code class="docutils literal notranslate"><span class="pre">SurvivorList</span></code>) 로 집계.</p>
+<p><strong>세트 완료</strong> — <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> 가 홈에 도착하면 <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/set_done</span></code> (latched) → <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code>.</p>
+<p>전체 목록은 <a class="reference internal" href="../reference/topics.html"><span class="doc">토픽</span></a>.</p>
+</section>
+<section id="id5">
+<h2>기동 순서<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<div class="graphviz"><object data="../_images/graphviz-8b43c86f3faddbcbeabf7d8a8b9ad9f1aaa3827c.svg" type="image/svg+xml" class="graphviz">
+<p class="warning">digraph launch_order {
+  rankdir=LR; nodesep=0.25; ranksep=0.35;
+  node [shape=box, style=&quot;rounded,filled&quot;, fillcolor=&quot;#1F242B&quot;, fontcolor=&quot;white&quot;, color=&quot;#1F242B&quot;, margin=&quot;0.15,0.08&quot;, fontsize=11];
+  edge [color=&quot;#C8102E&quot;, arrowsize=0.7, penwidth=1.6];
+  s1 [label=&quot;1  sim.launch.py\nworld + Husky + a1_1, a1_2\n(wait: 2 controllers active)&quot;];
+  s2 [label=&quot;2  dual_slam.launch.py\nslam_toolbox x2&quot;];
+  s3 [label=&quot;3  nav2_planners / nav2_controllers\n(wait: 4 servers active)&quot;];
+  s4 [label=&quot;4  terrain.launch.py&quot;];
+  s5 [label=&quot;5  mission.launch.py\nmission layer nodes&quot;];
+  s6 [label=&quot;6  RunMission action\n/husky/run_mission&quot;, fillcolor=&quot;#C8102E&quot;, color=&quot;#C8102E&quot;];
+  s1 -&gt; s2 -&gt; s3 -&gt; s4 -&gt; s5 -&gt; s6;
+}</p></object></div>
+<p>순서가 중요한 이유:</p>
+<ol class="arabic simple">
+<li><p><strong>시뮬이 먼저.</strong> <code class="docutils literal notranslate"><span class="pre">/clock</span></code> 이 없으면 시뮬 시간을 쓰는 모든 노드가 멈춥니다. A1 은 관절 컨트롤러가 켜지고 서서 안정될 때까지(약 8 초) 기다려야 SLAM 이 기울어진 스캔을 받지 않습니다.</p></li>
+<li><p><strong>SLAM → Nav2.</strong> Nav2 전역 비용지도는 SLAM 지도(<code class="docutils literal notranslate"><span class="pre">map</span></code> 프레임)를 static 층으로 씁니다.</p></li>
+<li><p><strong>임무 계층이 마지막.</strong> <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> 는 Nav2 액션 서버가 준비돼야 상태 하트비트를 냅니다.</p></li>
+</ol>
+</section>
+<section id="cpu">
+<h2>시간과 CPU<a class="headerlink" href="#cpu" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p>모든 판정·한도는 <strong>시뮬 시간</strong> 기준입니다. RTF 가 0.3 이면 시뮬 900 초 = 실제 약 50 분.</p></li>
+<li><p>CHAMP 보행은 1 kHz <code class="docutils literal notranslate"><span class="pre">/clock</span></code> 이 필요하지만, rclpy 노드는 <code class="docutils literal notranslate"><span class="pre">/clock</span></code> 을 받기만 해도 노드마다 CPU 약 20 % 를 썼습니다(2026-11-12 측정 당시 파이썬 노드 14 개, RTF 0.36). 그래서 <code class="docutils literal notranslate"><span class="pre">clock_throttle</span></code> 이 50 Hz <code class="docutils literal notranslate"><span class="pre">/clock_slow</span></code> 를 만들고, 파이썬 노드는 모두 <code class="docutils literal notranslate"><span class="pre">/clock:=/clock_slow</span></code> 로 리맵합니다 (<a class="reference internal" href="coordinates_time.html"><span class="doc">좌표계와 시간</span></a>).</p></li>
+<li><p>예외: 하트비트 끊김 판정(<code class="docutils literal notranslate"><span class="pre">return_relay</span></code>)은 벽시계 기준입니다.</p></li>
+</ul>
+</section>
+<section id="id6">
+<h2>이전 구조와의 차이<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>임무 v2 (2026-11-12~) 이전에는 건물 한 채, Husky 고정, 구역 경계 y = 0 고정 구조였습니다. 그때의 노드 <code class="docutils literal notranslate"><span class="pre">husky_comm_switch</span></code>, <code class="docutils literal notranslate"><span class="pre">husky_zone_planner</span></code>, <code class="docutils literal notranslate"><span class="pre">husky_survivor_board</span></code> 는 <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code> 하나로 합쳐졌고, <code class="docutils literal notranslate"><span class="pre">los_checker</span></code>, <code class="docutils literal notranslate"><span class="pre">zones.py</span></code>, <code class="docutils literal notranslate"><span class="pre">comm_zones.yaml</span></code> 은 <code class="docutils literal notranslate"><span class="pre">/mission/state</span></code> 의 구역 사각형으로 바뀌었습니다. 이전 구조의 그림과 기록은 <a class="reference internal" href="../results/history.html"><span class="doc">개발 이력과 이전 구조</span></a>.</p>
+<figure class="align-center" id="id7">
+<a class="reference internal image-reference" href="../_images/rqt_graph_v2.png"><img alt="세트 4 부분 임무에서 두 A1 이 탐색 중일 때의 rqt_graph (팀 노드 15 개와 그 사이 토픽, 2026-11-30). service 는 rqt_graph 에 나오지 않습니다." src="../_images/rqt_graph_v2.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-text">세트 4 부분 임무에서 두 A1 이 탐색 중일 때의 rqt_graph (팀 노드 15 개와 그 사이 토픽, 2026-11-30). service 는 rqt_graph 에 나오지 않습니다.</span><a class="headerlink" href="#id7" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="index.html" class="btn btn-neutral float-left" title="개념" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="mission_state_machine.html" class="btn btn-neutral float-right" title="임무 상태기계" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, nhd2642.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

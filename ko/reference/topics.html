@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>토픽 &mdash; 재난 탐색 시뮬레이션 문서</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=566599ef" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=d8b12da4"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=a5fa425f"></script>
+        <script src="../_static/translations.js?v=e33e7ba0"></script>
+        <script src="../_static/design-tabs.js?v=f930bc37"></script>
+        <script src="../_static/js/lang_switch.js?v=fc8f32b2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="launch 와 스크립트" href="launch_and_scripts.html" />
+    <link rel="prev" title="노드" href="nodes.html" />
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="doc-lang" content="ko">
+  <meta name="doc-other-lang" content="en">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            재난 탐색 시뮬레이션
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch">
+    <span class="lang-current">한국어</span>
+    <a class="lang-other" href="#" data-other-lang="en">English</a>
+  </div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">튜토리얼</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/overview.html">프로젝트 개요</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">설치</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quickstart.html">빠른 시작: 첫 임무 실행</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/first_mission.html">1. 전체 임무 실행하고 지켜보기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/gui_manual_start.html">2. 화면 보며 직접 시작하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/comm_loss.html">3. 통신 끊김과 복귀 시험</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/partial_sets.html">4. 세트 하나만 돌리기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/reading_results.html">5. 결과 폴더 읽기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/editing_world.html">6. 월드 배치 바꾸기</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">개념</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/architecture.html">시스템 구조</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/mission_state_machine.html">임무 상태기계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/world_layout.html">월드와 배치 규칙</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/transit_following.html">이동: Husky 주행과 A1 추종</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/exploration.html">탐색: SLAM부터 Nav2까지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/terrain_perception.html">지형 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/survivor_detection.html">사람 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/communication_return.html">통신·복귀·명령 중재</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/coordinates_time.html">좌표계와 시간</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/locomotion.html">A1 보행 (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../how_to/index.html">How-To 가이드</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/run_unit_tests.html">단위 시험 실행하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/docker.html">Docker 로 빌드와 단위 시험 확인하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/teleop.html">A1 직접 조종하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/diagnostics.html">진단 도구 쓰기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/measure_gait.html">보행 속도 응답 재기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/tune_parameters.html">파라미터 조정하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/troubleshooting.html">문제 해결</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">레퍼런스</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="packages.html">패키지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interfaces.html">임무 인터페이스 (mission_interfaces)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nodes.html">노드</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">토픽</a></li>
+<li class="toctree-l2"><a class="reference internal" href="launch_and_scripts.html">launch 와 스크립트</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="results_format.html">결과 파일 형식</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../service/deployment.html">서비스 설계</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../results/index.html">결과와 한계</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../results/test_results.html">시험 결과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/limitations.html">남은 한계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/history.html">개발 이력과 이전 구조</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/docs_guide.html">문서 작성·빌드 가이드</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">재난 탐색 시뮬레이션</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">레퍼런스</a></li>
+      <li class="breadcrumb-item active">토픽</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="nodes.html" class="btn btn-neutral float-left" title="노드" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="launch_and_scripts.html" class="btn btn-neutral float-right" title="launch 와 스크립트" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>토픽<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;ns&gt;</span></code> = <code class="docutils literal notranslate"><span class="pre">a1_1</span></code> / <code class="docutils literal notranslate"><span class="pre">a1_2</span></code>. 프레임은 메시지 header 기준입니다.</p>
+<section id="husky">
+<h2>임무·Husky<a class="headerlink" href="#husky" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>토픽</p></th>
+<th class="head"><p>형식</p></th>
+<th class="head"><p>발행</p></th>
+<th class="head"><p>구독</p></th>
+<th class="head"><p>비고</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/mission/state</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MissionState</span></code></p></td>
+<td><p>husky_mission</p></td>
+<td><p>a1_follower, nav_executor, return_relay, frontier_comm_filter, frontier_detector, goal_assigner, terrain_node</p></td>
+<td><p>1 Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/husky/goal</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PoseStamped</span></code> (world)</p></td>
+<td><p>husky_mission</p></td>
+<td><p>husky_driver</p></td>
+<td><p>주차점</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/husky/go</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Bool</span></code></p></td>
+<td><p>husky_mission</p></td>
+<td><p>husky_driver</p></td>
+<td><p>False = 정지 유지</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/husky/pose</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PoseStamped</span></code> (world)</p></td>
+<td><p>husky_driver</p></td>
+<td><p>husky_mission, a1_follower, scan_ready_relay, terrain_node</p></td>
+<td><p>좌표 기준</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/husky/driver_state</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">String</span></code></p></td>
+<td><p>husky_driver</p></td>
+<td><p>husky_mission</p></td>
+<td><p>latched</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/husky/cmd_vel</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Twist</span></code></p></td>
+<td><p>husky_driver</p></td>
+<td><p>Gazebo (bridge)</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/husky/odom</span></code>, <code class="docutils literal notranslate"><span class="pre">/husky/imu</span></code>, <code class="docutils literal notranslate"><span class="pre">/husky/scan</span></code></p></td>
+<td><p></p></td>
+<td><p>Gazebo (bridge)</p></td>
+<td><p>husky_driver</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/husky/survivor_report</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SurvivorReport</span></code></p></td>
+<td><p>survivor_detector</p></td>
+<td><p>husky_mission</p></td>
+<td><p>로봇·id·위치·score·delay</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/husky/survivors</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SurvivorList</span></code></p></td>
+<td><p>husky_mission</p></td>
+<td><p>mission_watch</p></td>
+<td><p>사람 목록, latched</p></td>
+</tr>
+</tbody>
+</table>
+<p>임무 요청·통신 0/1·생존자 조회는 토픽이 아니라 action <code class="docutils literal notranslate"><span class="pre">/husky/run_mission</span></code>, service <code class="docutils literal notranslate"><span class="pre">/husky/set_comm</span></code>·<code class="docutils literal notranslate"><span class="pre">/husky/get_survivors</span></code> 입니다 (<a class="reference internal" href="interfaces.html"><span class="doc">임무 인터페이스 (mission_interfaces)</span></a>).</p>
+</section>
+<section id="id2">
+<h2>로봇별 임무 토픽<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>토픽</p></th>
+<th class="head"><p>형식</p></th>
+<th class="head"><p>발행</p></th>
+<th class="head"><p>구독</p></th>
+<th class="head"><p>비고</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/comm_status</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Bool</span></code></p></td>
+<td><p>husky_mission</p></td>
+<td><p>return_relay, survivor_detector</p></td>
+<td><p>하트비트</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/home_shared</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PoseStamped</span></code> (shared_map)</p></td>
+<td><p>husky_mission</p></td>
+<td><p>nav_goal_bridge</p></td>
+<td><p>탐색 시작 위치</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/home_local</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PoseStamped</span></code> (map)</p></td>
+<td><p>nav_goal_bridge</p></td>
+<td><p>nav_executor</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/set_done</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Int32</span></code></p></td>
+<td><p>nav_executor</p></td>
+<td><p>husky_mission</p></td>
+<td><p>latched, 끝낸 세트 번호</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/slot_error</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Float32</span></code></p></td>
+<td><p>a1_follower</p></td>
+<td><p>husky_mission</p></td>
+<td><p>추종 자리까지 거리</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/pose_fix</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PointStamped</span></code> (world)</p></td>
+<td><p>a1_follower</p></td>
+<td><p>nav_goal_bridge</p></td>
+<td><p>세트 도착 때 한 번</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/map_anchor</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Pose2D</span></code> (x, y, θ: 공유 = R(θ)·map + (x, y))</p></td>
+<td><p>nav_goal_bridge</p></td>
+<td><p>husky_mission</p></td>
+<td><p>latched, 바뀔 때 (R1)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/comm_mode</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">String</span></code></p></td>
+<td><p>return_relay</p></td>
+<td><p>nav_executor</p></td>
+<td><p>transient local</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/return_events</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">String</span></code></p></td>
+<td><p>return_relay</p></td>
+<td><p>모니터</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/nav_executor/state</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">String</span></code></p></td>
+<td><p>nav_executor</p></td>
+<td><p>mission_watch</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/nav_executor/events</span></code>, <code class="docutils literal notranslate"><span class="pre">/path</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">String</span></code>, <code class="docutils literal notranslate"><span class="pre">Path</span></code></p></td>
+<td><p>nav_executor</p></td>
+<td><p>모니터, RViz</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/survivor_markers</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MarkerArray</span></code> (map)</p></td>
+<td><p>survivor_detector</p></td>
+<td><p>RViz</p></td>
+<td><p>latched</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/survivor</span></code>, <code class="docutils literal notranslate"><span class="pre">/survivor_events</span></code>, <code class="docutils literal notranslate"><span class="pre">/person_score</span></code></p></td>
+<td><p></p></td>
+<td><p>survivor_detector</p></td>
+<td><p>모니터</p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h2>속도 명령<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>토픽</p></th>
+<th class="head"><p>발행</p></th>
+<th class="head"><p>우선순위</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_teleop</span></code></p></td>
+<td><p>사람</p></td>
+<td><p>4</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_hold</span></code></p></td>
+<td><p>survivor_detector</p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_return</span></code></p></td>
+<td><p>return_relay</p></td>
+<td><p>2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_nav_test</span></code></p></td>
+<td><p>Nav2 controller_server, nav_executor</p></td>
+<td><p>1</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_follow</span></code></p></td>
+<td><p>a1_follower</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel</span></code></p></td>
+<td><p><strong>cmd_vel_arbiter 만</strong> → CHAMP</p></td>
+<td><p></p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_source</span></code></p></td>
+<td><p>cmd_vel_arbiter</p></td>
+<td><p>지금 이긴 입력 이름</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id4">
+<h2>탐색<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>토픽</p></th>
+<th class="head"><p>형식</p></th>
+<th class="head"><p>발행</p></th>
+<th class="head"><p>구독</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/scan_ready</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">LaserScan</span></code></p></td>
+<td><p>scan_ready_relay</p></td>
+<td><p>slam_toolbox, terrain_node</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/peer_obstacles</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PointCloud2</span></code> (odom)</p></td>
+<td><p>scan_ready_relay</p></td>
+<td><p>Nav2 국소 비용지도 <code class="docutils literal notranslate"><span class="pre">peer_layer</span></code> (상대 A1 자리 + 지우기 원, P1)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/map</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OccupancyGrid</span></code></p></td>
+<td><p>slam_toolbox</p></td>
+<td><p>nav_goal_bridge, Nav2</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/shared_map</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OccupancyGrid</span></code> (world)</p></td>
+<td><p>nav_goal_bridge</p></td>
+<td><p>frontier_detector, goal_assigner</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/pose_shared</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PoseStamped</span></code> (world)</p></td>
+<td><p>nav_goal_bridge</p></td>
+<td><p>husky_mission, a1_follower, goal_assigner, scan_ready_relay, terrain_node</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/frontier_candidates</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PoseArray</span></code></p></td>
+<td><p>frontier_detector</p></td>
+<td><p>frontier_comm_filter</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/frontier_candidates_comm</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PoseArray</span></code></p></td>
+<td><p>frontier_comm_filter</p></td>
+<td><p>goal_assigner, nav_executor</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/exploration_goal</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PoseStamped</span></code> (shared_map)</p></td>
+<td><p>goal_assigner</p></td>
+<td><p>nav_goal_bridge</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/nav_goal_local</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PoseStamped</span></code> (map)</p></td>
+<td><p>nav_goal_bridge</p></td>
+<td><p>nav_executor</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/frontier_options</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Int32</span></code></p></td>
+<td><p>goal_assigner</p></td>
+<td><p>nav_executor</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/exploration_blacklist</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PoseStamped</span></code></p></td>
+<td><p>nav_executor</p></td>
+<td><p>goal_assigner (그 로봇만)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/exploration_blacklist</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PoseStamped</span></code></p></td>
+<td><p>nav_executor</p></td>
+<td><p>frontier_comm_filter (둘 다)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/terrain_hazards</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/terrain_free</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PointCloud2</span></code> (odom)</p></td>
+<td><p>terrain_node</p></td>
+<td><p>Nav2 비용지도 지형 층</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/local_costmap/costmap</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">OccupancyGrid</span></code></p></td>
+<td><p>Nav2</p></td>
+<td><p>nav_executor</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="gazebo-ros">
+<h2>센서 (Gazebo → ROS)<a class="headerlink" href="#gazebo-ros" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>토픽</p></th>
+<th class="head"><p>내용</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/scan</span></code></p></td>
+<td><p>평면 라이다</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/front_camera/image_raw</span></code>, <code class="docutils literal notranslate"><span class="pre">camera_info</span></code></p></td>
+<td><p>앞 카메라</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/terrain_camera/points</span></code></p></td>
+<td><p>깊이 점구름</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/imu/data</span></code></p></td>
+<td><p>IMU</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/odom</span></code></p></td>
+<td><p>EKF odom</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/tf</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/tf_static</span></code></p></td>
+<td><p>로봇별 TF</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;이름&gt;/odom/ground_truth</span></code></p></td>
+<td><p>정답 위치 (평가 전용)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/clock</span></code> (1 kHz), <code class="docutils literal notranslate"><span class="pre">/clock_slow</span></code> (50 Hz)</p></td>
+<td><p>시뮬 시간</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="nodes.html" class="btn btn-neutral float-left" title="노드" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="launch_and_scripts.html" class="btn btn-neutral float-right" title="launch 와 스크립트" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, nhd2642.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

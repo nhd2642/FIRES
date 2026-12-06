@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>진단 도구 쓰기 &mdash; 재난 탐색 시뮬레이션 문서</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=566599ef" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=d8b12da4"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=a5fa425f"></script>
+        <script src="../_static/translations.js?v=e33e7ba0"></script>
+        <script src="../_static/design-tabs.js?v=f930bc37"></script>
+        <script src="../_static/js/lang_switch.js?v=fc8f32b2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="보행 속도 응답 재기" href="measure_gait.html" />
+    <link rel="prev" title="A1 직접 조종하기" href="teleop.html" />
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="doc-lang" content="ko">
+  <meta name="doc-other-lang" content="en">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            재난 탐색 시뮬레이션
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch">
+    <span class="lang-current">한국어</span>
+    <a class="lang-other" href="#" data-other-lang="en">English</a>
+  </div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">튜토리얼</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/overview.html">프로젝트 개요</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">설치</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quickstart.html">빠른 시작: 첫 임무 실행</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/first_mission.html">1. 전체 임무 실행하고 지켜보기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/gui_manual_start.html">2. 화면 보며 직접 시작하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/comm_loss.html">3. 통신 끊김과 복귀 시험</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/partial_sets.html">4. 세트 하나만 돌리기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/reading_results.html">5. 결과 폴더 읽기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/editing_world.html">6. 월드 배치 바꾸기</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">개념</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/architecture.html">시스템 구조</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/mission_state_machine.html">임무 상태기계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/world_layout.html">월드와 배치 규칙</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/transit_following.html">이동: Husky 주행과 A1 추종</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/exploration.html">탐색: SLAM부터 Nav2까지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/terrain_perception.html">지형 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/survivor_detection.html">사람 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/communication_return.html">통신·복귀·명령 중재</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/coordinates_time.html">좌표계와 시간</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/locomotion.html">A1 보행 (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">How-To 가이드</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="run_unit_tests.html">단위 시험 실행하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docker.html">Docker 로 빌드와 단위 시험 확인하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="teleop.html">A1 직접 조종하기</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">진단 도구 쓰기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure_gait.html">보행 속도 응답 재기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tune_parameters.html">파라미터 조정하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">문제 해결</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">레퍼런스</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/packages.html">패키지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/interfaces.html">임무 인터페이스 (mission_interfaces)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/nodes.html">노드</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/topics.html">토픽</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/launch_and_scripts.html">launch 와 스크립트</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/results_format.html">결과 파일 형식</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../service/deployment.html">서비스 설계</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../results/index.html">결과와 한계</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../results/test_results.html">시험 결과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/limitations.html">남은 한계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/history.html">개발 이력과 이전 구조</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/docs_guide.html">문서 작성·빌드 가이드</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">재난 탐색 시뮬레이션</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">How-To 가이드</a></li>
+      <li class="breadcrumb-item active">진단 도구 쓰기</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="teleop.html" class="btn btn-neutral float-left" title="A1 직접 조종하기" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="measure_gait.html" class="btn btn-neutral float-right" title="보행 속도 응답 재기" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>진단 도구 쓰기<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">comm_relay/tools/</span></code> 에는 개발 중 문제를 가르려고 만든 도구가 모여 있습니다. 대부분 <strong><code class="docutils literal notranslate"><span class="pre">.sh</span></code> 가 필요한 것만 띄우고 <code class="docutils literal notranslate"><span class="pre">.py</span></code> 가 관찰·기록</strong>하는 쌍입니다. 모두 화면 없이 돌고 3~5 분 걸립니다.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/ros2_hw/ws/src/comm_relay/tools
+</pre></div>
+</div>
+<section id="id2">
+<h2>증상별 도구<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>증상</p></th>
+<th class="head"><p>도구</p></th>
+<th class="head"><p>띄우는 것</p></th>
+<th class="head"><p>하는 일</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>지도가 안 커진다</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">slam_diag.sh</span></code></p></td>
+<td><p>시뮬 + SLAM</p></td>
+<td><p>관찰 10 s, 360° 회전, 1 m 전진 전후의 지도를 그림으로 남김</p></td>
+</tr>
+<tr class="row-odd"><td><p>라이다 값이 이상하다 (전부 0.15 m 등)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lidar_check.sh</span></code></p></td>
+<td><p>시뮬을 세 가지 렌더링 방식으로</p></td>
+<td><p>스캔·깊이 점구름 한 장씩 읽어 비교</p></td>
+</tr>
+<tr class="row-even"><td><p>Nav2 계획이 실패한다</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nav_probe.sh</span></code></p></td>
+<td><p>시뮬 + SLAM + Nav2</p></td>
+<td><p>5/25/50 s 에 지도·비용지도·계획 결과 기록</p></td>
+</tr>
+<tr class="row-odd"><td><p>지형 위험이 이상하다</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">terrain_check.sh</span></code></p></td>
+<td><p>시뮬 + SLAM + Nav2 + 지형</p></td>
+<td><p>점구름 프레임, 경사로 가장자리 위험 위치</p></td>
+</tr>
+<tr class="row-even"><td><p>걷기·odom 이 이상하다</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">walk_check.sh</span></code></p></td>
+<td><p>시뮬</p></td>
+<td><p>평지 0.2 m/s 8 s, 제자리 0.5 rad/s 6 s 뒤 정답과 odom 비교</p></td>
+</tr>
+<tr class="row-odd"><td><p>저속 명령을 못 따른다</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lowspeed_check.sh</span></code></p></td>
+<td><p>평지 시뮬, A1 한 대</p></td>
+<td><p>속도마다 3 s 가속 + 6 s 측정</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="id3">
+<h2>떠 있는 시스템에 붙여 쓰는 도구<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<p>임무가 돌고 있을 때 다른 터미널에서 (같은 <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code> 로):</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>map_snapshot.py<span class="w"> </span>a1_2<span class="w"> </span>/tmp/a1_2_map.png<span class="w"> </span><span class="s2">"세트 2 탐색 중"</span><span class="w">   </span><span class="c1"># SLAM 지도 + 지금 스캔을 PNG 로</span>
+python3<span class="w"> </span>costmap_check.py<span class="w">        </span><span class="c1"># 비용지도에 라이다 장애물이 찍히는지</span>
+python3<span class="w"> </span>tf_check.py<span class="w">             </span><span class="c1"># 국소 비용지도 라이다 층이 하는 TF 변환을 그대로 해 봄</span>
+python3<span class="w"> </span>sim_sleep.py<span class="w"> </span><span class="m">120</span><span class="w">        </span><span class="c1"># 시뮬 시간으로 120 s 기다림 (스크립트용)</span>
+</pre></div>
+</div>
+<p>추종 중 멈춤의 원인은 임무 실행이 남기는 <code class="docutils literal notranslate"><span class="pre">motion.csv</span></code> 로 봅니다. <code class="docutils literal notranslate"><span class="pre">run_mission.sh</span></code> 가 끝에 <code class="docutils literal notranslate"><span class="pre">stuck_report.py</span></code> 를 불러 FOLLOWING 중 정답이 5 s 동안 0.1 m 미만인 구간을 보행(전진 명령인데 몸이 정지) / Nav(회전 위주·진동·거의 0 명령)로 나눠 <code class="docutils literal notranslate"><span class="pre">stuck.txt</span></code> 와 summary 에 적습니다. (DWB 시절의 <code class="docutils literal notranslate"><span class="pre">nav_debug.sh</span></code>, <code class="docutils literal notranslate"><span class="pre">dwb_diag.py</span></code> 는 MPPI 로 바꾸며 지웠습니다.)</p>
+</section>
+<section id="planner-probe">
+<h2>경로 계획만 따로 시험 (planner_probe)<a class="headerlink" href="#planner-probe" title="Link to this heading"></a></h2>
+<p>저장소 최상위 <code class="docutils literal notranslate"><span class="pre">tools/planner_probe/</span></code> 는 <strong>planner_server 하나만</strong> 띄워 저장된 지도로 경로를 구합니다. 팽창 반경 같은 계획 설정을 시뮬 없이 비교할 때 씁니다.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>파일</p></th>
+<th class="head"><p>역할</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fake.py</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">map.npz</span></code> → <code class="docutils literal notranslate"><span class="pre">/a1_1/map</span></code>, 가짜 <code class="docutils literal notranslate"><span class="pre">/clock</span></code>·TF</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">params.yaml.in</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RADIUS</span></code> 를 바꿔 쓰는 planner 설정 틀</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">client.py</span></code></p></td>
+<td><p>스폰 → 5 곳 <code class="docutils literal notranslate"><span class="pre">ComputePathToPose</span></code>, 길이·벽 여유 출력</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition note">
+<p class="admonition-title">참고</p>
+<p><code class="docutils literal notranslate"><span class="pre">tools/compare_runs.py</span></code>, <code class="docutils literal notranslate"><span class="pre">tools/terrain_hazard_count.py</span></code> 와 planner_probe 는 이전 구조(건물 한 채, fix 단계) 때 만든 도구입니다. 지금 임무 구조에서는 <code class="docutils literal notranslate"><span class="pre">summary.txt</span></code>·<code class="docutils literal notranslate"><span class="pre">timeline.csv</span></code> 로 비교합니다.</p>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="teleop.html" class="btn btn-neutral float-left" title="A1 직접 조종하기" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="measure_gait.html" class="btn btn-neutral float-right" title="보행 속도 응답 재기" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, nhd2642.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

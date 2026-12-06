@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5. Read a Result Folder &mdash; Disaster Exploration Sim Docs</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=566599ef" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=0feac86c"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=a5fa425f"></script>
+        <script src="../_static/design-tabs.js?v=f930bc37"></script>
+        <script src="../_static/js/lang_switch.js?v=fc8f32b2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="6. Change the World Layout" href="editing_world.html" />
+    <link rel="prev" title="4. Run a Single Set" href="partial_sets.html" />
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="doc-lang" content="en">
+  <meta name="doc-other-lang" content="ko">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Disaster Exploration Sim
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch">
+    <span class="lang-current">English</span>
+    <a class="lang-other" href="#" data-other-lang="ko">한국어</a>
+  </div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Tutorials</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/overview.html">Project Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quickstart.html">Quickstart: Your First Mission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="first_mission.html">1. Run and Watch a Full Mission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="gui_manual_start.html">2. Start It by Hand with the GUI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="comm_loss.html">3. Comm Loss and Return</a></li>
+<li class="toctree-l2"><a class="reference internal" href="partial_sets.html">4. Run a Single Set</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">5. Read a Result Folder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="editing_world.html">6. Change the World Layout</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/mission_state_machine.html">Mission State Machine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/world_layout.html">World &amp; Layout Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/transit_following.html">Transit: Husky Drive &amp; A1 Follow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/exploration.html">Exploration: SLAM to Nav2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/terrain_perception.html">Terrain Perception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/survivor_detection.html">Person Detection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/communication_return.html">Comm, Return &amp; Arbitration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/coordinates_time.html">Frames &amp; Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/locomotion.html">A1 Locomotion (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../how_to/index.html">How-To Guides</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/run_unit_tests.html">Run the Unit Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/docker.html">Check the build and unit tests with Docker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/teleop.html">Drive an A1 by Hand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/diagnostics.html">Use the Diagnostic Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/measure_gait.html">Measure the Gait Speed Response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/tune_parameters.html">Tune Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/troubleshooting.html">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">Reference</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/packages.html">Packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/interfaces.html">Mission interfaces (mission_interfaces)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/nodes.html">Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/topics.html">Topics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/launch_and_scripts.html">Launch Files &amp; Scripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/results_format.html">Result File Formats</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../service/deployment.html">Service design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../results/index.html">Results and limits</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../results/test_results.html">Test Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/limitations.html">Known Limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/history.html">History &amp; Previous Architecture</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/docs_guide.html">Writing &amp; Building These Docs</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Disaster Exploration Sim</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Tutorials</a></li>
+      <li class="breadcrumb-item active">5. Read a Result Folder</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="partial_sets.html" class="btn btn-neutral float-left" title="4. Run a Single Set" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="editing_world.html" class="btn btn-neutral float-right" title="6. Change the World Layout" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="read-a-result-folder">
+<h1>5. Read a Result Folder<a class="headerlink" href="#read-a-result-folder" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">run_mission.sh</span></code> creates a <code class="docutils literal notranslate"><span class="pre">results/&lt;date_time&gt;_set&lt;k&gt;/</span></code> folder for each run. This tutorial uses the committed passing run <code class="docutils literal notranslate"><span class="pre">results/20261114_062151_set0</span></code> to read the results and plot them.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The committed example run is from the <strong>earlier setup (2026-11-14, 3 sets + common building, 9 people)</strong>. Files are read the same way, but set count, people and timing differ from today (4 sets + common building, 11 people). Current runs also write <code class="docutils literal notranslate"><span class="pre">motion.csv</span></code>, <code class="docutils literal notranslate"><span class="pre">stuck.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">action.log</span></code>.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The analysis tools print Korean. A few words you will see: <code class="docutils literal notranslate"><span class="pre">요약</span></code> summary, <code class="docutils literal notranslate"><span class="pre">세트</span></code> set, <code class="docutils literal notranslate"><span class="pre">사람</span></code> person/people, <code class="docutils literal notranslate"><span class="pre">건</span></code> reports, <code class="docutils literal notranslate"><span class="pre">명</span></code> persons, <code class="docutils literal notranslate"><span class="pre">넘어짐</span></code> falls, <code class="docutils literal notranslate"><span class="pre">없음</span></code> none, <code class="docutils literal notranslate"><span class="pre">최소</span> <span class="pre">중심</span> <span class="pre">거리</span></code> minimum center distance, <code class="docutils literal notranslate"><span class="pre">오차</span></code> error.</p>
+</div>
+<section id="folder-contents">
+<h2>Folder contents<a class="headerlink" href="#folder-contents" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>File</p></th>
+<th class="head"><p>Content</p></th>
+<th class="head"><p>Look first</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">summary.txt</span></code></p></td>
+<td><p>all status lines + the final summary and <code class="docutils literal notranslate"><span class="pre">RESULT</span> <span class="pre">PASS/FAIL</span></code></p></td>
+<td><p>★ last 15 lines</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">timeline.csv</span></code></p></td>
+<td><p>one row every 10 s of sim time (phase, positions, node states, people, SLAM error)</p></td>
+<td><p>for plots</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">mission_events.txt</span></code></p></td>
+<td><p>only the <code class="docutils literal notranslate"><span class="pre">[MISSION]</span></code> <code class="docutils literal notranslate"><span class="pre">[COMM]</span></code> <code class="docutils literal notranslate"><span class="pre">[HUSKY]</span></code> lines</p></td>
+<td><p>★ what happened when</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">mission.log</span></code></p></td>
+<td><p>full mission layer log (nav_executor, survivor_detector …)</p></td>
+<td><p>finding causes</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">sim.log</span></code>, <code class="docutils literal notranslate"><span class="pre">slam.log</span></code>, <code class="docutils literal notranslate"><span class="pre">planner.log</span></code>, <code class="docutils literal notranslate"><span class="pre">controller.log</span></code>, <code class="docutils literal notranslate"><span class="pre">terrain.log</span></code></p></td>
+<td><p>per-step launch logs</p></td>
+<td><p>startup failures, Nav2 errors</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="the-verdict">
+<h2>1. The verdict<a class="headerlink" href="#the-verdict" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>tail<span class="w"> </span>-15<span class="w"> </span>results/20261114_062151_set0/summary.txt
+</pre></div>
+</div>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>=== 요약
+  TRANSIT  세트 0:      0 -&gt;     57 s (   57 s)
+  EXPLORE  세트 0:     57 -&gt;    322 s (  265 s)
+  ...
+  사람 보고 9 건, 정답 9 명 중 1.0 m 안 일치 9 명: [[10.31, 6.1], ...]
+  넘어짐: 없음
+  최소 중심 거리: a1_1-husky 1.49 m, a1_2-husky 1.39 m, a1_1-a1_2 0.46 m, 추종 중 Husky 와 최대 2.71 m
+  SLAM 공유 자세 최대 오차: a1_1 1.29 m, a1_2 0.34 m
+RESULT PASS (마지막 단계 DONE 세트 4, 한도 초과 세트 0, 사람 9/9)
+</pre></div>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Line</p></th>
+<th class="head"><p>Reading</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>per-phase times</p></td>
+<td><p>which set took long. In this run set 2 exploration was the longest at 787 s</p></td>
+</tr>
+<tr class="row-odd"><td><p>person reports</p></td>
+<td><p>number of reports and how many people matched the truth (Gazebo placement) within 1 m. Reports &gt; people means duplicates or false positives</p></td>
+</tr>
+<tr class="row-even"><td><p>minimum center distance</p></td>
+<td><p>the closest any two robots got. An A1 is 0.6 m long, so under 0.5 m they may have touched</p></td>
+</tr>
+<tr class="row-odd"><td><p>max SLAM error</p></td>
+<td><p>how far the A1 map drifted. Close to 1 m, zones and person positions can be off</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="following-the-events">
+<h2>2. Following the events<a class="headerlink" href="#following-the-events" title="Link to this heading"></a></h2>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>less<span class="w"> </span>results/20261114_062151_set0/mission_events.txt
+</pre></div>
+</div>
+<p>Here you see set start and arrival, person reports, comm transitions and Husky waits in time order. For deeper causes (plan failures, follow failures) search <code class="docutils literal notranslate"><span class="pre">mission.log</span></code> by robot name and time.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>grep<span class="w"> </span><span class="s2">"a1_1"</span><span class="w"> </span>results/20261114_062151_set0/mission.log<span class="w"> </span><span class="p">|</span><span class="w"> </span>grep<span class="w"> </span>-E<span class="w"> </span><span class="s2">"실패|홈|도착"</span><span class="w"> </span><span class="p">|</span><span class="w"> </span>head<span class="w">    </span><span class="c1"># failure | home | arrived</span>
+</pre></div>
+</div>
+</section>
+<section id="plotting">
+<h2>3. Plotting<a class="headerlink" href="#plotting" title="Link to this heading"></a></h2>
+<p>The result plots in these docs are drawn by <code class="docutils literal notranslate"><span class="pre">docs_site/scripts/make_figures.py</span></code> from <code class="docutils literal notranslate"><span class="pre">timeline.csv</span></code>.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>~/ros2_hw<span class="w"> </span><span class="o">&amp;&amp;</span><span class="w"> </span>python3<span class="w"> </span>docs_site/scripts/make_figures.py
+</pre></div>
+</div>
+<figure class="align-default" id="id1">
+<a class="reference internal image-reference" href="../_images/trajectories.png"><img alt="../_images/trajectories.png" src="../_images/trajectories.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-text">Robot paths over the full mission (Gazebo ground truth, 10 s apart). Grey rectangles are each A1’s exploration zone, stars are true person positions, white squares are Husky parking spots.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id2">
+<a class="reference internal image-reference" href="../_images/slam_error.png"><img alt="../_images/slam_error.png" src="../_images/slam_error.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-text">SLAM shared-pose error. Grey bands are TRANSIT, the pink band is the comm loss. Just before set 2 the a1_1 error grows to 1.27 m, then drops to 0.05 m with the Husky-referenced correction on arrival.</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<figure class="align-default" id="id3">
+<a class="reference internal image-reference" href="../_images/people.png"><img alt="../_images/people.png" src="../_images/people.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-text">Person reports received by the Husky. Two per set and three in the common building, for 9.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<p>To plot another run, change <code class="docutils literal notranslate"><span class="pre">MAIN</span></code> and <code class="docutils literal notranslate"><span class="pre">RUNS</span></code> at the top of the script to that folder name.</p>
+</section>
+<section id="comparing-runs">
+<h2>4. Comparing runs<a class="headerlink" href="#comparing-runs" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">tools/compare_runs.py</span></code>, used to compare runs of the previous architecture (fix stages), expects a different result format. For the current mission structure compare the summary lines of <code class="docutils literal notranslate"><span class="pre">summary.txt</span></code> and <code class="docutils literal notranslate"><span class="pre">timeline.csv</span></code> directly.</p>
+<p>Every column of every file is listed in <a class="reference internal" href="../reference/results_format.html"><span class="doc">Result File Formats</span></a>.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="partial_sets.html" class="btn btn-neutral float-left" title="4. Run a Single Set" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="editing_world.html" class="btn btn-neutral float-right" title="6. Change the World Layout" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, nhd2642.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

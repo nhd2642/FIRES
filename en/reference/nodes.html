@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nodes &mdash; Disaster Exploration Sim Docs</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=566599ef" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=0feac86c"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=a5fa425f"></script>
+        <script src="../_static/design-tabs.js?v=f930bc37"></script>
+        <script src="../_static/js/lang_switch.js?v=fc8f32b2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Topics" href="topics.html" />
+    <link rel="prev" title="Mission interfaces (mission_interfaces)" href="interfaces.html" />
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="doc-lang" content="en">
+  <meta name="doc-other-lang" content="ko">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Disaster Exploration Sim
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch">
+    <span class="lang-current">English</span>
+    <a class="lang-other" href="#" data-other-lang="ko">한국어</a>
+  </div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/overview.html">Project Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quickstart.html">Quickstart: Your First Mission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/first_mission.html">1. Run and Watch a Full Mission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/gui_manual_start.html">2. Start It by Hand with the GUI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/comm_loss.html">3. Comm Loss and Return</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/partial_sets.html">4. Run a Single Set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/reading_results.html">5. Read a Result Folder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/editing_world.html">6. Change the World Layout</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/mission_state_machine.html">Mission State Machine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/world_layout.html">World &amp; Layout Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/transit_following.html">Transit: Husky Drive &amp; A1 Follow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/exploration.html">Exploration: SLAM to Nav2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/terrain_perception.html">Terrain Perception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/survivor_detection.html">Person Detection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/communication_return.html">Comm, Return &amp; Arbitration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/coordinates_time.html">Frames &amp; Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/locomotion.html">A1 Locomotion (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../how_to/index.html">How-To Guides</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/run_unit_tests.html">Run the Unit Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/docker.html">Check the build and unit tests with Docker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/teleop.html">Drive an A1 by Hand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/diagnostics.html">Use the Diagnostic Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/measure_gait.html">Measure the Gait Speed Response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/tune_parameters.html">Tune Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/troubleshooting.html">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="packages.html">Packages</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interfaces.html">Mission interfaces (mission_interfaces)</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="topics.html">Topics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="launch_and_scripts.html">Launch Files &amp; Scripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="results_format.html">Result File Formats</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../service/deployment.html">Service design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../results/index.html">Results and limits</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../results/test_results.html">Test Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/limitations.html">Known Limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/history.html">History &amp; Previous Architecture</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/docs_guide.html">Writing &amp; Building These Docs</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Disaster Exploration Sim</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Reference</a></li>
+      <li class="breadcrumb-item active">Nodes</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="interfaces.html" class="btn btn-neutral float-left" title="Mission interfaces (mission_interfaces)" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="topics.html" class="btn btn-neutral float-right" title="Topics" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="nodes">
+<h1>Nodes<a class="headerlink" href="#nodes" title="Link to this heading"></a></h1>
+<p><code class="docutils literal notranslate"><span class="pre">&lt;ns&gt;</span></code> is <code class="docutils literal notranslate"><span class="pre">a1_1</span></code> or <code class="docutils literal notranslate"><span class="pre">a1_2</span></code>. Per-robot nodes are still <strong>one process</strong> that handles both robots inside (the <code class="docutils literal notranslate"><span class="pre">robots</span></code> parameter).</p>
+<section id="husky-mission">
+<h2>husky_mission<a class="headerlink" href="#husky-mission" title="Link to this heading"></a></h2>
+<p>Mission phases, user requests, zone and home assignment, comm heartbeat, people tally. Also reads terminal input (<code class="docutils literal notranslate"><span class="pre">start</span></code>/<code class="docutils literal notranslate"><span class="pre">0</span></code>/<code class="docutils literal notranslate"><span class="pre">1</span></code>). Interface types: <a class="reference internal" href="interfaces.html"><span class="doc">Mission interfaces (mission_interfaces)</span></a>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Direction</p></th>
+<th class="head"><p>Topic</p></th>
+<th class="head"><p>Type</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>action server</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/husky/run_mission</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mission_interfaces/action/RunMission</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>service</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/husky/set_comm</span></code>, <code class="docutils literal notranslate"><span class="pre">/husky/get_survivors</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SetComm</span></code>, <code class="docutils literal notranslate"><span class="pre">GetSurvivors</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>sub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/husky/driver_state</span></code>, <code class="docutils literal notranslate"><span class="pre">/husky/pose</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">String</span></code>, <code class="docutils literal notranslate"><span class="pre">PoseStamped</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>sub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/husky/survivor_report</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SurvivorReport</span></code></p></td>
+</tr>
+<tr class="row-even"><td><p>sub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/pose_shared</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/map_anchor</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/set_done</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PoseStamped</span></code>, <code class="docutils literal notranslate"><span class="pre">Pose2D</span></code>, <code class="docutils literal notranslate"><span class="pre">Int32</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>pub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/mission/state</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MissionState</span></code> (1 Hz, latched)</p></td>
+</tr>
+<tr class="row-even"><td><p>pub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/husky/goal</span></code>, <code class="docutils literal notranslate"><span class="pre">/husky/go</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PoseStamped</span></code>, <code class="docutils literal notranslate"><span class="pre">Bool</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>pub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/comm_status</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">Bool</span></code> (heartbeat)</p></td>
+</tr>
+<tr class="row-even"><td><p>pub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/home_shared</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PoseStamped</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>pub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/husky/survivors</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SurvivorList</span></code> (latched)</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">config</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">''</span></code> (path to mission.yaml, required)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">start_set</span></code></p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">explore_timeout</span></code></p></td>
+<td><p>1500.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">regroup_timeout</span></code></p></td>
+<td><p>300.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">arrive_tol</span></code></p></td>
+<td><p>0.6</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">arrive_wait</span></code></p></td>
+<td><p>60.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lag_stop</span></code> / <code class="docutils literal notranslate"><span class="pre">lag_go</span></code></p></td>
+<td><p>2.5 / 1.5</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="husky-driver">
+<h2>husky_driver<a class="headerlink" href="#husky-driver" title="Link to this heading"></a></h2>
+<p>Drives to a goal point with 2D lidar avoidance; pose estimation (wheel speed × IMU yaw).</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Direction</p></th>
+<th class="head"><p>Topic</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>sub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/husky/goal</span></code>, <code class="docutils literal notranslate"><span class="pre">/husky/go</span></code>, <code class="docutils literal notranslate"><span class="pre">/husky/odom</span></code>, <code class="docutils literal notranslate"><span class="pre">/husky/imu</span></code>, <code class="docutils literal notranslate"><span class="pre">/husky/scan</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>pub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/husky/cmd_vel</span></code>, <code class="docutils literal notranslate"><span class="pre">/husky/pose</span></code> (world), <code class="docutils literal notranslate"><span class="pre">/husky/driver_state</span></code> (<code class="docutils literal notranslate"><span class="pre">IDLE</span></code> <code class="docutils literal notranslate"><span class="pre">GO</span></code> <code class="docutils literal notranslate"><span class="pre">AVOID</span></code> <code class="docutils literal notranslate"><span class="pre">BLOCKED</span></code> <code class="docutils literal notranslate"><span class="pre">HOLD</span></code> <code class="docutils literal notranslate"><span class="pre">ARRIVED</span></code>, latched)</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">spawn</span></code></p></td>
+<td><p>[0.0, 0.0, 0.0]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">lidar_x</span></code></p></td>
+<td><p>0.30</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">v_max</span></code></p></td>
+<td><p>0.25</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="a1-follower">
+<h2>a1_follower<a class="headerlink" href="#a1-follower" title="Link to this heading"></a></h2>
+<p>Follows the slot behind the Husky during TRANSIT with lidar avoidance; Husky-referenced pose correction at the end of transit.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Direction</p></th>
+<th class="head"><p>Topic</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>sub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/mission/state</span></code>, <code class="docutils literal notranslate"><span class="pre">/husky/pose</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/pose_shared</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/scan</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>pub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_follow</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/slot_error</span></code> (<code class="docutils literal notranslate"><span class="pre">Float32</span></code>), <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/pose_fix</span></code> (<code class="docutils literal notranslate"><span class="pre">PointStamped</span></code>, world)</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">robots</span></code></p></td>
+<td><p>[‘a1_1’, ‘a1_2’]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">v_max</span></code></p></td>
+<td><p>0.35</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">slot.&lt;ns&gt;</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">slots</span></code> from mission.yaml (set by launch)</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="nav-executor">
+<h2>nav_executor<a class="headerlink" href="#nav-executor" title="Link to this heading"></a></h2>
+<p>Nav2 planning and following in EXPLORE/REGROUP, failure handling, done detection, return home.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Direction</p></th>
+<th class="head"><p>Topic</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>sub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/mission/state</span></code>, <code class="docutils literal notranslate"><span class="pre">/frontier_candidates_comm</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/nav_goal_local</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/home_local</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/frontier_options</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/comm_mode</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/imu/data</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/odom</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/local_costmap/costmap</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>pub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_nav_test</span></code> (turns, escapes), <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/nav_executor/state</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/nav_executor/events</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/nav_executor/path</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/set_done</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/exploration_blacklist</span></code>, <code class="docutils literal notranslate"><span class="pre">/exploration_blacklist</span></code>, <code class="docutils literal notranslate"><span class="pre">/exploration_visited</span></code> (reached exploration goals)</p></td>
+</tr>
+<tr class="row-even"><td><p>action</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/compute_path_to_pose</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/follow_path</span></code> (client)</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">same_goal_tol</span></code></p></td>
+<td><p>0.5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">min_dwell</span></code></p></td>
+<td><p>8.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">goal_timeout</span></code></p></td>
+<td><p>90.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">goal_margin</span></code></p></td>
+<td><p>0.2</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">planner_id</span></code></p></td>
+<td><p>GridBased</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">controller_id</span></code></p></td>
+<td><p>FollowPath</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">turn_first</span></code></p></td>
+<td><p>0.785</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">turn_done</span></code></p></td>
+<td><p>0.35</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">turn_speed</span></code></p></td>
+<td><p>0.5</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">turn_max_tilt</span></code></p></td>
+<td><p>6.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">commit</span></code></p></td>
+<td><p>True</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">commit_radius</span></code></p></td>
+<td><p>1.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">escape_radius</span></code></p></td>
+<td><p>0.1</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">escape_speed</span></code></p></td>
+<td><p>0.08</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">escape_time</span></code></p></td>
+<td><p>10.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nudge_after</span></code></p></td>
+<td><p>3</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nudge_dist</span></code></p></td>
+<td><p>0.3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nudge_time</span></code></p></td>
+<td><p>20.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">zero_cmd_time</span></code></p></td>
+<td><p>8.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">done_after</span></code></p></td>
+<td><p>10.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">home_timeout</span></code></p></td>
+<td><p>300.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">home_retries</span></code></p></td>
+<td><p>8</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">path_zone_margin</span></code></p></td>
+<td><p>0.15</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fall_tilt</span></code></p></td>
+<td><p>45.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">tilt_guard</span></code></p></td>
+<td><p>25.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">closed_radius</span></code></p></td>
+<td><p>0.4</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">idle_done</span></code></p></td>
+<td><p>90.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fail_area_radius</span></code></p></td>
+<td><p>1.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">fail_area_n</span></code></p></td>
+<td><p>3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">fail_area_ttl</span></code></p></td>
+<td><p>900.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">goal_refine_radius</span></code></p></td>
+<td><p>0.5</p></td>
+<td><p></p></td>
+<td><p></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="return-relay">
+<h2>return_relay<a class="headerlink" href="#return-relay" title="Link to this heading"></a></h2>
+<p>Comm loss → retrace breadcrumbs home.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Direction</p></th>
+<th class="head"><p>Topic</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>sub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/mission/state</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/comm_status</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/odom</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/scan</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>pub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_return</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/comm_mode</span></code> (transient local), <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/return_events</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">comm_timeout</span></code></p></td>
+<td><p>1.0 (wall clock)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">odom_timeout</span></code></p></td>
+<td><p>0.5</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">spacing</span></code></p></td>
+<td><p>0.10</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">reach_tol</span></code></p></td>
+<td><p>0.25</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">max_breadcrumbs</span></code></p></td>
+<td><p>5000</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">vx</span></code></p></td>
+<td><p>0.15</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">wz_turn</span></code> / <code class="docutils literal notranslate"><span class="pre">wz_max</span></code></p></td>
+<td><p>0.4 / 0.4</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">turn_threshold</span></code></p></td>
+<td><p>0.35</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">stop_duration</span></code></p></td>
+<td><p>1.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">jump_threshold</span></code></p></td>
+<td><p>0.5</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">obstacle_check</span></code></p></td>
+<td><p>True</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">half_width</span></code> / <code class="docutils literal notranslate"><span class="pre">look_ahead</span></code></p></td>
+<td><p>0.15 / 0.5</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">min_points</span></code></p></td>
+<td><p>3</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">output_topic</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cmd_vel_return</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="cmd-vel-arbiter">
+<h2>cmd_vel_arbiter<a class="headerlink" href="#cmd-vel-arbiter" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Direction</p></th>
+<th class="head"><p>Topic</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>sub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_teleop</span></code>, <code class="docutils literal notranslate"><span class="pre">_hold</span></code>, <code class="docutils literal notranslate"><span class="pre">_return</span></code>, <code class="docutils literal notranslate"><span class="pre">_nav_test</span></code>, <code class="docutils literal notranslate"><span class="pre">_follow</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>pub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel</span></code> (20 Hz), <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_source</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">source_names</span></code></p></td>
+<td><p>[‘teleop’, ‘hold’, ‘return’, ‘nav’, ‘follow’]</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">source_priorities</span></code></p></td>
+<td><p>[4, 3, 2, 1, 0]</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">timeout</span></code></p></td>
+<td><p>0.5</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rate</span></code></p></td>
+<td><p>20.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">output_topic</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">cmd_vel</span></code></p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="frontier-comm-filter">
+<h2>frontier_comm_filter<a class="headerlink" href="#frontier-comm-filter" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Direction</p></th>
+<th class="head"><p>Topic</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>sub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/mission/state</span></code>, <code class="docutils literal notranslate"><span class="pre">/frontier_candidates</span></code>, <code class="docutils literal notranslate"><span class="pre">/exploration_blacklist</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>pub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/frontier_candidates_comm</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">margin</span></code></p></td>
+<td><p>0.3</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">blacklist_radius</span></code></p></td>
+<td><p>0.9</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">blacklist_ttl</span></code></p></td>
+<td><p>120.0</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="survivor-detector">
+<h2>survivor_detector<a class="headerlink" href="#survivor-detector" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Direction</p></th>
+<th class="head"><p>Topic</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>sub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/front_camera/image_raw</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/front_camera/camera_info</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/scan</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/tf</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/tf_static</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/comm_status</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>pub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/survivor_markers</span></code> (latched), <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/survivor</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/survivor_events</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/person_score</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_hold</span></code>, <code class="docutils literal notranslate"><span class="pre">/husky/survivor_report</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">model_dir</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">&lt;ws&gt;/person_ai_models/yolov4-tiny</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">conf</span></code></p></td>
+<td><p>0.5</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">period</span></code></p></td>
+<td><p>1.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hfov</span></code></p></td>
+<td><p>1.8</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cam_dx</span></code></p></td>
+<td><p>0.29</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_range</span></code></p></td>
+<td><p>7.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">merge_dist</span></code></p></td>
+<td><p>1.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">hold</span></code></p></td>
+<td><p>1.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">comm_timeout</span></code></p></td>
+<td><p>1.0</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="clock-throttle">
+<h2>clock_throttle<a class="headerlink" href="#clock-throttle" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">/clock</span></code> → <code class="docutils literal notranslate"><span class="pre">/clock_slow</span></code>. Parameter <code class="docutils literal notranslate"><span class="pre">rate</span></code> = 50.0.</p>
+</section>
+<section id="a1-exploration-scripts">
+<h2>a1_exploration scripts<a class="headerlink" href="#a1-exploration-scripts" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Node</p></th>
+<th class="head"><p>Main I/O</p></th>
+<th class="head"><p>Parameters</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">nav_goal_bridge</span></code></p></td>
+<td><p>in <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/map</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/tf</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/exploration_goal</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/home_shared</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/pose_fix</span></code>, <code class="docutils literal notranslate"><span class="pre">/mission/state</span></code> / out <code class="docutils literal notranslate"><span class="pre">/shared_map</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/pose_shared</span></code> (10 Hz), <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/map_anchor</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/nav_goal_local</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/home_local</span></code>, <code class="docutils literal notranslate"><span class="pre">/robot_position_markers</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">spawn.&lt;ns&gt;</span></code> (set by launch)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frontier_detector</span></code></p></td>
+<td><p>in <code class="docutils literal notranslate"><span class="pre">/shared_map</span></code>, <code class="docutils literal notranslate"><span class="pre">/mission/state</span></code>, <code class="docutils literal notranslate"><span class="pre">/exploration_visited</span></code> / out <code class="docutils literal notranslate"><span class="pre">/frontier_candidates</span></code>, <code class="docutils literal notranslate"><span class="pre">/frontier_markers</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">min_frontier_cells</span></code> 10, <code class="docutils literal notranslate"><span class="pre">visited_radius</span></code> 1.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">goal_assigner</span></code></p></td>
+<td><p>in <code class="docutils literal notranslate"><span class="pre">/shared_map</span></code>, <code class="docutils literal notranslate"><span class="pre">/frontier_candidates</span></code> (remapped to <code class="docutils literal notranslate"><span class="pre">_comm</span></code>), <code class="docutils literal notranslate"><span class="pre">/mission/state</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/pose_shared</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/exploration_blacklist</span></code> / out <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/exploration_goal</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/frontier_options</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/candidate_path</span></code>, <code class="docutils literal notranslate"><span class="pre">/assigned_goal_markers</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">obstacle_clearance</span></code> 0.15, <code class="docutils literal notranslate"><span class="pre">robot_blacklist_radius</span></code> 0.9, <code class="docutils literal notranslate"><span class="pre">robot_blacklist_ttl</span></code> 60.0, <code class="docutils literal notranslate"><span class="pre">zone_goal_margin</span></code> 0.3, <code class="docutils literal notranslate"><span class="pre">goal_spread</span></code> 3.0, <code class="docutils literal notranslate"><span class="pre">goal_clearance</span></code> 0.40, <code class="docutils literal notranslate"><span class="pre">min_reach_area</span></code> 3.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">scan_ready_relay</span></code></p></td>
+<td><p>in <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/scan</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/imu/data</span></code>, <code class="docutils literal notranslate"><span class="pre">/husky/pose</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;other&gt;/pose_shared</span></code> / out <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/scan_ready</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/peer_obstacles</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">lidar_height</span></code> 0.28</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="terrain-node">
+<h2>terrain_node<a class="headerlink" href="#terrain-node" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Direction</p></th>
+<th class="head"><p>Topic</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>sub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/terrain_camera/points</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/odom</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/imu/data</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/tf</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/tf_static</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/scan_ready</span></code>, <code class="docutils literal notranslate"><span class="pre">/mission/state</span></code>, <code class="docutils literal notranslate"><span class="pre">/husky/pose</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;other&gt;/pose_shared</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>pub</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/terrain_hazards</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/terrain_free</span></code></p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+<th class="head"><p>Parameter</p></th>
+<th class="head"><p>Default</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">cell</span></code></p></td>
+<td><p>0.05</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">max_step</span></code></p></td>
+<td><p>0.04</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">max_slope_deg</span></code></p></td>
+<td><p>25.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">max_range</span></code></p></td>
+<td><p>2.0</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">radius</span></code></p></td>
+<td><p>3.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">forget</span></code></p></td>
+<td><p>60.0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">rate</span></code></p></td>
+<td><p>5.0</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">self_radius</span></code></p></td>
+<td><p>0.35</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">lidar_clear</span></code></p></td>
+<td><p>0.25</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">other_radius</span></code></p></td>
+<td><p>0.8</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="interfaces.html" class="btn btn-neutral float-left" title="Mission interfaces (mission_interfaces)" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="topics.html" class="btn btn-neutral float-right" title="Topics" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, nhd2642.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

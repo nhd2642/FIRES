@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="ko" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>웹 관제로 임무 지켜보기 &mdash; 재난 탐색 시뮬레이션 문서</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=566599ef" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=d8b12da4"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=a5fa425f"></script>
+        <script src="../_static/translations.js?v=e33e7ba0"></script>
+        <script src="../_static/design-tabs.js?v=f930bc37"></script>
+        <script src="../_static/js/lang_switch.js?v=fc8f32b2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="색인" href="../genindex.html" />
+    <link rel="search" title="검색" href="../search.html" />
+    <link rel="next" title="진단 도구 쓰기" href="diagnostics.html" />
+    <link rel="prev" title="A1 직접 조종하기" href="teleop.html" />
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="doc-lang" content="ko">
+  <meta name="doc-other-lang" content="en">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            재난 탐색 시뮬레이션
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch">
+    <span class="lang-current">한국어</span>
+    <a class="lang-other" href="#" data-other-lang="en">English</a>
+  </div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">튜토리얼</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/overview.html">프로젝트 개요</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">설치</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quickstart.html">빠른 시작: 첫 임무 실행</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/first_mission.html">1. 전체 임무 실행하고 지켜보기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/gui_manual_start.html">2. 화면 보며 직접 시작하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/comm_loss.html">3. 통신 끊김과 복귀 시험</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/partial_sets.html">4. 세트 하나만 돌리기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/reading_results.html">5. 결과 폴더 읽기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/editing_world.html">6. 월드 배치 바꾸기</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">개념</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/architecture.html">시스템 구조</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/mission_state_machine.html">임무 상태기계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/world_layout.html">월드와 배치 규칙</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/transit_following.html">이동: Husky 주행과 A1 추종</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/exploration.html">탐색: SLAM부터 Nav2까지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/terrain_perception.html">지형 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/survivor_detection.html">사람 인식</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/communication_return.html">통신·복귀·명령 중재</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/coordinates_time.html">좌표계와 시간</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/locomotion.html">A1 보행 (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">How-To 가이드</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="run_unit_tests.html">단위 시험 실행하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="docker.html">Docker 로 빌드와 단위 시험 확인하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="teleop.html">A1 직접 조종하기</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">웹 관제로 임무 지켜보기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="diagnostics.html">진단 도구 쓰기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="measure_gait.html">보행 속도 응답 재기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="tune_parameters.html">파라미터 조정하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="troubleshooting.html">문제 해결</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../reference/index.html">레퍼런스</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../reference/packages.html">패키지</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/interfaces.html">임무 인터페이스 (mission_interfaces)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/nodes.html">노드</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/topics.html">토픽</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/launch_and_scripts.html">launch 와 스크립트</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../reference/results_format.html">결과 파일 형식</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../service/deployment.html">서비스 설계</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../results/index.html">결과와 한계</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../results/test_results.html">시험 결과</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/limitations.html">남은 한계</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/history.html">개발 이력과 이전 구조</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/docs_guide.html">문서 작성·빌드 가이드</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">재난 탐색 시뮬레이션</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">How-To 가이드</a></li>
+      <li class="breadcrumb-item active">웹 관제로 임무 지켜보기</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="teleop.html" class="btn btn-neutral float-left" title="A1 직접 조종하기" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="diagnostics.html" class="btn btn-neutral float-right" title="진단 도구 쓰기" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="id1">
+<h1>웹 관제로 임무 지켜보기<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p>임무가 도는 동안 지도, 로봇 위치, A1 카메라, 생존자 보고를 브라우저 한 화면에서 봅니다. 팀원이 따로 만든 FastAPI + React 프로그램(<code class="docutils literal notranslate"><span class="pre">web_control/</span></code>)이며, <strong>실행 중인 시뮬레이션에 붙어서 보기만 하고</strong> 로봇 제어 코드는 바꾸지 않습니다. 실제 ROS 토픽만 표시하고 데모 모드는 없습니다.</p>
+<figure class="align-center" id="id8">
+<a class="reference internal image-reference" href="../_images/web_control_explore.png"><img alt="EXPLORE 단계의 관제 화면" src="../_images/web_control_explore.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-text">EXPLORE 단계의 관제 화면</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<section id="id2">
+<h2>실행<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<p>시뮬을 먼저 띄웁니다. 임무를 자동으로 시작하지 않게 <code class="docutils literal notranslate"><span class="pre">START=0</span></code> 으로 둡니다.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nv">START</span><span class="o">=</span><span class="m">0</span><span class="w"> </span><span class="nv">SETS</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>bash<span class="w"> </span>ws/src/comm_relay/tools/run_mission.sh<span class="w"> </span><span class="m">1</span>
+</pre></div>
+</div>
+<p>다른 터미널에서 관제를 켭니다.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>bash<span class="w"> </span>web_control/start.sh
+</pre></div>
+</div>
+<p>브라우저에서 <code class="docutils literal notranslate"><span class="pre">http://localhost:8000</span></code> 을 엽니다. 스크립트는 실행 중인 <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code> 프로세스에서 ROS 작업 공간과 <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code> 를 찾아 관제에만 적용합니다. 그래서 경로나 도메인을 직접 적을 필요가 없습니다. 화면의 <strong>임무 시작</strong> 으로 <code class="docutils literal notranslate"><span class="pre">RunMission</span></code> 을 보냅니다. 관제는 임무를 자동으로 시작하지 않습니다.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>옵션</p></th>
+<th class="head"><p>뜻</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--port</span> <span class="pre">8011</span></code></p></td>
+<td><p>8000 번 포트가 쓰이고 있을 때 다른 포트로</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">--pid</span> <span class="pre">1234</span></code></p></td>
+<td><p>환경이 여러 개 잡힐 때 <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code> 의 PID 를 지정</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">--no-browser</span></code></p></td>
+<td><p>브라우저를 자동으로 열지 않음</p></td>
+</tr>
+</tbody>
+</table>
+<p>Ctrl+C 는 관제만 끄고 시뮬레이션은 그대로 둡니다. 웹을 닫거나 관제를 꺼도 임무는 취소되지 않습니다. <strong>임무 취소</strong> 버튼도 하드웨어 비상 정지가 아닙니다.</p>
+</section>
+<section id="id3">
+<h2>화면에서 볼 수 있는 것<a class="headerlink" href="#id3" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>영역</p></th>
+<th class="head"><p>내용</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>임무 진행</p></td>
+<td><p>단계(<code class="docutils literal notranslate"><span class="pre">TRANSIT</span></code>·<code class="docutils literal notranslate"><span class="pre">EXPLORE</span></code>·<code class="docutils literal notranslate"><span class="pre">REGROUP</span></code>·<code class="docutils literal notranslate"><span class="pre">DONE</span></code>), 현재 세트, 생존자 집계, 시뮬 시각</p></td>
+</tr>
+<tr class="row-odd"><td><p>로봇 상태</p></td>
+<td><p>Husky·A1 두 대의 위치, 통신 상태, 탐색 실행기 상태</p></td>
+</tr>
+<tr class="row-even"><td><p>공통 수색 지도</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/shared_map</span></code> 위에 로봇, 탐색 구역 사각형, Frontier, 생존자 표시. A1 개별 지도로도 바꿔 볼 수 있음</p></td>
+</tr>
+<tr class="row-odd"><td><p>현장 영상</p></td>
+<td><p>A1 두 대의 앞 카메라</p></td>
+</tr>
+<tr class="row-even"><td><p>생존자 보고</p></td>
+<td><p>발견 위치, 보고한 A1, 인식 점수</p></td>
+</tr>
+<tr class="row-odd"><td><p>통신 시험</p></td>
+<td><p><strong>통신 단절</strong> / <strong>통신 복구</strong> (<code class="docutils literal notranslate"><span class="pre">SetComm</span></code>)</p></td>
+</tr>
+<tr class="row-even"><td><p>실시간 이벤트</p></td>
+<td><p>임무 단계 전환, 통신 전환, 보고 도착 등</p></td>
+</tr>
+</tbody>
+</table>
+<p>토픽이 만료 시간 안에 오지 않으면 그 칸을 “수신 대기” 나 “수신 중단” 으로 표시합니다. 지어낸 값을 보여 주지 않습니다. 만료 기준은 <code class="docutils literal notranslate"><span class="pre">web_control/backend/ros_bridge.py</span></code> 의 구독 등록 <code class="docutils literal notranslate"><span class="pre">bind(...)</span></code> 마지막 인자(<code class="docutils literal notranslate"><span class="pre">ttl</span></code>, 기본 5 초, 카메라는 8 초)입니다. <code class="docutils literal notranslate"><span class="pre">topic_bindings.json</span></code> 은 시작할 때 구독 목록을 기록하는 결과물이라 설정 파일이 아닙니다.</p>
+<figure class="align-center" id="id9">
+<a class="reference internal image-reference" href="../_images/web_control_done.png"><img alt="임무 종료 후 관제 화면" src="../_images/web_control_done.png" style="width: 100%;" /></a>
+<figcaption>
+<p><span class="caption-text">임무 종료 후 관제 화면</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+</figcaption>
+</figure>
+<div class="admonition note">
+<p class="admonition-title">참고</p>
+<p>위 두 번째 화면은 임무가 끝나 시뮬이 정리된 직후에 찍었습니다. 그래서 상단에 “관제 연결 끊김” 이 떠 있고 카메라가 비어 있습니다. 마지막으로 받은 지도와 생존자 2 명은 그대로 남아 있습니다.</p>
+</div>
+</section>
+<section id="id4">
+<h2>설치<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
+<p>팀원이 준 소스에는 <code class="docutils literal notranslate"><span class="pre">frontend/dist</span></code>(빌드 결과)가 들어 있어 Node 없이 바로 켤 수 있습니다. Python 의존성은 프로젝트 안 <code class="docutils literal notranslate"><span class="pre">.venv</span></code> 에 설치합니다.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">cd</span><span class="w"> </span>web_control
+python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>--system-site-packages<span class="w"> </span>.venv
+.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>-r<span class="w"> </span>requirements.lock
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">python3-venv</span></code> 가 없는 PC 에서는 <code class="docutils literal notranslate"><span class="pre">ensurepip</span></code> 오류가 납니다. apt 설치 없이 아래처럼 우회할 수 있습니다.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>python3<span class="w"> </span>-m<span class="w"> </span>venv<span class="w"> </span>--without-pip<span class="w"> </span>--system-site-packages<span class="w"> </span>.venv
+python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </span>install<span class="w"> </span>--target<span class="w"> </span>.venv/lib/python3.10/site-packages<span class="w"> </span>-r<span class="w"> </span>requirements.lock
+</pre></div>
+</div>
+<p>화면 소스(<code class="docutils literal notranslate"><span class="pre">frontend/src</span></code>)를 고치려면 Node 22 와 <code class="docutils literal notranslate"><span class="pre">npm</span> <span class="pre">ci</span> <span class="pre">&amp;&amp;</span> <span class="pre">npm</span> <span class="pre">run</span> <span class="pre">build</span></code> 가 필요합니다. 빌드 결과는 팀원의 기존 빌드와 해시가 같았습니다 (<code class="docutils literal notranslate"><span class="pre">SOURCE_HANDOFF.md</span></code>).</p>
+</section>
+<section id="id5">
+<h2>단위 시험<a class="headerlink" href="#id5" title="Link to this heading"></a></h2>
+<p>ROS 와 <code class="docutils literal notranslate"><span class="pre">mission_interfaces</span></code> 를 source 한 뒤 실행합니다.</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span><span class="nb">source</span><span class="w"> </span>/opt/ros/humble/setup.bash
+<span class="nb">source</span><span class="w"> </span>ws/install/setup.bash
+<span class="nb">cd</span><span class="w"> </span>web_control
+<span class="nv">PYTEST_DISABLE_PLUGIN_AUTOLOAD</span><span class="o">=</span><span class="m">1</span><span class="w"> </span>.venv/bin/python<span class="w"> </span>-m<span class="w"> </span>pytest<span class="w"> </span>tests/test_backend.py<span class="w"> </span>tests/test_auto_start.py<span class="w"> </span>-q
+</pre></div>
+</div>
+<p>기대 결과 (2026-12-06 확인): <code class="docutils literal notranslate"><span class="pre">15</span> <span class="pre">passed</span></code>.</p>
+</section>
+<section id="id6">
+<h2>확인한 범위<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<p>2026-12-06 에 세트 1 한 번(<code class="docutils literal notranslate"><span class="pre">start_set</span></code> 1, 화면 없는 시뮬)에 관제를 붙여 확인했습니다. 임무는 사람 2/2 로 성공했습니다.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>항목</p></th>
+<th class="head"><p>결과</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>연결</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">run_mission</span></code>·<code class="docutils literal notranslate"><span class="pre">set_comm</span></code>·<code class="docutils literal notranslate"><span class="pre">get_survivors</span></code> 서버를 찾고 <code class="docutils literal notranslate"><span class="pre">ros_connected</span></code></p></td>
+</tr>
+<tr class="row-odd"><td><p>임무 시작</p></td>
+<td><p>관제 API 로 보내 <code class="docutils literal notranslate"><span class="pre">TRANSIT</span></code> → <code class="docutils literal notranslate"><span class="pre">EXPLORE</span></code> → <code class="docutils literal notranslate"><span class="pre">DONE</span></code> 이 화면과 이벤트에 반영</p></td>
+</tr>
+<tr class="row-even"><td><p>지도·로봇 위치</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/shared_map</span></code> 과 로봇 마커, 탐색 구역 사각형, Frontier 표시</p></td>
+</tr>
+<tr class="row-odd"><td><p>생존자</p></td>
+<td><p>보고 2 건이 목록과 지도 마커(S01, S02)로 표시</p></td>
+</tr>
+<tr class="row-even"><td><p>통신 단절·복구</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">comm</span></code> 이 바뀌고 A1 이 <code class="docutils literal notranslate"><span class="pre">RETURNING</span></code> → <code class="docutils literal notranslate"><span class="pre">NORMAL</span></code> 로 전환됨이 이벤트에 표시</p></td>
+</tr>
+<tr class="row-odd"><td><p>결과</p></td>
+<td><p>“요청한 세트 모두 마침”, 발견 2 / 예상 2</p></td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">경고</p>
+<p><strong>확인하지 않은 것</strong></p>
+<ul class="simple">
+<li><p>화면의 버튼을 직접 누르는 시험. 시작과 통신 전환은 같은 관제 API 를 <code class="docutils literal notranslate"><span class="pre">curl</span></code> 로 불러 확인했습니다.</p></li>
+<li><p>임무 취소. 시험한 임무가 이미 끝난 뒤였습니다.</p></li>
+<li><p>사람이 보는 실제 브라우저에서의 연속 표시. 화면은 헤드리스 Chrome 으로 찍은 스냅샷입니다.</p></li>
+<li><p>전체 임무(세트 4 개 + 공동 건물). 세트 1 한 번만 돌렸습니다.</p></li>
+</ul>
+</div>
+</section>
+<section id="id7">
+<h2>알려진 점<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<ul class="simple">
+<li><p><strong>카메라가 자주 비어 보입니다.</strong> 느린 시뮬(RTF 약 0.3)에서 카메라 프레임 간격이 5 초 안팎, 길게는 약 35 초까지 벌어졌습니다. 관제는 8 초 넘게 프레임이 없으면 영상을 지우므로 그 사이에는 “수신 대기” 로 보입니다. <code class="docutils literal notranslate"><span class="pre">ros_bridge.py</span></code> 에서 카메라 구독의 <code class="docutils literal notranslate"><span class="pre">ttl</span></code> 을 늘리면 완화됩니다. 아직 바꾸지 않았습니다.</p></li>
+<li><p>관제 소스는 팀원 PC 의 별도 작업 폴더에서 만든 것이고, 원 저장소에는 이 코드가 들어 있는 커밋이 없습니다. 인계 문서(<code class="docutils literal notranslate"><span class="pre">web_control/SOURCE_HANDOFF.md</span></code>)가 출처와 검증 이력을 적고 있습니다.</p></li>
+<li><p>지원 환경은 Ubuntu 22.04 / WSL, Python 3.10, ROS 2 Humble 입니다. Docker 안이나 다른 사용자의 프로세스는 자동 탐색 범위가 아닙니다.</p></li>
+</ul>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="teleop.html" class="btn btn-neutral float-left" title="A1 직접 조종하기" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="diagnostics.html" class="btn btn-neutral float-right" title="진단 도구 쓰기" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, nhd2642.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

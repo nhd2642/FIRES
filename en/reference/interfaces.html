@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" data-content_root="../">
+<head>
+  <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mission interfaces (mission_interfaces) &mdash; Disaster Exploration Sim Docs</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/theme.css?v=19f00094" />
+      <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=fd3f3429" />
+      <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
+      <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../_static/css/custom.css?v=566599ef" />
+
+  
+    <link rel="shortcut icon" href="../_static/logo.svg"/>
+  <!--[if lt IE 9]>
+    <script src="../_static/js/html5shiv.min.js"></script>
+  <![endif]-->
+  
+        <script src="../_static/jquery.js?v=5d32c60e"></script>
+        <script src="../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+        <script src="../_static/documentation_options.js?v=0feac86c"></script>
+        <script src="../_static/doctools.js?v=9a2dae69"></script>
+        <script src="../_static/sphinx_highlight.js?v=dc90522c"></script>
+        <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
+        <script src="../_static/copybutton.js?v=a5fa425f"></script>
+        <script src="../_static/design-tabs.js?v=f930bc37"></script>
+        <script src="../_static/js/lang_switch.js?v=fc8f32b2"></script>
+    <script src="../_static/js/theme.js"></script>
+    <link rel="index" title="Index" href="../genindex.html" />
+    <link rel="search" title="Search" href="../search.html" />
+    <link rel="next" title="Nodes" href="nodes.html" />
+    <link rel="prev" title="Packages" href="packages.html" />
+   
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+  <meta name="doc-lang" content="en">
+  <meta name="doc-other-lang" content="ko">
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+  
+
+          
+          
+          <a href="../index.html" class="icon icon-home">
+            Disaster Exploration Sim
+              <img src="../_static/logo.svg" class="logo" alt="Logo"/>
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../search.html" method="get">
+    <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+  <div class="lang-switch">
+    <span class="lang-current">English</span>
+    <a class="lang-other" href="#" data-other-lang="ko">한국어</a>
+  </div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../tutorials/index.html">Tutorials</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/overview.html">Project Overview</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/installation.html">Installation</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../getting_started/quickstart.html">Quickstart: Your First Mission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/first_mission.html">1. Run and Watch a Full Mission</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/gui_manual_start.html">2. Start It by Hand with the GUI</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/comm_loss.html">3. Comm Loss and Return</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/partial_sets.html">4. Run a Single Set</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/reading_results.html">5. Read a Result Folder</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../tutorials/editing_world.html">6. Change the World Layout</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../concepts/index.html">Concepts</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/architecture.html">Architecture</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/mission_state_machine.html">Mission State Machine</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/world_layout.html">World &amp; Layout Rules</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/transit_following.html">Transit: Husky Drive &amp; A1 Follow</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/exploration.html">Exploration: SLAM to Nav2</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/terrain_perception.html">Terrain Perception</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/survivor_detection.html">Person Detection</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/communication_return.html">Comm, Return &amp; Arbitration</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/coordinates_time.html">Frames &amp; Time</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../concepts/locomotion.html">A1 Locomotion (CHAMP)</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../how_to/index.html">How-To Guides</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/run_unit_tests.html">Run the Unit Tests</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/docker.html">Check the build and unit tests with Docker</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/teleop.html">Drive an A1 by Hand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/diagnostics.html">Use the Diagnostic Tools</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/measure_gait.html">Measure the Gait Speed Response</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/tune_parameters.html">Tune Parameters</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/troubleshooting.html">Troubleshooting</a></li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="index.html">Reference</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="packages.html">Packages</a></li>
+<li class="toctree-l2 current"><a class="current reference internal" href="#">Mission interfaces (mission_interfaces)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="nodes.html">Nodes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="topics.html">Topics</a></li>
+<li class="toctree-l2"><a class="reference internal" href="launch_and_scripts.html">Launch Files &amp; Scripts</a></li>
+<li class="toctree-l2"><a class="reference internal" href="mission_yaml.html">mission.yaml</a></li>
+<li class="toctree-l2"><a class="reference internal" href="results_format.html">Result File Formats</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../service/deployment.html">Service design</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../results/index.html">Results and limits</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../results/test_results.html">Test Results</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/limitations.html">Known Limitations</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../results/history.html">History &amp; Previous Architecture</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../contributing/docs_guide.html">Writing &amp; Building These Docs</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="Mobile navigation menu" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../index.html">Disaster Exploration Sim</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="Page navigation">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="index.html">Reference</a></li>
+      <li class="breadcrumb-item active">Mission interfaces (mission_interfaces)</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul><div class="rst-breadcrumbs-buttons" role="navigation" aria-label="Sequential page navigation">
+        <a href="packages.html" class="btn btn-neutral float-left" title="Packages" accesskey="p"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nodes.html" class="btn btn-neutral float-right" title="Nodes" accesskey="n">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+  </div>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section id="mission-interfaces-mission-interfaces">
+<h1>Mission interfaces (mission_interfaces)<a class="headerlink" href="#mission-interfaces-mission-interfaces" title="Link to this heading"></a></h1>
+<p>The <strong>user-facing interfaces</strong> of the survivor search service are defined by the team in the package <code class="docutils literal notranslate"><span class="pre">mission_interfaces</span></code>.
+This page alone is meant to be enough to request a mission, watch its progress and get the result.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Kind</p></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Provided by</p></th>
+<th class="head"><p>What it does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>action</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/husky/run_mission</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mission_interfaces/action/RunMission</span></code></p></td>
+<td><p>husky_mission</p></td>
+<td><p>mission request → progress feedback → survivor list result. Cancellable</p></td>
+</tr>
+<tr class="row-odd"><td><p>service</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/husky/set_comm</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mission_interfaces/srv/SetComm</span></code></p></td>
+<td><p>husky_mission</p></td>
+<td><p>turn the Husky-A1 link on/off (comm-loss test)</p></td>
+</tr>
+<tr class="row-even"><td><p>service</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/husky/get_survivors</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mission_interfaces/srv/GetSurvivors</span></code></p></td>
+<td><p>husky_mission</p></td>
+<td><p>query survivors confirmed so far (all or per set)</p></td>
+</tr>
+<tr class="row-odd"><td><p>topic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/mission/state</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mission_interfaces/msg/MissionState</span></code></p></td>
+<td><p>husky_mission</p></td>
+<td><p>mission phase, set, zones, comm (1 Hz, latched)</p></td>
+</tr>
+<tr class="row-even"><td><p>topic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/husky/survivor_report</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mission_interfaces/msg/SurvivorReport</span></code></p></td>
+<td><p>survivor_detector (A1)</p></td>
+<td><p>one survivor found</p></td>
+</tr>
+<tr class="row-odd"><td><p>topic</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/husky/survivors</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">mission_interfaces/msg/SurvivorList</span></code></p></td>
+<td><p>husky_mission</p></td>
+<td><p>confirmed survivor list (latched)</p></td>
+</tr>
+</tbody>
+</table>
+<p>Parts that are hard to build ourselves, such as path planning and following, use open source: <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> calls the Nav2
+actions <code class="docutils literal notranslate"><span class="pre">ComputePathToPose</span></code> and <code class="docutils literal notranslate"><span class="pre">FollowPath</span></code> and the service <code class="docutils literal notranslate"><span class="pre">GetCostmap</span></code> (<a class="reference internal" href="../concepts/exploration.html"><span class="doc">Exploration: SLAM to Nav2</span></a>).</p>
+<section id="flow">
+<h2>Flow<a class="headerlink" href="#flow" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>user ──RunMission goal {num_sets}──▶ husky_mission ──/mission/state (TRANSIT, EXPLORE, ...)──▶ A1 nodes
+  ▲                                     │  ▲
+  │◀──feedback 1 Hz {state, found, expected}  └── /husky/survivor_report ◀── survivor_detector (A1 camera)
+  │◀──result {success, survivors, ...}──┘
+  ├──SetComm {enabled}──▶ husky_mission (comm 0/1: A1s return, Husky stops)
+  └──GetSurvivors {set_name}──▶ husky_mission (people found so far)
+</pre></div>
+</div>
+<ol class="arabic simple">
+<li><p>Start the simulation and robot nodes. To request the mission yourself use <code class="docutils literal notranslate"><span class="pre">START=0</span> <span class="pre">bash</span> <span class="pre">src/comm_relay/tools/run_mission.sh</span></code> (<a class="reference internal" href="../tutorials/gui_manual_start.html"><span class="doc">2. Start It by Hand with the GUI</span></a>; set your terminal’s <code class="docutils literal notranslate"><span class="pre">ROS_DOMAIN_ID</span></code> to the value the script prints). <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code> waits in <code class="docutils literal notranslate"><span class="pre">IDLE</span></code>.</p></li>
+<li><p>Sending a <code class="docutils literal notranslate"><span class="pre">RunMission</span></code> goal runs, per set, <code class="docutils literal notranslate"><span class="pre">TRANSIT</span></code> (Husky drives, A1s follow) → <code class="docutils literal notranslate"><span class="pre">EXPLORE</span></code> (both A1s explore their zones) → next set once both are back at their exploration start.</p></li>
+<li><p>When an A1 finds a person a <code class="docutils literal notranslate"><span class="pre">SurvivorReport</span></code> arrives; <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code> merges reports within 3.0 m into one person and publishes a <code class="docutils literal notranslate"><span class="pre">SurvivorList</span></code>.</p></li>
+<li><p>After the requested sets the phase becomes <code class="docutils literal notranslate"><span class="pre">DONE</span></code> and the action result carries the survivor list.</p></li>
+</ol>
+</section>
+<section id="reading-the-result">
+<h2>Reading the result<a class="headerlink" href="#reading-the-result" title="Link to this heading"></a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">found</span></code> and the survivor list count <strong>merged reports</strong>, so they can differ from the real number of people: a person placed more than 3.0 m off is counted twice, and two people within 3 m become one (exactly 11 in the 2 full runs after M1, <a class="reference internal" href="../results/limitations.html"><span class="doc">Known Limitations</span></a>). Do not conclude “everyone found” from <code class="docutils literal notranslate"><span class="pre">found</span> <span class="pre">&gt;=</span> <span class="pre">expected</span></code> alone; check the positions.</p>
+</section>
+<section id="action-runmission">
+<h2>action: RunMission<a class="headerlink" href="#action-runmission" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># goal
+uint32 num_sets                 # number of sets to run (0 = from the start set to the end). The start set is chosen when the sim is launched (start_set)
+---
+# result
+bool success                    # all requested sets finished (false if cancelled or stopped)
+string message
+mission_interfaces/SurvivorList survivors
+uint32 found                    # survivors found
+uint32 expected                 # configured survivors in the finished sets
+float32 duration                # mission duration, sim seconds
+---
+# feedback (every 1 s)
+mission_interfaces/MissionState state
+uint32 found
+uint32 expected                 # configured survivors in the sets started so far
+</pre></div>
+</div>
+<ul class="simple">
+<li><p>Accepted only once, in <code class="docutils literal notranslate"><span class="pre">IDLE</span></code>. Requests while running or after <code class="docutils literal notranslate"><span class="pre">DONE</span></code> are rejected; relaunch the sim to run again.</p></li>
+<li><p>Cancelling ends the mission on the spot (<code class="docutils literal notranslate"><span class="pre">DONE</span></code>, robots stop exploring); the goal status is <code class="docutils literal notranslate"><span class="pre">CANCELED</span></code> and <code class="docutils literal notranslate"><span class="pre">success</span></code> = false.</p></li>
+</ul>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>action<span class="w"> </span>send_goal<span class="w"> </span>--feedback<span class="w"> </span>/husky/run_mission<span class="w"> </span>mission_interfaces/action/RunMission<span class="w"> </span><span class="s2">"{num_sets: 0}"</span>
+</pre></div>
+</div>
+</section>
+<section id="service-setcomm">
+<h2>service: SetComm<a class="headerlink" href="#service-setcomm" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>bool enabled                    # true = comm on (default), false = off
+---
+bool success
+string message
+</pre></div>
+</div>
+<p>Turning it off stops the A1 heartbeat (<code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/comm_status</span></code>). After 1 s the A1s walk back to this set’s exploration start and the
+Husky stops. Turning it on resumes the phase; people found while cut off are reported then (<a class="reference internal" href="../tutorials/comm_loss.html"><span class="doc">3. Comm Loss and Return</span></a>).</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/husky/set_comm<span class="w"> </span>mission_interfaces/srv/SetComm<span class="w"> </span><span class="s2">"{enabled: false}"</span>
+ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/husky/set_comm<span class="w"> </span>mission_interfaces/srv/SetComm<span class="w"> </span><span class="s2">"{enabled: true}"</span>
+</pre></div>
+</div>
+</section>
+<section id="service-getsurvivors">
+<h2>service: GetSurvivors<a class="headerlink" href="#service-getsurvivors" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>string set_name                 # empty = all, a set name (set1 ...) = only inside that set's zones
+---
+bool success                    # false for an unknown set name
+string message
+mission_interfaces/SurvivorList survivors
+uint32 expected                 # configured survivors in that scope
+</pre></div>
+</div>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> </span>/husky/get_survivors<span class="w"> </span>mission_interfaces/srv/GetSurvivors<span class="w"> </span><span class="s2">"{set_name: set2}"</span>
+</pre></div>
+</div>
+</section>
+<section id="msg-missionstate-mission-state">
+<h2>msg: MissionState (<code class="docutils literal notranslate"><span class="pre">/mission/state</span></code>)<a class="headerlink" href="#msg-missionstate-mission-state" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>string phase                    # IDLE / TRANSIT / EXPLORE / REGROUP / DONE (also defined as PHASE_* constants)
+int32 set_index                 # current set number (order of sets in mission.yaml, from 0)
+string set_name                 # set1 / set2 / set3 / set4 / common
+mission_interfaces/Zone[] zones # filled only in EXPLORE and REGROUP
+bool comm                       # Husky-A1 link
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Zone</span></code> = <code class="docutils literal notranslate"><span class="pre">string</span> <span class="pre">robot</span></code>, <code class="docutils literal notranslate"><span class="pre">float64</span> <span class="pre">x_min,</span> <span class="pre">x_max,</span> <span class="pre">y_min,</span> <span class="pre">y_max</span></code> (world = <code class="docutils literal notranslate"><span class="pre">shared_map</span></code> coordinates, m): the rectangle each robot explores.
+The A1-side nodes (<code class="docutils literal notranslate"><span class="pre">a1_follower</span></code>, <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code>, <code class="docutils literal notranslate"><span class="pre">return_relay</span></code>, <code class="docutils literal notranslate"><span class="pre">frontier_detector</span></code>, <code class="docutils literal notranslate"><span class="pre">frontier_comm_filter</span></code>, <code class="docutils literal notranslate"><span class="pre">goal_assigner</span></code>, <code class="docutils literal notranslate"><span class="pre">terrain_node</span></code>)
+decide what to do from this message alone. Phase meanings: <a class="reference internal" href="../concepts/mission_state_machine.html"><span class="doc">Mission State Machine</span></a>.</p>
+</section>
+<section id="msg-survivorreport-husky-survivor-report">
+<h2>msg: SurvivorReport (<code class="docutils literal notranslate"><span class="pre">/husky/survivor_report</span></code>)<a class="headerlink" href="#msg-survivorreport-husky-survivor-report" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>std_msgs/Header header          # frame_id = map (that robot's TF tree map, origin = its spawn, axes = world)
+string robot                    # a1_1 / a1_2
+uint32 id                       # survivor number within that robot
+geometry_msgs/Point position    # survivor position (m)
+float32 score                   # detection score 0-1
+float32 delay                   # sim seconds from detection to report (grows while the link is down)
+</pre></div>
+</div>
+</section>
+<section id="msg-survivorlist-husky-survivors-service-and-action-results">
+<h2>msg: SurvivorList (<code class="docutils literal notranslate"><span class="pre">/husky/survivors</span></code>, service and action results)<a class="headerlink" href="#msg-survivorlist-husky-survivors-service-and-action-results" title="Link to this heading"></a></h2>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>std_msgs/Header header          # frame_id = world
+geometry_msgs/Point[] people    # survivor positions (world, m)
+</pre></div>
+</div>
+</section>
+<section id="using-it-from-python">
+<h2>Using it from Python<a class="headerlink" href="#using-it-from-python" title="Link to this heading"></a></h2>
+<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span><span class="w"> </span><span class="nn">rclpy</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rclpy.action</span><span class="w"> </span><span class="kn">import</span> <span class="n">ActionClient</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">rclpy.node</span><span class="w"> </span><span class="kn">import</span> <span class="n">Node</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mission_interfaces.action</span><span class="w"> </span><span class="kn">import</span> <span class="n">RunMission</span>
+
+<span class="n">rclpy</span><span class="o">.</span><span class="n">init</span><span class="p">()</span>
+<span class="n">node</span> <span class="o">=</span> <span class="n">Node</span><span class="p">(</span><span class="s1">'mission_client'</span><span class="p">)</span>
+<span class="n">client</span> <span class="o">=</span> <span class="n">ActionClient</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">RunMission</span><span class="p">,</span> <span class="s1">'/husky/run_mission'</span><span class="p">)</span>
+<span class="n">client</span><span class="o">.</span><span class="n">wait_for_server</span><span class="p">()</span>
+<span class="n">goal</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">send_goal_async</span><span class="p">(</span><span class="n">RunMission</span><span class="o">.</span><span class="n">Goal</span><span class="p">(</span><span class="n">num_sets</span><span class="o">=</span><span class="mi">0</span><span class="p">),</span>
+                              <span class="n">feedback_callback</span><span class="o">=</span><span class="k">lambda</span> <span class="n">f</span><span class="p">:</span> <span class="nb">print</span><span class="p">(</span><span class="n">f</span><span class="o">.</span><span class="n">feedback</span><span class="o">.</span><span class="n">state</span><span class="o">.</span><span class="n">phase</span><span class="p">,</span> <span class="n">f</span><span class="o">.</span><span class="n">feedback</span><span class="o">.</span><span class="n">found</span><span class="p">))</span>
+<span class="n">rclpy</span><span class="o">.</span><span class="n">spin_until_future_complete</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">goal</span><span class="p">)</span>
+<span class="n">result</span> <span class="o">=</span> <span class="n">goal</span><span class="o">.</span><span class="n">result</span><span class="p">()</span><span class="o">.</span><span class="n">get_result_async</span><span class="p">()</span>
+<span class="n">rclpy</span><span class="o">.</span><span class="n">spin_until_future_complete</span><span class="p">(</span><span class="n">node</span><span class="p">,</span> <span class="n">result</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">([(</span><span class="n">p</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">p</span><span class="o">.</span><span class="n">y</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">result</span><span class="o">.</span><span class="n">result</span><span class="p">()</span><span class="o">.</span><span class="n">result</span><span class="o">.</span><span class="n">survivors</span><span class="o">.</span><span class="n">people</span><span class="p">])</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">run_mission.sh</span></code> starts the mission with the same action and saves feedback and result to <code class="docutils literal notranslate"><span class="pre">action.log</span></code> in the result folder.
+The comm test (<code class="docutils literal notranslate"><span class="pre">COMM_OFF_AT</span></code>) has <code class="docutils literal notranslate"><span class="pre">mission_watch.py</span></code> call the <code class="docutils literal notranslate"><span class="pre">SetComm</span></code> service.</p>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="Footer">
+        <a href="packages.html" class="btn btn-neutral float-left" title="Packages" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> Previous</a>
+        <a href="nodes.html" class="btn btn-neutral float-right" title="Nodes" accesskey="n" rel="next">Next <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; Copyright 2026, nhd2642.</p>
+  </div>
+
+  Built with <a href="https://www.sphinx-doc.org/">Sphinx</a> using a
+    <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a>
+    provided by <a href="https://readthedocs.org">Read the Docs</a>.
+   
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>
