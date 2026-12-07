@@ -95,6 +95,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../how_to/run_unit_tests.html">Run the Unit Tests</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to/docker.html">Check the build and unit tests with Docker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to/teleop.html">Drive an A1 by Hand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/web_control.html">Watching a mission in the web control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to/diagnostics.html">Use the Diagnostic Tools</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to/measure_gait.html">Measure the Gait Speed Response</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to/tune_parameters.html">Tune Parameters</a></li>
@@ -218,24 +219,6 @@
 <section id="previous-architecture-as-of-fix15-2026-11-11">
 <h2>Previous architecture (as of fix15, 2026-11-11)<a class="headerlink" href="#previous-architecture-as-of-fix15-2026-11-11" title="Link to this heading"></a></h2>
 <p>Before mission v2 there was <strong>one building and a stationary Husky</strong>. The two A1s explored the south and north zones split at the Husky (y = 0) and returned to their spawns when done.</p>
-<figure class="align-default" id="id1">
-<a class="reference internal image-reference" href="../_images/flowchart.png"><img alt="../_images/flowchart.png" src="../_images/flowchart.png" style="width: 70%;" /></a>
-<figcaption>
-<p><span class="caption-text">Per-robot flowchart of the previous architecture. Plan failure, arrival and failure handling all loop back to frontier detection; after 30 s with no reachable frontier in its zone the robot returns to spawn.</span><a class="headerlink" href="#id1" title="Link to this image"></a></p>
-</figcaption>
-</figure>
-<figure class="align-default" id="id2">
-<a class="reference internal image-reference" href="../_images/rqt_graph_1_exploration.png"><img alt="../_images/rqt_graph_1_exploration.png" src="../_images/rqt_graph_1_exploration.png" style="width: 80%;" /></a>
-<figcaption>
-<p><span class="caption-text">Previous architecture rqt_graph 1: exploration and navigation (ellipse = node, box = topic, dashed = action).</span><a class="headerlink" href="#id2" title="Link to this image"></a></p>
-</figcaption>
-</figure>
-<figure class="align-default" id="id3">
-<a class="reference internal image-reference" href="../_images/rqt_graph_2_command_comm.png"><img alt="../_images/rqt_graph_2_command_comm.png" src="../_images/rqt_graph_2_command_comm.png" style="width: 80%;" /></a>
-<figcaption>
-<p><span class="caption-text">Previous architecture rqt_graph 2: commands, comm and person detection.</span><a class="headerlink" href="#id3" title="Link to this image"></a></p>
-</figcaption>
-</figure>
 <section id="what-changed">
 <h3>What changed<a class="headerlink" href="#what-changed" title="Link to this heading"></a></h3>
 <table class="docutils align-default">

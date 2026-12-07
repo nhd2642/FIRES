@@ -22,24 +22,6 @@
 
 임무 v2 전에는 **건물 한 채, Husky 고정** 구조였습니다. 두 A1 이 Husky 를 경계(y = 0)로 남·북 구역을 탐색하고, 다 보면 스폰으로 돌아왔습니다.
 
-```{figure} ../../images/flowchart.png
-:width: 70%
-
-이전 구조의 로봇별 동작 순서도. 계획 실패·도착·실패 처리는 모두 프런티어 탐지로 돌아가고, 자기 구역에 갈 프런티어가 30 초 없으면 스폰으로 복귀.
-```
-
-```{figure} ../../images/rqt_graph_1_exploration.png
-:width: 80%
-
-이전 구조 rqt_graph 1: 탐색·내비게이션 (타원 = 노드, 사각형 = 토픽, 점선 = 액션).
-```
-
-```{figure} ../../images/rqt_graph_2_command_comm.png
-:width: 80%
-
-이전 구조 rqt_graph 2: 명령·통신·사람 인식.
-```
-
 ### 이전 구조에서 바뀐 것
 
 | 이전 | 지금 (임무 v2) |

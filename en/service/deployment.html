@@ -95,6 +95,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../how_to/run_unit_tests.html">Run the Unit Tests</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to/docker.html">Check the build and unit tests with Docker</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to/teleop.html">Drive an A1 by Hand</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/web_control.html">Watching a mission in the web control</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to/diagnostics.html">Use the Diagnostic Tools</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to/measure_gait.html">Measure the Gait Speed Response</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to/tune_parameters.html">Tune Parameters</a></li>
@@ -284,7 +285,7 @@
 </tr>
 <tr class="row-even"><td><p>commander laptop</p></td>
 <td><p>calls <code class="docutils literal notranslate"><span class="pre">RunMission</span></code>, <code class="docutils literal notranslate"><span class="pre">SetComm</span></code>, <code class="docutils literal notranslate"><span class="pre">GetSurvivors</span></code>; display</p></td>
-<td><p>no dedicated UI was built; <code class="docutils literal notranslate"><span class="pre">ros2</span></code> command line and RViz are used</p></td>
+<td><p>the web control (<a class="reference internal" href="../how_to/web_control.html"><span class="doc">Watching a mission in the web control</span></a>) requests missions, toggles comms, queries results and shows the map and cameras; the <code class="docutils literal notranslate"><span class="pre">ros2</span></code> command line and RViz are also used. The web control opens only in a browser on the same PC; remote access was not built</p></td>
 </tr>
 </tbody>
 </table>
@@ -400,7 +401,7 @@
 </tr>
 <tr class="row-even"><td><p>Confirmation</p></td>
 <td><p>automatic report</p></td>
-<td><p>a step where the commander confirms on video is needed (video streaming was not built)</p></td>
+<td><p>a step where the commander confirms on video is needed (the web control shows the A1 cameras on the same PC, but remote video streaming was not built)</p></td>
 </tr>
 </tbody>
 </table>

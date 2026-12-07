@@ -53,7 +53,7 @@ In the simulator, `run_mission.sh` performs steps 3 and 4 ({doc}`../getting_star
 | --- | --- | --- |
 | each A1 | gait control, EKF, `scan_ready_relay`, slam_toolbox, Nav2, `terrain_node`, `nav_executor`, `a1_follower`, `return_relay`, `cmd_vel_arbiter`, `survivor_detector` | what must keep working to stop and return when the link drops. Today several of these handle both robots in one process; splitting them with the `robots` parameter was not tested |
 | Husky | `husky_mission`, `husky_driver`, `nav_goal_bridge`, `frontier_detector`, `frontier_comm_filter`, `goal_assigner` | the side that merges both maps and splits goals |
-| commander laptop | calls `RunMission`, `SetComm`, `GetSurvivors`; display | no dedicated UI was built; `ros2` command line and RViz are used |
+| commander laptop | calls `RunMission`, `SetComm`, `GetSurvivors`; display | the web control ({doc}`../how_to/web_control`) requests missions, toggles comms, queries results and shows the map and cameras; the `ros2` command line and RViz are also used. The web control opens only in a browser on the same PC; remote access was not built |
 
 ### Communication
 
@@ -89,7 +89,7 @@ In the simulator, `run_mission.sh` performs steps 3 and 4 ({doc}`../getting_star
 | --- | --- | --- |
 | Detector | YOLOv4-tiny (COCO), standing mannequins | **people lying down or partly visible were not tested.** Retraining on disaster data, thermal and audio would be needed |
 | Range | box height (assumes 2.0 m) + lidar | assumes a standing person, so it does not fit someone sitting or lying; use a depth camera |
-| Confirmation | automatic report | a step where the commander confirms on video is needed (video streaming was not built) |
+| Confirmation | automatic report | a step where the commander confirms on video is needed (the web control shows the A1 cameras on the same PC, but remote video streaming was not built) |
 
 ### Safety and power
 

@@ -22,24 +22,6 @@
 
 Before mission v2 there was **one building and a stationary Husky**. The two A1s explored the south and north zones split at the Husky (y = 0) and returned to their spawns when done.
 
-```{figure} ../../images/flowchart.png
-:width: 70%
-
-Per-robot flowchart of the previous architecture. Plan failure, arrival and failure handling all loop back to frontier detection; after 30 s with no reachable frontier in its zone the robot returns to spawn.
-```
-
-```{figure} ../../images/rqt_graph_1_exploration.png
-:width: 80%
-
-Previous architecture rqt_graph 1: exploration and navigation (ellipse = node, box = topic, dashed = action).
-```
-
-```{figure} ../../images/rqt_graph_2_command_comm.png
-:width: 80%
-
-Previous architecture rqt_graph 2: commands, comm and person detection.
-```
-
 ### What changed
 
 | Before | Now (mission v2) |

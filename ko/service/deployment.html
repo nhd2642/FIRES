@@ -96,6 +96,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../how_to/run_unit_tests.html">단위 시험 실행하기</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to/docker.html">Docker 로 빌드와 단위 시험 확인하기</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to/teleop.html">A1 직접 조종하기</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../how_to/web_control.html">웹 관제로 임무 지켜보기</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to/diagnostics.html">진단 도구 쓰기</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to/measure_gait.html">보행 속도 응답 재기</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../how_to/tune_parameters.html">파라미터 조정하기</a></li>
@@ -285,7 +286,7 @@
 </tr>
 <tr class="row-even"><td><p>지휘자 노트북</p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">RunMission</span></code>·<code class="docutils literal notranslate"><span class="pre">SetComm</span></code>·<code class="docutils literal notranslate"><span class="pre">GetSurvivors</span></code> 호출, 화면</p></td>
-<td><p>전용 화면(UI)은 만들지 않았고 <code class="docutils literal notranslate"><span class="pre">ros2</span></code> 명령줄과 RViz 를 씀</p></td>
+<td><p>웹 관제(<a class="reference internal" href="../how_to/web_control.html"><span class="doc">웹 관제로 임무 지켜보기</span></a>)로 임무 요청·통신 시험·조회를 하고 지도·카메라를 봄. <code class="docutils literal notranslate"><span class="pre">ros2</span></code> 명령줄과 RViz 도 씀. 관제는 같은 PC 의 브라우저에서만 열리고 원격 접속은 만들지 않음</p></td>
 </tr>
 </tbody>
 </table>
@@ -401,7 +402,7 @@
 </tr>
 <tr class="row-even"><td><p>확인</p></td>
 <td><p>자동 보고</p></td>
-<td><p>지휘자가 영상으로 확인하는 단계가 필요 (영상 전송은 만들지 않음)</p></td>
+<td><p>지휘자가 영상으로 확인하는 단계가 필요 (웹 관제가 A1 카메라를 같은 PC 안에서 보여 주지만, 원격 영상 전송은 만들지 않음)</p></td>
 </tr>
 </tbody>
 </table>
