@@ -63,7 +63,7 @@ start_sim() {   # 두 로봇 컨트롤러 활성까지 대기 (최대 150 s)
   start_vis
 }
 
-start_vis() {   # 시각화 (2026-11-10 사용자 요청; 기본 끔 — 켜면 RTF 0.6 -> 0.2 대, VIS=1 로 켬): Gazebo 화면 + 로봇마다 RViz (SLAM 맵·라이다·앞 카메라·경로·사람 표시)
+start_vis() {   # 시각화 (2026-11-10 추가; 기본 끔 — 켜면 RTF 0.6 -> 0.2 대, VIS=1 로 켬): Gazebo 화면 + 로봇마다 RViz (SLAM 맵·라이다·앞 카메라·경로·사람 표시)
   # Gazebo 화면은 서버와 다른 프로세스(ign gazebo -g)라 화면이 죽어도 시뮬은 계속됨. WSL 은 ogre2 가 죽어 화면도 ogre(VIS_ENGINE)
   [ "${VIS:-0}" = 1 ] || return 0
   command -v rviz2 >/dev/null || echo "주의: rviz2 없음 -> sudo apt install ros-humble-rviz2 (Gazebo 화면만 띄움)"
