@@ -3,7 +3,7 @@
 This site is a Sphinx project in `docs_site/`. The theme is Read the Docs and pages are written in Markdown (MyST).
 
 :::{important}
-**The site is not published yet.** Until more test results are in and the content settles, everyone runs and edits it on their own PC. Every command below serves only on your machine (`127.0.0.1`); nothing is uploaded anywhere.
+**Published at <https://nhd2642.github.io/FIRES/>** (Korean `ko/`, English `en/`). The source is this `docs_site/`; the `_build/html` made by `make html` is pushed to the `gh-pages` branch of the GitHub repository. The preview commands below serve only on your machine (`127.0.0.1`) and do not change the published site by themselves.
 :::
 
 ## Preview while editing (recommended)

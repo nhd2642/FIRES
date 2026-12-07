@@ -53,7 +53,7 @@
 | --- | --- | --- |
 | A1 각 대 | 보행 제어, EKF, `scan_ready_relay`, slam_toolbox, Nav2, `terrain_node`, `nav_executor`, `a1_follower`, `return_relay`, `cmd_vel_arbiter`, `survivor_detector` | 통신이 끊겨도 정지·복귀할 수 있어야 하는 것. 지금은 두 로봇을 한 프로세스가 다루는 노드가 많고, `robots` 파라미터로 나눠 띄우는 구성은 시험하지 않음 |
 | Husky | `husky_mission`, `husky_driver`, `nav_goal_bridge`, `frontier_detector`, `frontier_comm_filter`, `goal_assigner` | 두 로봇의 지도를 모아 목표를 나누는 쪽 |
-| 지휘자 노트북 | `RunMission`·`SetComm`·`GetSurvivors` 호출, 화면 | 전용 화면(UI)은 만들지 않았고 `ros2` 명령줄과 RViz 를 씀 |
+| 지휘자 노트북 | `RunMission`·`SetComm`·`GetSurvivors` 호출, 화면 | 웹 관제({doc}`../how_to/web_control`)로 임무 요청·통신 시험·조회를 하고 지도·카메라를 봄. `ros2` 명령줄과 RViz 도 씀. 관제는 같은 PC 의 브라우저에서만 열리고 원격 접속은 만들지 않음 |
 
 ### 통신
 
@@ -89,7 +89,7 @@
 | --- | --- | --- |
 | 인식 | YOLOv4-tiny (COCO), 서 있는 마네킹 | **누워 있거나 일부만 보이는 사람은 시험하지 않음.** 재난용 데이터로 다시 학습, 열화상·음성 추가 필요 |
 | 거리 | 상자 높이(키 2.0 m 가정) + 라이다 | 서 있는 키를 가정하므로 앉거나 누운 사람에는 맞지 않음. 깊이 카메라로 바꿔야 함 |
-| 확인 | 자동 보고 | 지휘자가 영상으로 확인하는 단계가 필요 (영상 전송은 만들지 않음) |
+| 확인 | 자동 보고 | 지휘자가 영상으로 확인하는 단계가 필요 (웹 관제가 A1 카메라를 같은 PC 안에서 보여 주지만, 원격 영상 전송은 만들지 않음) |
 
 ### 안전과 전원
 
