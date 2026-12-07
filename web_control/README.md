@@ -5,27 +5,25 @@
 
 ## 실행과 종료
 
-WSL Ubuntu-22.04에서 실행합니다.
+WSL Ubuntu-22.04에서 실행합니다. 저장소 최상위 폴더에서 시뮬을 먼저 띄웁니다(임무 자동 시작 끔).
 
 ```bash
-cd /home/USER/ros2_hw_web_20261130
-python3 web_control/manage.py start
-python3 web_control/manage.py status
+START=0 SETS=1 bash ws/src/comm_relay/tools/run_mission.sh 1
+```
+
+다른 터미널에서 관제를 켭니다.
+
+```bash
+bash web_control/start.sh
 # Windows 브라우저: http://localhost:8000
-python3 web_control/manage.py stop
 ```
 
-취소된 임무는 원본 시스템에서 DONE 상태로 끝나며 재시작을 거절합니다. 새 임무를 준비하려면 다음 명령을 사용합니다.
+start.sh는 실행 중인 husky_mission 프로세스에서 ROS 작업 공간과 ROS_DOMAIN_ID를 찾아 관제에만 적용합니다.
+옵션: --port 8011(다른 포트), --pid 1234(husky_mission PID 지정), --no-browser(브라우저 자동 열기 끔).
+Ctrl+C는 관제만 끄고 시뮬레이션은 그대로 둡니다. 자세한 사용법은 문서 사이트의 「웹 관제로 임무 지켜보기」 페이지에 있습니다.
 
-```bash
-python3 web_control/manage.py restart-sim
-```
-
-이 명령은 이 관리자가 시작한 시뮬레이션만 재시작하고 웹 서버는 유지합니다.
-manager는 PID, /proc 시작 시각, 작업 디렉터리, 명령행을 함께 확인합니다. 다른 프로젝트나 같은 이름의 외부 프로세스는 종료하지 않습니다.
-로그는 web_control/logs, PID 기록은 web_control/run에 있습니다.
-Windows용 start_control.ps1 / stop_control.ps1도 제공합니다.
-각 계층을 터미널에서 따로 실행하려면 scripts/start_backend.sh, scripts/start_sim.sh를 사용하고 Ctrl+C로 종료합니다.
+manage.py(start·status·stop·restart-sim)와 scripts/start_backend.sh는 팀원 개발 PC의 환경 파일 tools/env_harmonic.sh를 불러옵니다.
+이 파일은 저장소에 없으므로 다른 컴퓨터에서는 위의 start.sh를 사용합니다.
 
 ## 설치와 개발
 
@@ -37,13 +35,13 @@ FastAPI 의존성과 Node는 이 저장소 안에만 설치하며 시스템 패�
 bash web_control/scripts/setup.sh
 # 프론트엔드만 다시 빌드
 bash web_control/scripts/build_web.sh
-# 단위 시험
-source tools/env_harmonic.sh
+# 단위 시험 (ROS와 mission_interfaces를 source한 뒤)
+source /opt/ros/humble/setup.bash
+source ws/install/setup.bash
 cd web_control
-PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest -q tests
+PYTEST_DISABLE_PLUGIN_AUTOLOAD=1 .venv/bin/python -m pytest tests/test_backend.py tests/test_auto_start.py -q
 ```
 
-ROS_DOMAIN_ID 기본값은 71, GZ_PARTITION은 ros2_hw_web_20261130입니다. tools/env_harmonic.sh에서 현재 실행에만 적용합니다.
 Vite 개발 서버가 필요하면 .tools/node/bin을 PATH에 추가하고 frontend에서 npm run dev를 실행합니다.
 개발 서버의 /api와 /ws는 127.0.0.1:8000으로 프록시합니다. 기본 배포 실행은 FastAPI가 빌드된 화면도 함께 제공합니다.
 
