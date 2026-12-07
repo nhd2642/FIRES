@@ -105,6 +105,19 @@ On 2026-12-06 the control was attached to one run of set 1 (`start_set` 1, headl
 - The full mission (4 sets + common building). Only set 1 was run, once.
 :::
 
+## Security
+
+The web control is meant to be used only on the one PC that runs the simulation.
+
+| Item | Detail |
+| --- | --- |
+| Access | serves only on this machine (`127.0.0.1`); the only allowed host is `localhost` |
+| Request origin | requests that change state (mission start/cancel, comm toggle) are checked for `Origin`; other origins get 403 |
+| No driving | there is no command that moves a robot directly; only mission request/cancel, comm test, and queries |
+| Input checks | number of sets must be an integer 0-5; comm accepts only on/off |
+
+ROS 2 traffic itself has no authentication or encryption, and remote access was not built. What a real deployment would add (SROS 2, HTTPS and login, a hardware emergency stop) is in {doc}`../service/deployment`.
+
 ## Known issues
 
 - **The cameras often look empty.** In the slow simulation (RTF about 0.3) camera frames came about every 5 s and sometimes up to about 35 s apart. The control clears a video after 8 s without a frame, so it reads "waiting" in between. Raising the camera subscription's `ttl` in `ros_bridge.py` would ease this. It has not been changed.

@@ -153,10 +153,10 @@
   <section id="id1">
 <h1>웹 관제로 임무 지켜보기<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
 <p>임무가 도는 동안 지도, 로봇 위치, A1 카메라, 생존자 보고를 브라우저 한 화면에서 봅니다. 팀원이 따로 만든 FastAPI + React 프로그램(<code class="docutils literal notranslate"><span class="pre">web_control/</span></code>)이며, <strong>실행 중인 시뮬레이션에 붙어서 보기만 하고</strong> 로봇 제어 코드는 바꾸지 않습니다. 실제 ROS 토픽만 표시하고 데모 모드는 없습니다.</p>
-<figure class="align-center" id="id8">
+<figure class="align-center" id="id9">
 <a class="reference internal image-reference" href="../_images/web_control_explore.png"><img alt="EXPLORE 단계의 관제 화면" src="../_images/web_control_explore.png" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-text">EXPLORE 단계의 관제 화면</span><a class="headerlink" href="#id8" title="Link to this image"></a></p>
+<p><span class="caption-text">EXPLORE 단계의 관제 화면</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <section id="id2">
@@ -223,10 +223,10 @@
 </tbody>
 </table>
 <p>토픽이 만료 시간 안에 오지 않으면 그 칸을 “수신 대기” 나 “수신 중단” 으로 표시합니다. 지어낸 값을 보여 주지 않습니다. 만료 기준은 <code class="docutils literal notranslate"><span class="pre">web_control/backend/ros_bridge.py</span></code> 의 구독 등록 <code class="docutils literal notranslate"><span class="pre">bind(...)</span></code> 마지막 인자(<code class="docutils literal notranslate"><span class="pre">ttl</span></code>, 기본 5 초, 카메라는 8 초)입니다. <code class="docutils literal notranslate"><span class="pre">topic_bindings.json</span></code> 은 시작할 때 구독 목록을 기록하는 결과물이라 설정 파일이 아닙니다.</p>
-<figure class="align-center" id="id9">
+<figure class="align-center" id="id10">
 <a class="reference internal image-reference" href="../_images/web_control_done.png"><img alt="임무 종료 후 관제 화면" src="../_images/web_control_done.png" style="width: 100%;" /></a>
 <figcaption>
-<p><span class="caption-text">임무 종료 후 관제 화면</span><a class="headerlink" href="#id9" title="Link to this image"></a></p>
+<p><span class="caption-text">임무 종료 후 관제 화면</span><a class="headerlink" href="#id10" title="Link to this image"></a></p>
 </figcaption>
 </figure>
 <div class="admonition note">
@@ -302,7 +302,33 @@ python3<span class="w"> </span>-m<span class="w"> </span>pip<span class="w"> </s
 </div>
 </section>
 <section id="id7">
-<h2>알려진 점<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<h2>보안<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<p>관제는 시뮬을 돌리는 PC 한 대 안에서만 쓰도록 만들어져 있습니다.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>항목</p></th>
+<th class="head"><p>내용</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>접속</p></td>
+<td><p>이 컴퓨터(<code class="docutils literal notranslate"><span class="pre">127.0.0.1</span></code>)에서만 열리고, 허용 호스트는 <code class="docutils literal notranslate"><span class="pre">localhost</span></code> 뿐입니다</p></td>
+</tr>
+<tr class="row-odd"><td><p>요청 출처</p></td>
+<td><p>상태를 바꾸는 요청(임무 시작·취소, 통신 전환)은 <code class="docutils literal notranslate"><span class="pre">Origin</span></code> 을 검사해 다른 출처면 403 으로 거절합니다</p></td>
+</tr>
+<tr class="row-even"><td><p>조종 없음</p></td>
+<td><p>로봇을 직접 움직이는 명령은 없습니다. 임무 요청·취소·통신 시험·조회만 합니다</p></td>
+</tr>
+<tr class="row-odd"><td><p>입력 검사</p></td>
+<td><p>세트 수는 0~5 정수, 통신은 켜기/끄기 값만 받습니다</p></td>
+</tr>
+</tbody>
+</table>
+<p>ROS 2 통신 자체에는 인증·암호화가 없고, 원격 접속도 만들지 않았습니다. 실제 로봇에 올릴 때 더할 것(SROS 2, HTTPS·로그인, 하드웨어 비상 정지)은 <a class="reference internal" href="../service/deployment.html"><span class="doc">서비스 정의와 실제 구현 설계</span></a> 에 있습니다.</p>
+</section>
+<section id="id8">
+<h2>알려진 점<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><strong>카메라가 자주 비어 보입니다.</strong> 느린 시뮬(RTF 약 0.3)에서 카메라 프레임 간격이 5 초 안팎, 길게는 약 35 초까지 벌어졌습니다. 관제는 8 초 넘게 프레임이 없으면 영상을 지우므로 그 사이에는 “수신 대기” 로 보입니다. <code class="docutils literal notranslate"><span class="pre">ros_bridge.py</span></code> 에서 카메라 구독의 <code class="docutils literal notranslate"><span class="pre">ttl</span></code> 을 늘리면 완화됩니다. 아직 바꾸지 않았습니다.</p></li>
 <li><p>관제 소스는 팀원 PC 의 별도 작업 폴더에서 만든 것이고, 원 저장소에는 이 코드가 들어 있는 커밋이 없습니다. 인계 문서(<code class="docutils literal notranslate"><span class="pre">web_control/SOURCE_HANDOFF.md</span></code>)가 출처와 검증 이력을 적고 있습니다.</p></li>
