@@ -68,6 +68,18 @@ docker run --rm fires
 `ros:humble` 이미지에서 패키지를 모두 빌드하고 단위 시험을 돌립니다. 처음에는 패키지를 내려받느라 20분 안팎이 걸릴 수 있습니다.
 Ubuntu 22.04(WSL2)에서 확인했고, 시뮬레이션 전체 임무를 컨테이너 안에서 돌리는 것은 확인하지 않았습니다.
 
+### 웹 관제로 지켜보기
+
+브라우저에서 임무를 시작하고 공동 지도, 로봇 위치, A1 카메라, 생존자 보고를 볼 수 있습니다(`web_control/`, FastAPI + React).
+실행 중인 시뮬에 붙어서 동작하므로 시뮬을 먼저 띄운 뒤 다른 터미널에서 켭니다.
+
+```bash
+START=0 SETS=1 bash ws/src/comm_relay/tools/run_mission.sh 1
+bash web_control/start.sh      # 브라우저에서 http://localhost:8000
+```
+
+관제는 이 컴퓨터(`127.0.0.1`)에서만 열리고, 로봇을 직접 조종하는 명령은 없습니다. 설치와 사용법은 문서 사이트의 「웹 관제로 임무 지켜보기」에 있습니다.
+
 ## 결과
 
 최종 설정으로 같은 임무를 10회 반복했습니다. 임무를 끝내고, 사람 보고가 정확히 11건이며, 11명 모두 1 m 안이고, 로그에 오류(Traceback)가 없어야 성공으로 셌습니다.
@@ -107,8 +119,10 @@ code/ros2_hw_gz_src/   ROS 2 패키지
 ws/                    colcon 작업 공간, 인식 모델
 docs/                  설계 문서와 실험 기록
 docs_site/             Sphinx 문서 (한국어, 영어)
+web_control/           웹 관제 (FastAPI + React)
 results/               예시 실행 기록
 tools/                 분석 도구
+Dockerfile             빌드와 단위 시험 재현
 ```
 
 배포된 문서 사이트: https://nhd2642.github.io/FIRES/ (한국어·영어)
