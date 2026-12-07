@@ -1,5 +1,5 @@
-G2 실험 (2026-11-19): MPPI 에 옆걸음 허용 — motion_model DiffDrive -> Omni, vy_max 0 -> 0.1 m/s (사용자 선택), vy_std 0.2.
-같이 바꾼 것 (사용자 승인): nav_executor 0 명령 감시가 vx 대신 hypot(vx, vy) 를 봄 (옆걸음만 할 때 0 명령으로 오인 방지).
+G2 실험 (2026-11-19): MPPI 에 옆걸음 허용 — motion_model DiffDrive -> Omni, vy_max 0 -> 0.1 m/s (팀 선택), vy_std 0.2.
+같이 바꾼 것 (팀 승인): nav_executor 0 명령 감시가 vx 대신 hypot(vx, vy) 를 봄 (옆걸음만 할 때 0 명령으로 오인 방지).
 측정용: motion.csv 에 로봇별 vy 열 추가 (mission_watch, stuck_report MOTION_COLS 끝).
 비교 대상: N1 (MPPI DiffDrive, 커밋 25600f2) 6 실행. 그 밖은 같음 (플래너 NavFn).
 벤치마크: SETS=1 BAG=1, 세트 2(start 1), set4(start 3), 공동 건물(start 4) 각 2 회 -> *_set<k>_g2_<회>

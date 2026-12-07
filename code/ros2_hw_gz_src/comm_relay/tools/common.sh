@@ -1,4 +1,4 @@
-# Gazebo 시험 공통 (source 해서 씀). 사용자 PC(WSL, ~/ros2_hw) 기준.
+# Gazebo 시험 공통 (source 해서 씀). 개발 PC(WSL, ~/ros2_hw) 기준.
 # set -u 는 쓰지 않는다: /opt/ros/humble/setup.bash 가 AMENT_TRACE_SETUP_FILES 같은 미정의 변수를 읽어 중단됨
 T=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 R=${R:-$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)}   # 작업 공간 = 이 스크립트(src/<pkg>/tools) 3 단계 위

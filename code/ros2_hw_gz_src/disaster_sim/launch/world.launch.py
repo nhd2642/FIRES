@@ -37,11 +37,11 @@ def generate_launch_description():
     return LaunchDescription([
         SetEnvironmentVariable('IGN_GAZEBO_SYSTEM_PLUGIN_PATH', os.pathsep.join(plug)),
         # WSL2(WSLg, D3D12) 에서 ogre2 는 'Ogre::UnimplementedException'(GL3PlusTextureGpu::copyTo) 으로 죽음 (gz-rendering #662,
-        # gz-sim #920; 사용자 PC 2026-11-10 확인) -> 기본 ogre(ogre1, Classic 과 같은 엔진). GPU 가 제대로 되는 Linux 면 ogre2 가능
+        # gz-sim #920; 개발 PC 2026-11-10 확인) -> 기본 ogre(ogre1, Classic 과 같은 엔진). GPU 가 제대로 되는 Linux 면 ogre2 가능
         DeclareLaunchArgument('render_engine', default_value='ogre', description='ogre(기본, WSL 용) 또는 ogre2'),
         DeclareLaunchArgument('headless_rendering', default_value='false',
                               description='true 면 EGL 로 화면 없이 센서 렌더링 (GPU/EGL 필요). false 면 DISPLAY 사용 (WSLg, Xvfb)'),
-        # 사용자 PC(WSL) 2026-11-10 lidar_check: 시뮬 서버가 GPU 로 센서를 그리면 2D 라이다 360 점이 전부 range_min(0.15 m) 으로 나옴
+        # 개발 PC(WSL) 2026-11-10 lidar_check: 시뮬 서버가 GPU 로 센서를 그리면 2D 라이다 360 점이 전부 range_min(0.15 m) 으로 나옴
         # (화면 유무와 상관없음, 카메라는 정상). 서버만 소프트웨어 렌더링(LIBGL_ALWAYS_SOFTWARE=1)이면 정상 (클라우드와 같은 값).
         # Gazebo 화면·RViz 는 따로 뜨는 프로세스라 GPU 그대로. GPU 가 제대로 되는 Linux 면 software_rendering:=false
         DeclareLaunchArgument('software_rendering', default_value='true', description='true 면 시뮬 서버(센서 렌더링)만 소프트웨어 GL'),

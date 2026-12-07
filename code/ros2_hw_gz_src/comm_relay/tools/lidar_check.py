@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""라이다 값 점검 (2026-11-10, record17_gz_fix2 사용자 PC: 스캔 360 점이 전부 0.15 m = range_min 으로 나와 지도가 비고 로봇이 안 움직임).
+"""라이다 값 점검 (2026-11-10, record17_gz_fix2 개발 PC: 스캔 360 점이 전부 0.15 m = range_min 으로 나와 지도가 비고 로봇이 안 움직임).
 /<ns>/scan 한 장과 /<ns>/terrain_camera/points 한 장을 받아 거리 분포를 출력. 스캔 점의 절반 이상이 range_min 근처면 FAIL."""
 import math
 import statistics

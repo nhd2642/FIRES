@@ -1,4 +1,4 @@
-S3 실험 (2026-11-27, 판정 기준 사용자 확정): 경사 위 제자리 회전 중 SLAM 이 스캔을 거의 처리하지 않는 문제.
+S3 실험 (2026-11-27, 판정 기준 팀 확정): 경사 위 제자리 회전 중 SLAM 이 스캔을 거의 처리하지 않는 문제.
 동작 변경 하나: a1_exploration/config/slam_params.yaml  minimum_travel_distance 0.2 -> 0.0
   (slam_toolbox 는 odom 이동 거리만으로 다음 스캔을 거르므로, 0 이면 minimum_time_interval 0.5 s 마다 처리)
 기준선: 경사로 시험장 base2_1..3 (results/20261127_055614, _060145, _060705), MODE=inplace LOOPS=2.

@@ -3,7 +3,7 @@ allow_unknown 은 tune_planner 가 켬 (NavFn 때와 같음; nav2_patch 가 smac
 비교 대상: N1 (MPPI, 커밋 25600f2) 6 실행. 바꾼 파일: a1_exploration/launch/nav2_planners.launch.py, terrain_perception/nav2_patch.py(+test).
 벤치마크: SETS=1 BAG=1, 세트 2(start 1), set4(start 3), 공동 건물(start 4) 각 2 회 -> *_set<k>_n3_<회>
 
-판정 (실행 전에 고정, 사용자 선택 '나빠지지 않음 + 이득'):
+판정 (실행 전에 고정, 팀 선택 '나빠지지 않음 + 이득'):
   채택 = 아래 모두
     1. 6/6 PASS, 홈 실패 0, 넘어짐 0, 찾은 사람 수 N1 과 같음 (2, 2, 3)
     2. 그리고 다음 중 하나
@@ -12,7 +12,7 @@ allow_unknown 은 tune_planner 가 켬 (NavFn 때와 같음; nav2_patch 가 smac
   아니면 NavFn 유지 (더 단순하고 이미 검증됨).
   참고로 같이 셈: 멈춘 시간 (N1 26/30 s), planner.log 실패 줄 수 (N1 9), Failed to make progress (N1 3), 계획 시간 경고.
 
-결과 (5/6 실행, 공동 건물 2회차는 사용자 지시로 중단 -> 20261119_222433_set4_n3_2 는 무효):
+결과 (5/6 실행, 공동 건물 2회차는 팀 판단으로 중단 -> 20261119_222433_set4_n3_2 는 무효):
   장면     N3 1회              N3 2회                    N1 1회 / 2회
   세트 2   PASS 370 s          PASS 233 s                213 / 378 s
   set4     PASS 322 s          FAIL 사람 1/2, 340 s      314 / 310 s
