@@ -80,7 +80,7 @@ These are risks when changing code, not current errors. Changing the structure c
 | --- | --- | --- | --- |
 | 3 overlapping responsibilities | No problem: all 13 comm tests started returning at 1.0-1.1 s; 0 return failures | The same judgment is made in several nodes, so fixing one place can diverge; hidden because the tested settings did not change | Single source for comm_mode; one place for zone filter and point removal |
 | 2 layer violations | No problem: no failure in the 9/10 caused by this structure | Layer rules were broken so dependencies are not one-way | Move subscriptions/publishers to the proper layer |
-| nav_executor 866 lines | No effect | Recovery rules were added during testing; ROS-side glue is only tested in simulation | Move decision logic into ROS-free files with unit tests; keep only topic and action wiring in the node (see ⑤ below) |
+| nav_executor 866 lines | No effect | Recovery rules were added during testing; ROS-side glue is only tested in simulation | Split into goal selection, recovery and following; move decision logic into ROS-free files with unit tests; keep only topic and action wiring in the node (see ⑤ below) |
 | husky_mission with 3 roles | No effect | One-writer-per-topic rule kept phases, tally and merge together | Move tally and merge out, keep one `/mission/state` writer |
 
 
@@ -110,7 +110,7 @@ Fix: `frontier_detector` shrinks the zone by 0.3 m and cuts once; remove the zon
 
 Fix: `nav_executor` (L2) publishes `/<ns>/explore_active` (Bool, latched) and `terrain_hazards` and `return_relay` read only that. `survivor_detector` only announces a sighting on `/<ns>/survivor`; `nav_executor` pauses its goal timer and sends the stop through the arbiter.
 
-**⑤ Large nodes.** The single `Executor` class in `nav_executor` (866 lines) handles seven things: goal intake and checks, Nav2 planning and following, failure handling, stuck escape, fall watch, comm pause, and homing and completion. `husky_mission` (291 lines) has three roles: phase progression, survivor tally, and coordinate merging (world coordinates via `map_anchor`, grouping reports within 3 m). Fix: split the decision parts of `nav_executor` into ROS-free files with unit tests, like `arbiter_logic.py` · `return_logic.py`, leaving only topic and action wiring in the node; move the tally and merge out of `husky_mission` into a survivor-list node, keeping `husky_mission` as the only writer of `/mission/state`.
+**⑤ Large nodes.** The single `Executor` class in `nav_executor` (866 lines) handles seven things: goal intake and checks, Nav2 planning and following, failure handling, stuck escape, fall watch, comm pause, and homing and completion. `husky_mission` (291 lines) has three roles: phase progression, survivor tally, and coordinate merging (world coordinates via `map_anchor`, grouping reports within 3 m). Fix: split `nav_executor` into goal selection, recovery and following, and move its decision parts into ROS-free files with unit tests, like `arbiter_logic.py` · `return_logic.py`, leaving only topic and action wiring in the node; move the tally and merge out of `husky_mission` into a survivor-list node, keeping `husky_mission` as the only writer of `/mission/state`.
 
 ### Reproducibility and environment
 
