@@ -6,7 +6,7 @@
 
 | 토픽 | 형식 | 발행 | 구독 | 비고 |
 | --- | --- | --- | --- | --- |
-| `/mission/state` | `MissionState` | husky_mission | a1_follower, nav_executor, return_relay, frontier_comm_filter, frontier_detector, goal_assigner, terrain_node | 1 Hz |
+| `/mission/state` | `MissionState` | husky_mission | a1_follower, nav_executor, return_relay, frontier_comm_filter, frontier_detector, goal_assigner, nav_goal_bridge, terrain_node(`terrain_hazards`), mission_watch | 1 Hz |
 | `/husky/goal` | `PoseStamped` (world) | husky_mission | husky_driver | 주차점 |
 | `/husky/go` | `Bool` | husky_mission | husky_driver | False = 정지 유지 |
 | `/husky/pose` | `PoseStamped` (world) | husky_driver | husky_mission, a1_follower, scan_ready_relay, terrain_node | 좌표 기준 |
@@ -29,7 +29,7 @@
 | `/<ns>/slot_error` | `Float32` | a1_follower | husky_mission | 추종 자리까지 거리 |
 | `/<ns>/pose_fix` | `PointStamped` (world) | a1_follower | nav_goal_bridge | 세트 도착 때 한 번 |
 | `/<ns>/map_anchor` | `Pose2D` (x, y, θ: 공유 = R(θ)·map + (x, y)) | nav_goal_bridge | husky_mission | latched, 바뀔 때 (R1) |
-| `/<ns>/comm_mode` | `String` | return_relay | nav_executor | transient local |
+| `/<ns>/comm_mode` | `String` | return_relay | nav_executor, mission_watch | transient local. `WAIT` `NORMAL` `RETURNING` `HOLD` `STOPPING` |
 | `/<ns>/return_events` | `String` | return_relay | 모니터 | |
 | `/<ns>/nav_executor/state` | `String` | nav_executor | mission_watch | |
 | `/<ns>/nav_executor/events`, `/path` | `String`, `Path` | nav_executor | 모니터, RViz | |
@@ -43,7 +43,7 @@
 | `/<ns>/cmd_vel_teleop` | 사람 | 4 |
 | `/<ns>/cmd_vel_hold` | survivor_detector | 3 |
 | `/<ns>/cmd_vel_return` | return_relay | 2 |
-| `/<ns>/cmd_vel_nav_test` | Nav2 controller_server, nav_executor | 1 |
+| `/<ns>/cmd_vel_nav_test` | Nav2 controller_server, nav_executor | 1 (nav_executor 는 이 토픽을 구독해 Nav2 명령이 0 으로 이어지는지도 봄) |
 | `/<ns>/cmd_vel_follow` | a1_follower | 0 |
 | `/<ns>/cmd_vel` | **cmd_vel_arbiter 만** → CHAMP | |
 | `/<ns>/cmd_vel_source` | cmd_vel_arbiter | 지금 이긴 입력 이름 |
@@ -59,11 +59,13 @@
 | `/<ns>/pose_shared` | `PoseStamped` (world) | nav_goal_bridge | husky_mission, a1_follower, goal_assigner, scan_ready_relay, terrain_node |
 | `/frontier_candidates` | `PoseArray` | frontier_detector | frontier_comm_filter |
 | `/frontier_candidates_comm` | `PoseArray` | frontier_comm_filter | goal_assigner, nav_executor |
-| `/<ns>/exploration_goal` | `PoseStamped` (shared_map) | goal_assigner | nav_goal_bridge |
+| `/<ns>/exploration_goal` | `PoseStamped` (shared_map) | goal_assigner | nav_goal_bridge, nav_executor |
 | `/<ns>/nav_goal_local` | `PoseStamped` (map) | nav_goal_bridge | nav_executor |
 | `/<ns>/frontier_options` | `Int32` | goal_assigner | nav_executor |
 | `/<ns>/exploration_blacklist` | `PoseStamped` | nav_executor | goal_assigner (그 로봇만) |
 | `/exploration_blacklist` | `PoseStamped` | nav_executor | frontier_comm_filter (둘 다) |
+| `/exploration_visited` | `PoseStamped` (shared_map) | nav_executor | frontier_detector (도착한 목표 둘레 1 m 를 이번 세트에 프런티어로 안 셈) |
+| `/frontier_markers`, `/assigned_goal_markers`, `/robot_position_markers`, `/<ns>/candidate_path` | `MarkerArray`, `Path` | frontier_detector, goal_assigner, nav_goal_bridge | RViz (표시 전용) |
 | `/<ns>/terrain_hazards`, `/<ns>/terrain_free` | `PointCloud2` (odom) | terrain_node | Nav2 비용지도 지형 층 |
 | `/<ns>/local_costmap/costmap` | `OccupancyGrid` | Nav2 | nav_executor |
 

@@ -37,12 +37,12 @@ A1 SLAM drifts, but the Husky pose estimate (wheel speed × IMU yaw) stayed with
 
 ### Sim time is the reference
 
-Every node runs with `use_sim_time: true`. All mission limits (exploration 1,500 s, done detection 10 s, goal 90 s …) are in sim seconds. With an RTF of 0.2-0.4, a mission of about 1,000 s takes about 50 minutes of real time.
+All mission nodes run with `use_sim_time: true`. The mission limits (exploration 1,500 s, done detection 10 s, goal 90 s …), the heartbeat timeout in `return_relay` (1 s) and the maximum nudge time `nudge_time` in `nav_executor` (20 s) are all in sim seconds. With an RTF of 0.2-0.4, a mission of about 1,000 s takes about 50 minutes of real time, and the 1 s heartbeat is about 3 s of wall-clock time at RTF 0.3. The heartbeat timeout first used wall-clock time, but at RTF 0.1-0.3 that was 3-7 times stricter in sim terms, so it was moved to sim time on 2026-11-10.
 
-There are two exceptions:
+Only these use wall-clock time:
 
-- the heartbeat timeout in `return_relay` (wall-clock 1 s) — to match the outage time a user experiences.
-- the maximum nudge time `nudge_time` in `nav_executor` (wall-clock 20 s).
+- `scan_ready_relay`: started without `use_sim_time`. It does not mark the other robot in `peer_obstacles` if that pose is more than 1 s old, and drops a scan when its TF is still unavailable after 3 s.
+- the 5 Hz processing rate of `terrain_node` (`terrain_hazards`) and the 10 Hz Nav2 controller rate.
 
 ### /clock_slow
 

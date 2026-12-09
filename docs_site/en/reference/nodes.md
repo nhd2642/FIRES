@@ -12,7 +12,7 @@ Mission phases, user requests, zone and home assignment, comm heartbeat, people 
 | service | `/husky/set_comm`, `/husky/get_survivors` | `SetComm`, `GetSurvivors` |
 | sub | `/husky/driver_state`, `/husky/pose` | `String`, `PoseStamped` |
 | sub | `/husky/survivor_report` | `SurvivorReport` |
-| sub | `/<ns>/pose_shared`, `/<ns>/map_anchor`, `/<ns>/set_done` | `PoseStamped`, `Pose2D`, `Int32` |
+| sub | `/<ns>/pose_shared`, `/<ns>/map_anchor`, `/<ns>/set_done`, `/<ns>/slot_error` | `PoseStamped`, `Pose2D`, `Int32`, `Float32` |
 | pub | `/mission/state` | `MissionState` (1 Hz, latched) |
 | pub | `/husky/goal`, `/husky/go` | `PoseStamped`, `Bool` |
 | pub | `/<ns>/comm_status` | `Bool` (heartbeat) |
@@ -65,9 +65,12 @@ Nav2 planning and following in EXPLORE/REGROUP, failure handling, done detection
 
 | Direction | Topic |
 | --- | --- |
-| sub | `/mission/state`, `/frontier_candidates_comm`, `/<ns>/nav_goal_local`, `/<ns>/home_local`, `/<ns>/frontier_options`, `/<ns>/comm_mode`, `/<ns>/imu/data`, `/<ns>/odom`, `/<ns>/local_costmap/costmap` |
+| sub | `/mission/state`, `/frontier_candidates_comm`, `/<ns>/nav_goal_local`, `/<ns>/exploration_goal`, `/<ns>/home_local`, `/<ns>/frontier_options`, `/<ns>/comm_mode`, `/<ns>/imu/data`, `/<ns>/odom`, `/<ns>/local_costmap/costmap`, `/<ns>/cmd_vel_nav_test` (zero-command watch) |
 | pub | `/<ns>/cmd_vel_nav_test` (turns, escapes), `/<ns>/nav_executor/state`, `/<ns>/nav_executor/events`, `/<ns>/nav_executor/path`, `/<ns>/set_done`, `/<ns>/exploration_blacklist`, `/exploration_blacklist`, `/exploration_visited` (reached exploration goals) |
 | action | `/<ns>/compute_path_to_pose`, `/<ns>/follow_path` (client) |
+| service | `/<ns>/global_costmap/get_costmap` (client, goal refinement) |
+
+What goes into each request and what comes back is in the Nav2 section of {doc}`interfaces`.
 
 | Parameter | Default | Parameter | Default |
 | --- | --- | --- | --- |
@@ -99,7 +102,7 @@ Comm loss → retrace breadcrumbs home.
 
 | Parameter | Default | Parameter | Default |
 | --- | --- | --- | --- |
-| `comm_timeout` | 1.0 (wall clock) | `odom_timeout` | 0.5 |
+| `comm_timeout` | 1.0 (sim s) | `odom_timeout` | 0.5 |
 | `spacing` | 0.10 | `reach_tol` | 0.25 |
 | `max_breadcrumbs` | 5000 | `vx` | 0.15 |
 | `wz_turn` / `wz_max` | 0.4 / 0.4 | `turn_threshold` | 0.35 |
@@ -162,16 +165,18 @@ Comm loss → retrace breadcrumbs home.
 
 | Node | Main I/O | Parameters |
 | --- | --- | --- |
-| `nav_goal_bridge` | in `/<ns>/map`, `/<ns>/tf`, `/<ns>/exploration_goal`, `/<ns>/home_shared`, `/<ns>/pose_fix`, `/mission/state` / out `/shared_map`, `/<ns>/pose_shared` (10 Hz), `/<ns>/map_anchor`, `/<ns>/nav_goal_local`, `/<ns>/home_local`, `/robot_position_markers` | `spawn.<ns>` (set by launch) |
+| `nav_goal_bridge` | in `/<ns>/map`, `/<ns>/tf`, `/<ns>/tf_static`, `/<ns>/exploration_goal`, `/<ns>/home_shared`, `/<ns>/pose_fix`, `/mission/state` / out `/shared_map`, `/<ns>/pose_shared` (10 Hz), `/<ns>/map_anchor`, `/<ns>/nav_goal_local`, `/<ns>/home_local`, `/robot_position_markers` | `spawn.<ns>` (set by launch) |
 | `frontier_detector` | in `/shared_map`, `/mission/state`, `/exploration_visited` / out `/frontier_candidates`, `/frontier_markers` | `min_frontier_cells` 10, `visited_radius` 1.0 |
 | `goal_assigner` | in `/shared_map`, `/frontier_candidates` (remapped to `_comm`), `/mission/state`, `/<ns>/pose_shared`, `/<ns>/exploration_blacklist` / out `/<ns>/exploration_goal`, `/<ns>/frontier_options`, `/<ns>/candidate_path`, `/assigned_goal_markers` | `obstacle_clearance` 0.15, `robot_blacklist_radius` 0.9, `robot_blacklist_ttl` 60.0, `zone_goal_margin` 0.3, `goal_spread` 3.0, `goal_clearance` 0.40, `min_reach_area` 3.0 |
-| `scan_ready_relay` | in `/<ns>/scan`, `/<ns>/imu/data`, `/husky/pose`, `/<other>/pose_shared` / out `/<ns>/scan_ready`, `/<ns>/peer_obstacles` | `lidar_height` 0.28 |
+| `scan_ready_relay` (one per robot, started by `dual_slam.launch.py`, wall clock) | in `/<ns>/scan`, `/<ns>/imu/data`, `/<ns>/pose_shared`, `/husky/pose`, `/<other>/pose_shared` / out `/<ns>/scan_ready`, `/<ns>/peer_obstacles` | `lidar_height` 0.28 |
 
 ## terrain_node
 
+The file is `terrain_perception/terrain_node.py`; the executable and the ROS node name are `terrain_hazards` (that is the name `ros2 node list` shows).
+
 | Direction | Topic |
 | --- | --- |
-| sub | `/<ns>/terrain_camera/points`, `/<ns>/odom`, `/<ns>/imu/data`, `/<ns>/tf`, `/<ns>/tf_static`, `/<ns>/scan_ready`, `/mission/state`, `/husky/pose`, `/<other>/pose_shared` |
+| sub | `/<ns>/terrain_camera/points`, `/<ns>/odom`, `/<ns>/imu/data`, `/<ns>/tf`, `/<ns>/tf_static`, `/<ns>/scan_ready`, `/mission/state`, `/husky/pose`, `/<ns>/pose_shared` (own and other) |
 | pub | `/<ns>/terrain_hazards`, `/<ns>/terrain_free` |
 
 | Parameter | Default | Parameter | Default |

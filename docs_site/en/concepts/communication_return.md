@@ -6,7 +6,7 @@ Link outages are simulated by **user control** (`0` / `1`), not computed from di
 
 - While comm is on, `husky_mission` publishes a `/<ns>/comm_status` (Bool) heartbeat per robot.
 - `0` stops the heartbeat and stops the Husky (`/husky/go = False`).
-- The robot side treats **1 s of wall-clock time** without heartbeat as a loss. It uses wall-clock time so the timeout feels the same regardless of the real-time factor.
+- The robot side treats **1 s of sim time** without heartbeat as a loss (`comm_timeout`). It first used wall-clock time, but at RTF 0.1-0.3 that was 3-7 times stricter in sim terms, so it was moved to sim time on 2026-11-10. At RTF 0.3 this is about 3 s of wall-clock time.
 
 ## Return — return_relay
 

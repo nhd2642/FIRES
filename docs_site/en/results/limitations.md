@@ -80,8 +80,37 @@ These are risks when changing code, not current errors. Changing the structure c
 | --- | --- | --- | --- |
 | 3 overlapping responsibilities | No problem: all 13 comm tests started returning at 1.0-1.1 s; 0 return failures | The same judgment is made in several nodes, so fixing one place can diverge; hidden because the tested settings did not change | Single source for comm_mode; one place for zone filter and point removal |
 | 2 layer violations | No problem: no failure in the 9/10 caused by this structure | Layer rules were broken so dependencies are not one-way | Move subscriptions/publishers to the proper layer |
-| nav_executor 866 lines | No effect | Recovery rules were added during testing; ROS-side glue is only tested in simulation | Split into goal selection, recovery, following |
+| nav_executor 866 lines | No effect | Recovery rules were added during testing; ROS-side glue is only tested in simulation | Move decision logic into ROS-free files with unit tests; keep only topic and action wiring in the node (see ⑤ below) |
 | husky_mission with 3 roles | No effect | One-writer-per-topic rule kept phases, tally and merge together | Move tally and merge out, keep one `/mission/state` writer |
+
+
+#### Design limits in detail: where things overlap and how to fix them
+
+Each row of the table above, in terms of the actual nodes, topics and values. The values currently agree, so behavior is correct, and the one failure in the final 10 runs was not caused by this structure. The risk is that changing a setting in only one place makes nodes judge the same situation differently.
+
+**① Comm-loss detection (2 nodes).** Today `return_relay` (`return_logic.py`) and `survivor_detector` each compute "did a `/<ns>/comm_status` heartbeat arrive within `comm_timeout` (1 s, sim time)?". Fix: decide only in `return_relay`; `survivor_detector`, like `nav_executor`, subscribes only to the result `/<ns>/comm_mode` (WAIT · NORMAL · RETURNING · HOLD · STOPPING, latched).
+
+**② Zone filter (4 places).** Four nodes check the same frontier points with different margins.
+
+| Node | Check | Margin |
+| --- | --- | --- |
+| `frontier_detector` | turns cells outside the zone into obstacles | 0 |
+| `frontier_comm_filter` | drops frontiers outside the zone | `margin` 0.3 m |
+| `goal_assigner` | frontier point / goal cell | 0 / `zone_goal_margin` 0.3 m |
+| `nav_executor` | re-checks the received goal | `goal_margin` 0.2 m |
+
+Fix: `frontier_detector` shrinks the zone by 0.3 m and cuts once; remove the zone check in `frontier_comm_filter` and the frontier-point check in `goal_assigner`. The remaining goal-cell check (needed because a goal can move up to 0.65 m from its frontier) and the final check in `nav_executor` use one function, `mission_logic.in_rect`, with the same margin passed from launch. After the change, compare the frontier counts in the `frontier_comm_filter` log and the goal assignments with the previous runs.
+
+**③ Other-robot points (2 places).** `scan_ready_relay` puts body-sized points and a clearing circle at the other robot's position into the local costmap (`/<ns>/peer_obstacles`); `terrain_hazards` removes cells within 0.8 m of the other robot from its terrain memory. Both subscribe to `/husky/pose` · `/<ns>/pose_shared` and compute separately. Fix: one shared module for the list of other-robot positions and the radius computation.
+
+**④ Layer-skipping links (2).**
+
+- L1 `terrain_hazards` subscribes directly to L4 `/mission/state` to see whether the phase is EXPLORE · REGROUP (the same test also exists in `return_relay`).
+- The perception node `survivor_detector` publishes the 1 s stop on `/<ns>/cmd_vel_hold` itself, so `nav_executor`, which owns driving, does not know about the stop (its goal timer keeps running).
+
+Fix: `nav_executor` (L2) publishes `/<ns>/explore_active` (Bool, latched) and `terrain_hazards` and `return_relay` read only that. `survivor_detector` only announces a sighting on `/<ns>/survivor`; `nav_executor` pauses its goal timer and sends the stop through the arbiter.
+
+**⑤ Large nodes.** The single `Executor` class in `nav_executor` (866 lines) handles seven things: goal intake and checks, Nav2 planning and following, failure handling, stuck escape, fall watch, comm pause, and homing and completion. `husky_mission` (291 lines) has three roles: phase progression, survivor tally, and coordinate merging (world coordinates via `map_anchor`, grouping reports within 3 m). Fix: split the decision parts of `nav_executor` into ROS-free files with unit tests, like `arbiter_logic.py` · `return_logic.py`, leaving only topic and action wiring in the node; move the tally and merge out of `husky_mission` into a survivor-list node, keeping `husky_mission` as the only writer of `/mission/state`.
 
 ### Reproducibility and environment
 
