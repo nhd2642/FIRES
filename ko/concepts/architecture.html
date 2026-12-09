@@ -298,7 +298,7 @@
 <ul class="simple">
 <li><p>모든 판정·한도는 <strong>시뮬 시간</strong> 기준입니다. RTF 가 0.3 이면 시뮬 900 초 = 실제 약 50 분.</p></li>
 <li><p>CHAMP 보행은 1 kHz <code class="docutils literal notranslate"><span class="pre">/clock</span></code> 이 필요하지만, rclpy 노드는 <code class="docutils literal notranslate"><span class="pre">/clock</span></code> 을 받기만 해도 노드마다 CPU 약 20 % 를 썼습니다(2026-11-12 측정 당시 파이썬 노드 14 개, RTF 0.36). 그래서 <code class="docutils literal notranslate"><span class="pre">clock_throttle</span></code> 이 50 Hz <code class="docutils literal notranslate"><span class="pre">/clock_slow</span></code> 를 만들고, 파이썬 노드는 모두 <code class="docutils literal notranslate"><span class="pre">/clock:=/clock_slow</span></code> 로 리맵합니다 (<a class="reference internal" href="coordinates_time.html"><span class="doc">좌표계와 시간</span></a>).</p></li>
-<li><p>예외: 하트비트 끊김 판정(<code class="docutils literal notranslate"><span class="pre">return_relay</span></code>)은 벽시계 기준입니다.</p></li>
+<li><p>하트비트 끊김 판정(<code class="docutils literal notranslate"><span class="pre">return_relay</span></code>, 1 s)도 시뮬 시간입니다 (2026-11-10 에 벽시계에서 바꿈). 벽시계를 쓰는 곳은 <code class="docutils literal notranslate"><span class="pre">scan_ready_relay</span></code> 와 처리 주기 몇 곳뿐입니다 (<a class="reference internal" href="coordinates_time.html"><span class="doc">좌표계와 시간</span></a>).</p></li>
 </ul>
 </section>
 <section id="id6">

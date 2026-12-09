@@ -220,11 +220,11 @@
 <h2>시간<a class="headerlink" href="#id4" title="Link to this heading"></a></h2>
 <section id="id5">
 <h3>시뮬 시간이 기준<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
-<p>모든 노드는 <code class="docutils literal notranslate"><span class="pre">use_sim_time:</span> <span class="pre">true</span></code> 입니다. 임무의 한도(탐색 1,500 s, 완료 판정 10 s, 목표 90 s …)는 전부 시뮬 초입니다. RTF 가 0.2~0.4 라서 시뮬 약 1,000 s 임무가 실제로 약 50 분입니다.</p>
-<p>예외는 두 곳입니다.</p>
+<p>임무 노드는 모두 <code class="docutils literal notranslate"><span class="pre">use_sim_time:</span> <span class="pre">true</span></code> 입니다. 임무의 한도(탐색 1,500 s, 완료 판정 10 s, 목표 90 s …)와 <code class="docutils literal notranslate"><span class="pre">return_relay</span></code> 의 하트비트 끊김 판정(1 s), <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> 의 옮겨 보기 최대 시간 <code class="docutils literal notranslate"><span class="pre">nudge_time</span></code>(20 s)도 전부 시뮬 초입니다. RTF 가 0.2~0.4 라서 시뮬 약 1,000 s 임무가 실제로 약 50 분이고, 하트비트 1 s 는 RTF 0.3 에서 벽시계로 약 3 s 입니다. 하트비트 판정은 처음에 벽시계였으나 RTF 0.1~0.3 에서 시뮬 기준으로 3~7 배 엄격해져서 2026-11-10 에 시뮬 시간으로 바꿨습니다.</p>
+<p>벽시계를 쓰는 곳은 아래뿐입니다.</p>
 <ul class="simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">return_relay</span></code> 의 하트비트 끊김 판정 (벽시계 1 s) — 사용자가 체감하는 통신 단절 시간과 맞추려고.</p></li>
-<li><p><code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> 의 옮겨 보기 최대 시간 <code class="docutils literal notranslate"><span class="pre">nudge_time</span></code> (벽시계 20 s).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">scan_ready_relay</span></code>: <code class="docutils literal notranslate"><span class="pre">use_sim_time</span></code> 없이 뜹니다. 상대 자세가 1 s 넘게 옛것이면 <code class="docutils literal notranslate"><span class="pre">peer_obstacles</span></code> 에 찍지 않고, TF 를 3 s 넘게 못 구한 스캔은 버립니다.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">terrain_node</span></code>(<code class="docutils literal notranslate"><span class="pre">terrain_hazards</span></code>) 의 처리 주기 5 Hz, Nav2 controller 주기 10 Hz.</p></li>
 </ul>
 </section>
 <section id="clock-slow">

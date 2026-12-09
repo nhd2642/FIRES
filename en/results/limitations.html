@@ -305,7 +305,7 @@
 <tr class="row-even"><td><p>nav_executor 866 lines</p></td>
 <td><p>No effect</p></td>
 <td><p>Recovery rules were added during testing; ROS-side glue is only tested in simulation</p></td>
-<td><p>Split into goal selection, recovery, following</p></td>
+<td><p>Move decision logic into ROS-free files with unit tests; keep only topic and action wiring in the node (see ⑤ below)</p></td>
 </tr>
 <tr class="row-odd"><td><p>husky_mission with 3 roles</p></td>
 <td><p>No effect</p></td>
@@ -314,6 +314,47 @@
 </tr>
 </tbody>
 </table>
+<section id="design-limits-in-detail-where-things-overlap-and-how-to-fix-them">
+<h4>Design limits in detail: where things overlap and how to fix them<a class="headerlink" href="#design-limits-in-detail-where-things-overlap-and-how-to-fix-them" title="Link to this heading"></a></h4>
+<p>Each row of the table above, in terms of the actual nodes, topics and values. The values currently agree, so behavior is correct, and the one failure in the final 10 runs was not caused by this structure. The risk is that changing a setting in only one place makes nodes judge the same situation differently.</p>
+<p><strong>① Comm-loss detection (2 nodes).</strong> Today <code class="docutils literal notranslate"><span class="pre">return_relay</span></code> (<code class="docutils literal notranslate"><span class="pre">return_logic.py</span></code>) and <code class="docutils literal notranslate"><span class="pre">survivor_detector</span></code> each compute “did a <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/comm_status</span></code> heartbeat arrive within <code class="docutils literal notranslate"><span class="pre">comm_timeout</span></code> (1 s, sim time)?”. Fix: decide only in <code class="docutils literal notranslate"><span class="pre">return_relay</span></code>; <code class="docutils literal notranslate"><span class="pre">survivor_detector</span></code>, like <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code>, subscribes only to the result <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/comm_mode</span></code> (WAIT · NORMAL · RETURNING · HOLD · STOPPING, latched).</p>
+<p><strong>② Zone filter (4 places).</strong> Four nodes check the same frontier points with different margins.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Node</p></th>
+<th class="head"><p>Check</p></th>
+<th class="head"><p>Margin</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">frontier_detector</span></code></p></td>
+<td><p>turns cells outside the zone into obstacles</p></td>
+<td><p>0</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">frontier_comm_filter</span></code></p></td>
+<td><p>drops frontiers outside the zone</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">margin</span></code> 0.3 m</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">goal_assigner</span></code></p></td>
+<td><p>frontier point / goal cell</p></td>
+<td><p>0 / <code class="docutils literal notranslate"><span class="pre">zone_goal_margin</span></code> 0.3 m</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">nav_executor</span></code></p></td>
+<td><p>re-checks the received goal</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">goal_margin</span></code> 0.2 m</p></td>
+</tr>
+</tbody>
+</table>
+<p>Fix: <code class="docutils literal notranslate"><span class="pre">frontier_detector</span></code> shrinks the zone by 0.3 m and cuts once; remove the zone check in <code class="docutils literal notranslate"><span class="pre">frontier_comm_filter</span></code> and the frontier-point check in <code class="docutils literal notranslate"><span class="pre">goal_assigner</span></code>. The remaining goal-cell check (needed because a goal can move up to 0.65 m from its frontier) and the final check in <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> use one function, <code class="docutils literal notranslate"><span class="pre">mission_logic.in_rect</span></code>, with the same margin passed from launch. After the change, compare the frontier counts in the <code class="docutils literal notranslate"><span class="pre">frontier_comm_filter</span></code> log and the goal assignments with the previous runs.</p>
+<p><strong>③ Other-robot points (2 places).</strong> <code class="docutils literal notranslate"><span class="pre">scan_ready_relay</span></code> puts body-sized points and a clearing circle at the other robot’s position into the local costmap (<code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/peer_obstacles</span></code>); <code class="docutils literal notranslate"><span class="pre">terrain_hazards</span></code> removes cells within 0.8 m of the other robot from its terrain memory. Both subscribe to <code class="docutils literal notranslate"><span class="pre">/husky/pose</span></code> · <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/pose_shared</span></code> and compute separately. Fix: one shared module for the list of other-robot positions and the radius computation.</p>
+<p><strong>④ Layer-skipping links (2).</strong></p>
+<ul class="simple">
+<li><p>L1 <code class="docutils literal notranslate"><span class="pre">terrain_hazards</span></code> subscribes directly to L4 <code class="docutils literal notranslate"><span class="pre">/mission/state</span></code> to see whether the phase is EXPLORE · REGROUP (the same test also exists in <code class="docutils literal notranslate"><span class="pre">return_relay</span></code>).</p></li>
+<li><p>The perception node <code class="docutils literal notranslate"><span class="pre">survivor_detector</span></code> publishes the 1 s stop on <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_hold</span></code> itself, so <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code>, which owns driving, does not know about the stop (its goal timer keeps running).</p></li>
+</ul>
+<p>Fix: <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> (L2) publishes <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/explore_active</span></code> (Bool, latched) and <code class="docutils literal notranslate"><span class="pre">terrain_hazards</span></code> and <code class="docutils literal notranslate"><span class="pre">return_relay</span></code> read only that. <code class="docutils literal notranslate"><span class="pre">survivor_detector</span></code> only announces a sighting on <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/survivor</span></code>; <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> pauses its goal timer and sends the stop through the arbiter.</p>
+<p><strong>⑤ Large nodes.</strong> The single <code class="docutils literal notranslate"><span class="pre">Executor</span></code> class in <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> (866 lines) handles seven things: goal intake and checks, Nav2 planning and following, failure handling, stuck escape, fall watch, comm pause, and homing and completion. <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code> (291 lines) has three roles: phase progression, survivor tally, and coordinate merging (world coordinates via <code class="docutils literal notranslate"><span class="pre">map_anchor</span></code>, grouping reports within 3 m). Fix: split the decision parts of <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> into ROS-free files with unit tests, like <code class="docutils literal notranslate"><span class="pre">arbiter_logic.py</span></code> · <code class="docutils literal notranslate"><span class="pre">return_logic.py</span></code>, leaving only topic and action wiring in the node; move the tally and merge out of <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code> into a survivor-list node, keeping <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code> as the only writer of <code class="docutils literal notranslate"><span class="pre">/mission/state</span></code>.</p>
+</section>
 </section>
 <section id="reproducibility-and-environment">
 <h3>Reproducibility and environment<a class="headerlink" href="#reproducibility-and-environment" title="Link to this heading"></a></h3>

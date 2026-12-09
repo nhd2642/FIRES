@@ -60,7 +60,7 @@ In the simulator, `run_mission.sh` performs steps 3 and 4 ({doc}`../getting_star
 | Element | In simulation | Real deployment assumption |
 | --- | --- | --- |
 | Link | ROS 2 (DDS) inside one PC | Wi-Fi or mesh radio; relays may be needed inside buildings |
-| Loss detection | no `/<ns>/comm_status` heartbeat for 1 s (wall clock) | usable as is. Loss by distance or walls is not modeled; `SetComm` only imitates it |
+| Loss detection | no `/<ns>/comm_status` heartbeat for 1 s (sim time) | usable as is. Loss by distance or walls is not modeled; `SetComm` only imitates it |
 | On loss | A1s retrace their path to the exploration start, Husky stops, findings are held and sent later | retracing uses only the robot's own odometry. Hold-and-send was confirmed for 4 reports in the simulator (1 with the current `SetComm` service) |
 | Data crossing the link | robot maps, poses, goals, phase, person reports | maps (`OccupancyGrid`) are the largest; bandwidth was not measured |
 | Security | none on ROS 2 traffic; the web control opens only on the same PC | authentication and encryption (e.g. SROS 2); HTTPS and login if the web control is used remotely |

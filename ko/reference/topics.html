@@ -168,7 +168,7 @@
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/mission/state</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">MissionState</span></code></p></td>
 <td><p>husky_mission</p></td>
-<td><p>a1_follower, nav_executor, return_relay, frontier_comm_filter, frontier_detector, goal_assigner, terrain_node</p></td>
+<td><p>a1_follower, nav_executor, return_relay, frontier_comm_filter, frontier_detector, goal_assigner, nav_goal_bridge, terrain_node(<code class="docutils literal notranslate"><span class="pre">terrain_hazards</span></code>), mission_watch</p></td>
 <td><p>1 Hz</p></td>
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/husky/goal</span></code></p></td>
@@ -280,8 +280,8 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/comm_mode</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">String</span></code></p></td>
 <td><p>return_relay</p></td>
-<td><p>nav_executor</p></td>
-<td><p>transient local</p></td>
+<td><p>nav_executor, mission_watch</p></td>
+<td><p>transient local. <code class="docutils literal notranslate"><span class="pre">WAIT</span></code> <code class="docutils literal notranslate"><span class="pre">NORMAL</span></code> <code class="docutils literal notranslate"><span class="pre">RETURNING</span></code> <code class="docutils literal notranslate"><span class="pre">HOLD</span></code> <code class="docutils literal notranslate"><span class="pre">STOPPING</span></code></p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/return_events</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">String</span></code></p></td>
@@ -340,7 +340,7 @@
 </tr>
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_nav_test</span></code></p></td>
 <td><p>Nav2 controller_server, nav_executor</p></td>
-<td><p>1</p></td>
+<td><p>1 (nav_executor 는 이 토픽을 구독해 Nav2 명령이 0 으로 이어지는지도 봄)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_follow</span></code></p></td>
 <td><p>a1_follower</p></td>
@@ -406,7 +406,7 @@
 <tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/exploration_goal</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">PoseStamped</span></code> (shared_map)</p></td>
 <td><p>goal_assigner</p></td>
-<td><p>nav_goal_bridge</p></td>
+<td><p>nav_goal_bridge, nav_executor</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/nav_goal_local</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">PoseStamped</span></code> (map)</p></td>
@@ -427,6 +427,16 @@
 <td><p><code class="docutils literal notranslate"><span class="pre">PoseStamped</span></code></p></td>
 <td><p>nav_executor</p></td>
 <td><p>frontier_comm_filter (둘 다)</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/exploration_visited</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PoseStamped</span></code> (shared_map)</p></td>
+<td><p>nav_executor</p></td>
+<td><p>frontier_detector (도착한 목표 둘레 1 m 를 이번 세트에 프런티어로 안 셈)</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/frontier_markers</span></code>, <code class="docutils literal notranslate"><span class="pre">/assigned_goal_markers</span></code>, <code class="docutils literal notranslate"><span class="pre">/robot_position_markers</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/candidate_path</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">MarkerArray</span></code>, <code class="docutils literal notranslate"><span class="pre">Path</span></code></p></td>
+<td><p>frontier_detector, goal_assigner, nav_goal_bridge</p></td>
+<td><p>RViz (표시 전용)</p></td>
 </tr>
 <tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/terrain_hazards</span></code>, <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/terrain_free</span></code></p></td>
 <td><p><code class="docutils literal notranslate"><span class="pre">PointCloud2</span></code> (odom)</p></td>

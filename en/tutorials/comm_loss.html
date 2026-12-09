@@ -247,7 +247,7 @@ ros2<span class="w"> </span>service<span class="w"> </span>call<span class="w"> 
 <h2>Good to know<a class="headerlink" href="#good-to-know" title="Link to this heading"></a></h2>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">return_relay</span></code> drives the breadcrumbs backwards <strong>directly</strong> (0.15 m/s, turning in place first when needed). If lidar points show up in the strip along the path to retrace (±0.15 m wide, 0.5 m ahead) in both of the last two scans (3 or more), it stops.</p></li>
-<li><p>The heartbeat timeout is <strong>wall-clock</strong> 1 s (not sim time).</p></li>
+<li><p>The heartbeat timeout is 1 s of <strong>sim time</strong> (about 3 s of wall-clock time at RTF 0.3).</p></li>
 <li><p>The principles are in <a class="reference internal" href="../concepts/communication_return.html"><span class="doc">Comm, Return &amp; Arbitration</span></a>.</p></li>
 </ul>
 </section>

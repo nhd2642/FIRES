@@ -157,7 +157,7 @@
 <ul class="simple">
 <li><p>While comm is on, <code class="docutils literal notranslate"><span class="pre">husky_mission</span></code> publishes a <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/comm_status</span></code> (Bool) heartbeat per robot.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">0</span></code> stops the heartbeat and stops the Husky (<code class="docutils literal notranslate"><span class="pre">/husky/go</span> <span class="pre">=</span> <span class="pre">False</span></code>).</p></li>
-<li><p>The robot side treats <strong>1 s of wall-clock time</strong> without heartbeat as a loss. It uses wall-clock time so the timeout feels the same regardless of the real-time factor.</p></li>
+<li><p>The robot side treats <strong>1 s of sim time</strong> without heartbeat as a loss (<code class="docutils literal notranslate"><span class="pre">comm_timeout</span></code>). It first used wall-clock time, but at RTF 0.1-0.3 that was 3-7 times stricter in sim terms, so it was moved to sim time on 2026-11-10. At RTF 0.3 this is about 3 s of wall-clock time.</p></li>
 </ul>
 </section>
 <section id="return-return-relay">

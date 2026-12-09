@@ -13,7 +13,7 @@ This page alone is meant to be enough to request a mission, watch its progress a
 | topic | `/husky/survivors` | `mission_interfaces/msg/SurvivorList` | husky_mission | confirmed survivor list (latched) |
 
 Parts that are hard to build ourselves, such as path planning and following, use open source: `nav_executor` calls the Nav2
-actions `ComputePathToPose` and `FollowPath` and the service `GetCostmap` ({doc}`../concepts/exploration`).
+actions `ComputePathToPose` and `FollowPath` and the service `GetCostmap`. What goes in and comes back is in the [Nav2 section](#nav2-actions-and-service-called-by-nav_executor) below; the exploration flow is in {doc}`../concepts/exploration`.
 
 ## Flow
 
@@ -125,6 +125,87 @@ float32 delay                   # sim seconds from detection to report (grows wh
 std_msgs/Header header          # frame_id = world
 geometry_msgs/Point[] people    # survivor positions (world, m)
 ```
+
+## Nav2 actions and service (called by nav_executor)
+
+Path planning and following are left to the Nav2 servers; `nav_executor` decides when to request what and how to handle the result.
+The types are the ROS 2 Humble `nav2_msgs` types as is. The tables below show **which fields FIRES actually fills in and reads**.
+
+| Kind | Name | Type | Server | When it is called |
+| --- | --- | --- | --- | --- |
+| action | `/<ns>/compute_path_to_pose` | `nav2_msgs/action/ComputePathToPose` | Nav2 planner_server (`GridBased` = NavFn, A* off) | for every goal, planning only |
+| action | `/<ns>/follow_path` | `nav2_msgs/action/FollowPath` | Nav2 controller_server (`FollowPath` = MPPI) | to follow a planned path, and to follow the path walked so far backwards when planning home keeps failing |
+| service | `/<ns>/global_costmap/get_costmap` | `nav2_msgs/srv/GetCostmap` | Nav2 global costmap | before planning, to check whether the goal lies in the obstacle inflation area (`goal_refine` True) |
+
+### action: ComputePathToPose
+
+```text
+# goal
+geometry_msgs/PoseStamped goal  # FIRES: goal received on /<ns>/nav_goal_local (map frame, after refinement)
+geometry_msgs/PoseStamped start # FIRES: left empty
+string planner_id               # FIRES: 'GridBased' (parameter planner_id)
+bool use_start                  # FIRES: False = start from the current robot pose
+---
+# result
+nav_msgs/Path path              # FIRES: read. Fewer than 2 points counts as a failure
+builtin_interfaces/Duration planning_time   # FIRES: not read
+---
+# feedback: none
+```
+
+"Blacklist" in the tables below means `/<ns>/exploration_blacklist` (that robot only). goal_assigner does not give that goal to that robot for 60 s, and after 3 failures within 1 m of the same goal nav_executor refuses goals near it for 900 s.
+
+When the result arrives, `nav_executor` checks the path itself.
+
+| Result | What nav_executor does |
+| --- | --- |
+| server rejects the request | blacklist (`planner 거절`), next goal |
+| status not SUCCEEDED, or fewer than 2 points | blacklist. After `nudge_after` (3) failures in a row at the same spot, nudge toward the most open side of the local costmap (0.3 m or more) |
+| path passes a spot where the robot was stuck before (`closed_radius` 0.4 m) | blacklist (closed path) |
+| path enters another robot's zone by more than `path_zone_margin` (0.15 m) | blacklist (not checked in the shared building, where the zones are the same) |
+| otherwise | publish it on `/<ns>/nav_executor/path`; if the start of the path points more than 45° away, turn in place first, then FollowPath |
+
+### action: FollowPath
+
+```text
+# goal
+nav_msgs/Path path              # FIRES: the path above (map), or the path walked so far (odom)
+string controller_id            # FIRES: 'FollowPath' (MPPI)
+string goal_checker_id          # FIRES: 'general_goal_checker' (0.20 m arrival distance, any heading)
+---
+# result
+std_msgs/Empty result           # no content. FIRES only looks at the result status (SUCCEEDED/ABORTED/CANCELED)
+---
+# feedback
+float32 distance_to_goal        # FIRES: not read
+float32 speed                   # FIRES: not read
+```
+
+While following, FIRES watches other topics instead of the feedback.
+
+| Watch | Input | Action |
+| --- | --- | --- |
+| goal time | sim clock | over `goal_timeout` (90 s, 300 s for going home): cancel + blacklist |
+| zero command | `/<ns>/cmd_vel_nav_test` (controller output) | Nav2 sends zero for `zero_cmd_time` (8 s): cancel + blacklist + escape/nudge |
+| tilt | `/<ns>/imu/data` | `tilt_guard` (25°) for 1 s: cancel, stop, blacklist. Over 45°: fallen (FALLEN) |
+| comm | `/<ns>/comm_mode` | anything but NORMAL: cancel, PAUSED (return_relay drives the return) |
+
+| Result status | What nav_executor does |
+| --- | --- |
+| SUCCEEDED (exploration goal) | event `도착 x y`, publish `/exploration_visited` (1 m around it is not counted as frontier for the rest of the set) |
+| SUCCEEDED (home) | `/<ns>/set_done` = set number, state DONE |
+| ABORTED or other failure | blacklist. On the second following failure at the same spot (within 0.5 m), close that spot as a closed path and back off 1 m along the path walked so far; otherwise escape |
+| CANCELED | nav_executor cancelled it because of a watch above or a comm loss. Nothing more |
+
+### service: GetCostmap
+
+```text
+nav2_msgs/CostmapMetaData specs # FIRES: left empty (whole global costmap)
+---
+nav2_msgs/Costmap map           # FIRES: read. Raw cost 0-255, 255 = unknown
+```
+
+If the goal cell cost is `goal_max_cost` (127) or less, or unknown (255), the goal is kept. Otherwise it is moved to the nearest such cell within `goal_refine_radius` (0.5 m); if there is none, the goal is blacklisted. If the costmap cannot be read, planning goes ahead without refinement.
 
 ## Using it from Python
 

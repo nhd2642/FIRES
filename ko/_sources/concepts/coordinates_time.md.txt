@@ -37,12 +37,12 @@ A1 의 SLAM 은 흐르지만 Husky 자세 추정(바퀴 속도 × IMU yaw)은 40
 
 ### 시뮬 시간이 기준
 
-모든 노드는 `use_sim_time: true` 입니다. 임무의 한도(탐색 1,500 s, 완료 판정 10 s, 목표 90 s …)는 전부 시뮬 초입니다. RTF 가 0.2~0.4 라서 시뮬 약 1,000 s 임무가 실제로 약 50 분입니다.
+임무 노드는 모두 `use_sim_time: true` 입니다. 임무의 한도(탐색 1,500 s, 완료 판정 10 s, 목표 90 s …)와 `return_relay` 의 하트비트 끊김 판정(1 s), `nav_executor` 의 옮겨 보기 최대 시간 `nudge_time`(20 s)도 전부 시뮬 초입니다. RTF 가 0.2~0.4 라서 시뮬 약 1,000 s 임무가 실제로 약 50 분이고, 하트비트 1 s 는 RTF 0.3 에서 벽시계로 약 3 s 입니다. 하트비트 판정은 처음에 벽시계였으나 RTF 0.1~0.3 에서 시뮬 기준으로 3~7 배 엄격해져서 2026-11-10 에 시뮬 시간으로 바꿨습니다.
 
-예외는 두 곳입니다.
+벽시계를 쓰는 곳은 아래뿐입니다.
 
-- `return_relay` 의 하트비트 끊김 판정 (벽시계 1 s) — 사용자가 체감하는 통신 단절 시간과 맞추려고.
-- `nav_executor` 의 옮겨 보기 최대 시간 `nudge_time` (벽시계 20 s).
+- `scan_ready_relay`: `use_sim_time` 없이 뜹니다. 상대 자세가 1 s 넘게 옛것이면 `peer_obstacles` 에 찍지 않고, TF 를 3 s 넘게 못 구한 스캔은 버립니다.
+- `terrain_node`(`terrain_hazards`) 의 처리 주기 5 Hz, Nav2 controller 주기 10 Hz.
 
 ### /clock_slow
 

@@ -75,5 +75,5 @@ Below is a more detailed record from the earlier setup (2026-11-14). In the pass
 ## Good to know
 
 - `return_relay` drives the breadcrumbs backwards **directly** (0.15 m/s, turning in place first when needed). If lidar points show up in the strip along the path to retrace (±0.15 m wide, 0.5 m ahead) in both of the last two scans (3 or more), it stops.
-- The heartbeat timeout is **wall-clock** 1 s (not sim time).
+- The heartbeat timeout is 1 s of **sim time** (about 3 s of wall-clock time at RTF 0.3).
 - The principles are in {doc}`../concepts/communication_return`.

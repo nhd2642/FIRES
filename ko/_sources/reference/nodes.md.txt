@@ -12,7 +12,7 @@
 | 서비스 | `/husky/set_comm`, `/husky/get_survivors` | `SetComm`, `GetSurvivors` |
 | 구독 | `/husky/driver_state`, `/husky/pose` | `String`, `PoseStamped` |
 | 구독 | `/husky/survivor_report` | `SurvivorReport` |
-| 구독 | `/<ns>/pose_shared`, `/<ns>/map_anchor`, `/<ns>/set_done` | `PoseStamped`, `Pose2D`, `Int32` |
+| 구독 | `/<ns>/pose_shared`, `/<ns>/map_anchor`, `/<ns>/set_done`, `/<ns>/slot_error` | `PoseStamped`, `Pose2D`, `Int32`, `Float32` |
 | 발행 | `/mission/state` | `MissionState` (1 Hz, latched) |
 | 발행 | `/husky/goal`, `/husky/go` | `PoseStamped`, `Bool` |
 | 발행 | `/<ns>/comm_status` | `Bool` (하트비트) |
@@ -65,9 +65,12 @@ EXPLORE·REGROUP 때 Nav2 계획·추종, 실패 처리, 완료 판정, 홈 복�
 
 | 방향 | 토픽 |
 | --- | --- |
-| 구독 | `/mission/state`, `/frontier_candidates_comm`, `/<ns>/nav_goal_local`, `/<ns>/home_local`, `/<ns>/frontier_options`, `/<ns>/comm_mode`, `/<ns>/imu/data`, `/<ns>/odom`, `/<ns>/local_costmap/costmap` |
+| 구독 | `/mission/state`, `/frontier_candidates_comm`, `/<ns>/nav_goal_local`, `/<ns>/exploration_goal`, `/<ns>/home_local`, `/<ns>/frontier_options`, `/<ns>/comm_mode`, `/<ns>/imu/data`, `/<ns>/odom`, `/<ns>/local_costmap/costmap`, `/<ns>/cmd_vel_nav_test` (Nav2 명령 0 감시) |
 | 발행 | `/<ns>/cmd_vel_nav_test` (회전·벗어나기), `/<ns>/nav_executor/state`, `/<ns>/nav_executor/events`, `/<ns>/nav_executor/path`, `/<ns>/set_done`, `/<ns>/exploration_blacklist`, `/exploration_blacklist`, `/exploration_visited` (도착한 탐색 목표) |
 | 액션 | `/<ns>/compute_path_to_pose`, `/<ns>/follow_path` (클라이언트) |
+| 서비스 | `/<ns>/global_costmap/get_costmap` (클라이언트, 목표 보정) |
+
+요청·결과에 넣고 받는 값은 {doc}`interfaces` 의 Nav2 절에 있습니다.
 
 | 파라미터 | 기본 | 파라미터 | 기본 |
 | --- | --- | --- | --- |
@@ -99,7 +102,7 @@ EXPLORE·REGROUP 때 Nav2 계획·추종, 실패 처리, 완료 판정, 홈 복�
 
 | 파라미터 | 기본 | 파라미터 | 기본 |
 | --- | --- | --- | --- |
-| `comm_timeout` | 1.0 (벽시계) | `odom_timeout` | 0.5 |
+| `comm_timeout` | 1.0 (시뮬 초) | `odom_timeout` | 0.5 |
 | `spacing` | 0.10 | `reach_tol` | 0.25 |
 | `max_breadcrumbs` | 5000 | `vx` | 0.15 |
 | `wz_turn` / `wz_max` | 0.4 / 0.4 | `turn_threshold` | 0.35 |
@@ -162,16 +165,18 @@ EXPLORE·REGROUP 때 Nav2 계획·추종, 실패 처리, 완료 판정, 홈 복�
 
 | 노드 | 주요 입출력 | 파라미터 |
 | --- | --- | --- |
-| `nav_goal_bridge` | 입 `/<ns>/map`, `/<ns>/tf`, `/<ns>/exploration_goal`, `/<ns>/home_shared`, `/<ns>/pose_fix`, `/mission/state` / 출 `/shared_map`, `/<ns>/pose_shared` (10 Hz), `/<ns>/map_anchor`, `/<ns>/nav_goal_local`, `/<ns>/home_local`, `/robot_position_markers` | `spawn.<ns>` (launch 가 넣음) |
+| `nav_goal_bridge` | 입 `/<ns>/map`, `/<ns>/tf`, `/<ns>/tf_static`, `/<ns>/exploration_goal`, `/<ns>/home_shared`, `/<ns>/pose_fix`, `/mission/state` / 출 `/shared_map`, `/<ns>/pose_shared` (10 Hz), `/<ns>/map_anchor`, `/<ns>/nav_goal_local`, `/<ns>/home_local`, `/robot_position_markers` | `spawn.<ns>` (launch 가 넣음) |
 | `frontier_detector` | 입 `/shared_map`, `/mission/state`, `/exploration_visited` / 출 `/frontier_candidates`, `/frontier_markers` | `min_frontier_cells` 10, `visited_radius` 1.0 |
 | `goal_assigner` | 입 `/shared_map`, `/frontier_candidates`(→ `_comm` 으로 리맵), `/mission/state`, `/<ns>/pose_shared`, `/<ns>/exploration_blacklist` / 출 `/<ns>/exploration_goal`, `/<ns>/frontier_options`, `/<ns>/candidate_path`, `/assigned_goal_markers` | `obstacle_clearance` 0.15, `robot_blacklist_radius` 0.9, `robot_blacklist_ttl` 60.0, `zone_goal_margin` 0.3, `goal_spread` 3.0, `goal_clearance` 0.40, `min_reach_area` 3.0 |
-| `scan_ready_relay` | 입 `/<ns>/scan`, `/<ns>/imu/data`, `/husky/pose`, `/<상대>/pose_shared` / 출 `/<ns>/scan_ready`, `/<ns>/peer_obstacles` | `lidar_height` 0.28 |
+| `scan_ready_relay` (로봇마다 하나, `dual_slam.launch.py` 가 띄움, 벽시계) | 입 `/<ns>/scan`, `/<ns>/imu/data`, `/<ns>/pose_shared`, `/husky/pose`, `/<상대>/pose_shared` / 출 `/<ns>/scan_ready`, `/<ns>/peer_obstacles` | `lidar_height` 0.28 |
 
 ## terrain_node
 
+파일은 `terrain_perception/terrain_node.py`, 실행 이름과 ROS 노드 이름은 `terrain_hazards` 입니다 (`ros2 node list` 에 이 이름으로 보임).
+
 | 방향 | 토픽 |
 | --- | --- |
-| 구독 | `/<ns>/terrain_camera/points`, `/<ns>/odom`, `/<ns>/imu/data`, `/<ns>/tf`, `/<ns>/tf_static`, `/<ns>/scan_ready`, `/mission/state`, `/husky/pose`, `/<상대>/pose_shared` |
+| 구독 | `/<ns>/terrain_camera/points`, `/<ns>/odom`, `/<ns>/imu/data`, `/<ns>/tf`, `/<ns>/tf_static`, `/<ns>/scan_ready`, `/mission/state`, `/husky/pose`, `/<ns>/pose_shared` (자기·상대) |
 | 발행 | `/<ns>/terrain_hazards`, `/<ns>/terrain_free` |
 
 | 파라미터 | 기본 | 파라미터 | 기본 |

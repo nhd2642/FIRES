@@ -13,7 +13,7 @@
 | topic | `/husky/survivors` | `mission_interfaces/msg/SurvivorList` | husky_mission | 확인한 생존자 목록 (latched) |
 
 경로 계획·추종처럼 직접 만들기 어려운 부분은 오픈소스를 씁니다. Nav2 의 action `ComputePathToPose`·`FollowPath` 와
-service `GetCostmap` 을 `nav_executor` 가 부릅니다 ({doc}`../concepts/exploration`).
+service `GetCostmap` 을 `nav_executor` 가 부릅니다. 무엇을 넣고 받는지는 아래 [Nav2 절](#nav2-액션서비스-nav_executor-가-부름)에 있고, 탐색 흐름은 {doc}`../concepts/exploration` 에 있습니다.
 
 ## 어떻게 흘러가나
 
@@ -125,6 +125,87 @@ float32 delay                   # 발견 -> 보고까지 시뮬 초 (통신 끊�
 std_msgs/Header header          # frame_id = world
 geometry_msgs/Point[] people    # 생존자 위치 (월드, m)
 ```
+
+## Nav2 액션·서비스 (nav_executor 가 부름)
+
+경로 계획·추종은 Nav2 서버에 맡기고, 언제 무엇을 요청하고 결과를 어떻게 처리할지는 `nav_executor` 가 정합니다.
+형식은 ROS 2 Humble 의 `nav2_msgs` 그대로이고, 아래 표는 FIRES 가 **실제로 채우는 값과 읽는 값**입니다.
+
+| 종류 | 이름 | 형식 | 서버 | 부르는 때 |
+| --- | --- | --- | --- | --- |
+| action | `/<ns>/compute_path_to_pose` | `nav2_msgs/action/ComputePathToPose` | Nav2 planner_server (`GridBased` = NavFn, A* 끔) | 목표를 받을 때마다 경로만 계획 |
+| action | `/<ns>/follow_path` | `nav2_msgs/action/FollowPath` | Nav2 controller_server (`FollowPath` = MPPI) | 계획한 경로를 따라갈 때, 홈 복귀가 계속 실패해 지나온 길을 거꾸로 따라갈 때 |
+| service | `/<ns>/global_costmap/get_costmap` | `nav2_msgs/srv/GetCostmap` | Nav2 전역 비용지도 | 계획 전에 목표가 장애물 팽창 영역 안인지 볼 때 (`goal_refine` True) |
+
+### action: ComputePathToPose
+
+```text
+# 목표
+geometry_msgs/PoseStamped goal  # FIRES: /<ns>/nav_goal_local 로 받은 목표 (map 프레임, 보정 뒤)
+geometry_msgs/PoseStamped start # FIRES: 비워 둠
+string planner_id               # FIRES: 'GridBased' (파라미터 planner_id)
+bool use_start                  # FIRES: False = 지금 로봇 위치에서 시작
+---
+# 결과
+nav_msgs/Path path              # FIRES: 읽음. 점이 2 개 미만이면 실패로 봄
+builtin_interfaces/Duration planning_time   # FIRES: 안 읽음
+---
+# 피드백: 없음
+```
+
+아래 표의 "블랙리스트" 는 `/<ns>/exploration_blacklist`(그 로봇만) 입니다. goal_assigner 가 그 목표를 60 s 동안 그 로봇에게 주지 않고, 같은 목표 둘레 1 m 에서 3 번 실패하면 nav_executor 가 900 s 동안 그 근처 목표를 받지 않습니다.
+
+결과를 받으면 `nav_executor` 가 경로를 직접 검사합니다.
+
+| 결과 | nav_executor 의 처리 |
+| --- | --- |
+| 서버가 요청을 거절 | 블랙리스트(`planner 거절`) 후 다음 목표 |
+| 상태가 SUCCEEDED 가 아니거나 점 2 개 미만 | 블랙리스트. 같은 자리에서 `nudge_after`(3) 번 연속 실패면 국소 비용지도에서 가장 트인 쪽으로 옮겨 보기(0.3 m 이상) |
+| 경로가 예전에 갇혔던 자리(`closed_radius` 0.4 m) 를 지남 | 블랙리스트(폐경로) |
+| 경로가 다른 로봇 구역 안으로 `path_zone_margin`(0.15 m) 넘게 들어감 | 블랙리스트 (구역이 같은 공동 건물에서는 검사 안 함) |
+| 그 밖 | `/<ns>/nav_executor/path` 로 내고, 경로 앞쪽이 45° 넘게 틀어져 있으면 제자리 회전 뒤 FollowPath |
+
+### action: FollowPath
+
+```text
+# 목표
+nav_msgs/Path path              # FIRES: 위에서 받은 경로 (map), 또는 지나온 길 (odom)
+string controller_id            # FIRES: 'FollowPath' (MPPI)
+string goal_checker_id          # FIRES: 'general_goal_checker' (도착 거리 0.20 m, 방향 무관)
+---
+# 결과
+std_msgs/Empty result           # 내용 없음. FIRES 는 결과 상태(SUCCEEDED/ABORTED/CANCELED)만 봄
+---
+# 피드백
+float32 distance_to_goal        # FIRES: 안 읽음
+float32 speed                   # FIRES: 안 읽음
+```
+
+추종 중에는 피드백 대신 다른 토픽으로 감시합니다.
+
+| 감시 | 입력 | 처리 |
+| --- | --- | --- |
+| 목표 시간 | 시뮬 시계 | `goal_timeout`(90 s, 홈 복귀는 300 s) 넘으면 취소 + 블랙리스트 |
+| 0 명령 | `/<ns>/cmd_vel_nav_test` (컨트롤러 출력) | Nav2 명령 0 이 `zero_cmd_time`(8 s) 이어지면 취소 + 블랙리스트 + 벗어나기/옮겨 보기 |
+| 기울기 | `/<ns>/imu/data` | `tilt_guard`(25°) 가 1 s 이어지면 취소, 정지, 블랙리스트. 45° 넘으면 넘어짐(FALLEN) |
+| 통신 | `/<ns>/comm_mode` | NORMAL 이 아니면 취소, PAUSED (복귀 주행은 return_relay) |
+
+| 결과 상태 | nav_executor 의 처리 |
+| --- | --- |
+| SUCCEEDED (탐색 목표) | 사건 `도착 x y`, `/exploration_visited` 발행 (그 둘레 1 m 는 이번 세트에 프런티어로 안 셈) |
+| SUCCEEDED (홈) | `/<ns>/set_done` = 세트 번호, 상태 DONE |
+| ABORTED 등 실패 | 블랙리스트. 같은 자리(0.5 m 안)에서 두 번째 추종 실패면 그 자리를 폐경로로 닫고 지나온 길로 1 m 물러남, 아니면 벗어나기 |
+| CANCELED | 위 감시나 통신 단절로 nav_executor 가 취소한 것. 추가 처리 없음 |
+
+### service: GetCostmap
+
+```text
+nav2_msgs/CostmapMetaData specs # FIRES: 비워 둠 (전역 비용지도 전체)
+---
+nav2_msgs/Costmap map           # FIRES: 읽음. 원시 비용 0~255, 255 = 모름
+```
+
+목표 칸 비용이 `goal_max_cost`(127) 이하이거나 모름(255)이면 그대로 둡니다. 아니면 `goal_refine_radius`(0.5 m) 안에서 그런 칸 중 가장 가까운 칸으로 옮기고, 없으면 그 목표를 블랙리스트에 넣습니다. 비용지도를 못 받으면 보정 없이 계획합니다.
 
 ## Python 에서 쓰기
 

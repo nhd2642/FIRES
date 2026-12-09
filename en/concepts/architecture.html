@@ -297,7 +297,7 @@
 <ul class="simple">
 <li><p>Every decision and limit uses <strong>sim time</strong>. With an RTF of 0.3, 900 s of sim time is about 50 minutes real.</p></li>
 <li><p>CHAMP gait needs <code class="docutils literal notranslate"><span class="pre">/clock</span></code> at 1 kHz, but an rclpy node used about 20 % CPU just receiving <code class="docutils literal notranslate"><span class="pre">/clock</span></code> (14 Python nodes and RTF 0.36 when measured on 2026-11-12). So <code class="docutils literal notranslate"><span class="pre">clock_throttle</span></code> produces a 50 Hz <code class="docutils literal notranslate"><span class="pre">/clock_slow</span></code> and all Python nodes remap <code class="docutils literal notranslate"><span class="pre">/clock:=/clock_slow</span></code> (<a class="reference internal" href="coordinates_time.html"><span class="doc">Frames &amp; Time</span></a>).</p></li>
-<li><p>Exception: the heartbeat timeout (<code class="docutils literal notranslate"><span class="pre">return_relay</span></code>) uses wall-clock time.</p></li>
+<li><p>The heartbeat timeout (<code class="docutils literal notranslate"><span class="pre">return_relay</span></code>, 1 s) is also sim time (moved from wall clock on 2026-11-10). Only <code class="docutils literal notranslate"><span class="pre">scan_ready_relay</span></code> and a few processing rates use wall-clock time (<a class="reference internal" href="coordinates_time.html"><span class="doc">Frames &amp; Time</span></a>).</p></li>
 </ul>
 </section>
 <section id="differences-from-the-previous-architecture">

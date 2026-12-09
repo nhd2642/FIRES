@@ -202,7 +202,7 @@ This page alone is meant to be enough to request a mission, watch its progress a
 </tbody>
 </table>
 <p>Parts that are hard to build ourselves, such as path planning and following, use open source: <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> calls the Nav2
-actions <code class="docutils literal notranslate"><span class="pre">ComputePathToPose</span></code> and <code class="docutils literal notranslate"><span class="pre">FollowPath</span></code> and the service <code class="docutils literal notranslate"><span class="pre">GetCostmap</span></code> (<a class="reference internal" href="../concepts/exploration.html"><span class="doc">Exploration: SLAM to Nav2</span></a>).</p>
+actions <code class="docutils literal notranslate"><span class="pre">ComputePathToPose</span></code> and <code class="docutils literal notranslate"><span class="pre">FollowPath</span></code> and the service <code class="docutils literal notranslate"><span class="pre">GetCostmap</span></code>. What goes in and comes back is in the <a class="reference internal" href="#nav2-actions-and-service-called-by-nav-executor">Nav2 section</a> below; the exploration flow is in <a class="reference internal" href="../concepts/exploration.html"><span class="doc">Exploration: SLAM to Nav2</span></a>.</p>
 <section id="flow">
 <h2>Flow<a class="headerlink" href="#flow" title="Link to this heading"></a></h2>
 <div class="highlight-text notranslate"><div class="highlight"><pre><span></span>user ──RunMission goal {num_sets}──▶ husky_mission ──/mission/state (TRANSIT, EXPLORE, ...)──▶ A1 nodes
@@ -310,6 +310,156 @@ float32 delay                   # sim seconds from detection to report (grows wh
 geometry_msgs/Point[] people    # survivor positions (world, m)
 </pre></div>
 </div>
+</section>
+<section id="nav2-actions-and-service-called-by-nav-executor">
+<h2>Nav2 actions and service (called by nav_executor)<a class="headerlink" href="#nav2-actions-and-service-called-by-nav-executor" title="Link to this heading"></a></h2>
+<p>Path planning and following are left to the Nav2 servers; <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> decides when to request what and how to handle the result.
+The types are the ROS 2 Humble <code class="docutils literal notranslate"><span class="pre">nav2_msgs</span></code> types as is. The tables below show <strong>which fields FIRES actually fills in and reads</strong>.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Kind</p></th>
+<th class="head"><p>Name</p></th>
+<th class="head"><p>Type</p></th>
+<th class="head"><p>Server</p></th>
+<th class="head"><p>When it is called</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>action</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/compute_path_to_pose</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nav2_msgs/action/ComputePathToPose</span></code></p></td>
+<td><p>Nav2 planner_server (<code class="docutils literal notranslate"><span class="pre">GridBased</span></code> = NavFn, A* off)</p></td>
+<td><p>for every goal, planning only</p></td>
+</tr>
+<tr class="row-odd"><td><p>action</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/follow_path</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nav2_msgs/action/FollowPath</span></code></p></td>
+<td><p>Nav2 controller_server (<code class="docutils literal notranslate"><span class="pre">FollowPath</span></code> = MPPI)</p></td>
+<td><p>to follow a planned path, and to follow the path walked so far backwards when planning home keeps failing</p></td>
+</tr>
+<tr class="row-even"><td><p>service</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/global_costmap/get_costmap</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">nav2_msgs/srv/GetCostmap</span></code></p></td>
+<td><p>Nav2 global costmap</p></td>
+<td><p>before planning, to check whether the goal lies in the obstacle inflation area (<code class="docutils literal notranslate"><span class="pre">goal_refine</span></code> True)</p></td>
+</tr>
+</tbody>
+</table>
+<section id="action-computepathtopose">
+<h3>action: ComputePathToPose<a class="headerlink" href="#action-computepathtopose" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># goal
+geometry_msgs/PoseStamped goal  # FIRES: goal received on /&lt;ns&gt;/nav_goal_local (map frame, after refinement)
+geometry_msgs/PoseStamped start # FIRES: left empty
+string planner_id               # FIRES: 'GridBased' (parameter planner_id)
+bool use_start                  # FIRES: False = start from the current robot pose
+---
+# result
+nav_msgs/Path path              # FIRES: read. Fewer than 2 points counts as a failure
+builtin_interfaces/Duration planning_time   # FIRES: not read
+---
+# feedback: none
+</pre></div>
+</div>
+<p>“Blacklist” in the tables below means <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/exploration_blacklist</span></code> (that robot only). goal_assigner does not give that goal to that robot for 60 s, and after 3 failures within 1 m of the same goal nav_executor refuses goals near it for 900 s.</p>
+<p>When the result arrives, <code class="docutils literal notranslate"><span class="pre">nav_executor</span></code> checks the path itself.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Result</p></th>
+<th class="head"><p>What nav_executor does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>server rejects the request</p></td>
+<td><p>blacklist (<code class="docutils literal notranslate"><span class="pre">planner</span> <span class="pre">거절</span></code>), next goal</p></td>
+</tr>
+<tr class="row-odd"><td><p>status not SUCCEEDED, or fewer than 2 points</p></td>
+<td><p>blacklist. After <code class="docutils literal notranslate"><span class="pre">nudge_after</span></code> (3) failures in a row at the same spot, nudge toward the most open side of the local costmap (0.3 m or more)</p></td>
+</tr>
+<tr class="row-even"><td><p>path passes a spot where the robot was stuck before (<code class="docutils literal notranslate"><span class="pre">closed_radius</span></code> 0.4 m)</p></td>
+<td><p>blacklist (closed path)</p></td>
+</tr>
+<tr class="row-odd"><td><p>path enters another robot’s zone by more than <code class="docutils literal notranslate"><span class="pre">path_zone_margin</span></code> (0.15 m)</p></td>
+<td><p>blacklist (not checked in the shared building, where the zones are the same)</p></td>
+</tr>
+<tr class="row-even"><td><p>otherwise</p></td>
+<td><p>publish it on <code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/nav_executor/path</span></code>; if the start of the path points more than 45° away, turn in place first, then FollowPath</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="action-followpath">
+<h3>action: FollowPath<a class="headerlink" href="#action-followpath" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span># goal
+nav_msgs/Path path              # FIRES: the path above (map), or the path walked so far (odom)
+string controller_id            # FIRES: 'FollowPath' (MPPI)
+string goal_checker_id          # FIRES: 'general_goal_checker' (0.20 m arrival distance, any heading)
+---
+# result
+std_msgs/Empty result           # no content. FIRES only looks at the result status (SUCCEEDED/ABORTED/CANCELED)
+---
+# feedback
+float32 distance_to_goal        # FIRES: not read
+float32 speed                   # FIRES: not read
+</pre></div>
+</div>
+<p>While following, FIRES watches other topics instead of the feedback.</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Watch</p></th>
+<th class="head"><p>Input</p></th>
+<th class="head"><p>Action</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>goal time</p></td>
+<td><p>sim clock</p></td>
+<td><p>over <code class="docutils literal notranslate"><span class="pre">goal_timeout</span></code> (90 s, 300 s for going home): cancel + blacklist</p></td>
+</tr>
+<tr class="row-odd"><td><p>zero command</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/cmd_vel_nav_test</span></code> (controller output)</p></td>
+<td><p>Nav2 sends zero for <code class="docutils literal notranslate"><span class="pre">zero_cmd_time</span></code> (8 s): cancel + blacklist + escape/nudge</p></td>
+</tr>
+<tr class="row-even"><td><p>tilt</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/imu/data</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">tilt_guard</span></code> (25°) for 1 s: cancel, stop, blacklist. Over 45°: fallen (FALLEN)</p></td>
+</tr>
+<tr class="row-odd"><td><p>comm</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/comm_mode</span></code></p></td>
+<td><p>anything but NORMAL: cancel, PAUSED (return_relay drives the return)</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>Result status</p></th>
+<th class="head"><p>What nav_executor does</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>SUCCEEDED (exploration goal)</p></td>
+<td><p>event <code class="docutils literal notranslate"><span class="pre">도착</span> <span class="pre">x</span> <span class="pre">y</span></code>, publish <code class="docutils literal notranslate"><span class="pre">/exploration_visited</span></code> (1 m around it is not counted as frontier for the rest of the set)</p></td>
+</tr>
+<tr class="row-odd"><td><p>SUCCEEDED (home)</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">/&lt;ns&gt;/set_done</span></code> = set number, state DONE</p></td>
+</tr>
+<tr class="row-even"><td><p>ABORTED or other failure</p></td>
+<td><p>blacklist. On the second following failure at the same spot (within 0.5 m), close that spot as a closed path and back off 1 m along the path walked so far; otherwise escape</p></td>
+</tr>
+<tr class="row-odd"><td><p>CANCELED</p></td>
+<td><p>nav_executor cancelled it because of a watch above or a comm loss. Nothing more</p></td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="service-getcostmap">
+<h3>service: GetCostmap<a class="headerlink" href="#service-getcostmap" title="Link to this heading"></a></h3>
+<div class="highlight-text notranslate"><div class="highlight"><pre><span></span>nav2_msgs/CostmapMetaData specs # FIRES: left empty (whole global costmap)
+---
+nav2_msgs/Costmap map           # FIRES: read. Raw cost 0-255, 255 = unknown
+</pre></div>
+</div>
+<p>If the goal cell cost is <code class="docutils literal notranslate"><span class="pre">goal_max_cost</span></code> (127) or less, or unknown (255), the goal is kept. Otherwise it is moved to the nearest such cell within <code class="docutils literal notranslate"><span class="pre">goal_refine_radius</span></code> (0.5 m); if there is none, the goal is blacklisted. If the costmap cannot be read, planning goes ahead without refinement.</p>
+</section>
 </section>
 <section id="using-it-from-python">
 <h2>Using it from Python<a class="headerlink" href="#using-it-from-python" title="Link to this heading"></a></h2>

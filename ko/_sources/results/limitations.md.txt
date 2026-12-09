@@ -80,8 +80,37 @@
 | --- | --- | --- | --- |
 | 책임 겹침 3곳 (통신 판정·구역 필터·상대 점 제거) | 문제 없음: 통신 시험 13회 모두 1.0~1.1 s 에 복귀 시작, 복귀 실패 0 | 같은 판단을 여러 노드가 따로 해 한 곳만 고치면 어긋남. 시험한 설정 그대로라 드러나지 않음 | comm_mode 단일 출처, 구역 필터·점 제거 한 곳으로 |
 | 층 위반 2곳 | 문제 없음: 9/10 에서 이 구조가 원인인 실패 없음 | 층 규칙을 깨서 의존이 한 방향이 아님 | 구독·발행 위치를 층에 맞게 이동 |
-| nav_executor 866줄 | 영향 없음 | 복구 규칙을 시험하며 계속 붙임. ROS 연결부는 시뮬에서만 시험 | 목표 선택·복구·추종으로 분리 |
+| nav_executor 866줄 | 영향 없음 | 복구 규칙을 시험하며 계속 붙임. ROS 연결부는 시뮬에서만 시험 | 판단 부분을 ROS 없는 파일로 떼어 단위 시험, 노드에는 토픽·액션 연결만 (아래 ⑤) |
 | husky_mission 역할 3개 | 영향 없음 | "한 토픽 한 작성자" 원칙 때문에 단계·집계·병합이 함께 남음 | 집계·병합을 다른 노드로, `/mission/state` 작성자는 하나로 유지 |
+
+
+#### 설계 한계 자세히: 어디가 겹치고 어떻게 고칠지
+
+위 표의 각 줄을 실제 노드·토픽·값으로 풀어 적었습니다. 지금은 값이 서로 맞춰져 있어 동작에 문제가 없고, 최종 10회의 실패 1회도 이 구조 때문이 아니었습니다. 문제는 설정을 바꿀 때 한 곳만 고치면 노드끼리 같은 상황을 다르게 판단하게 된다는 점입니다.
+
+**① 통신 끊김 판정 (2개 노드).** 지금은 `return_relay`(`return_logic.py`)와 `survivor_detector` 가 각자 "`/<ns>/comm_status` 하트비트가 `comm_timeout`(시뮬 1 s) 안에 왔는가"를 계산합니다. 대응: 판정은 `return_relay` 한 곳에서만 하고, `survivor_detector` 도 `nav_executor` 처럼 그 결과인 `/<ns>/comm_mode`(WAIT · NORMAL · RETURNING · HOLD · STOPPING, latched)만 구독하게 바꿉니다.
+
+**② 구역 필터 (4곳).** 같은 프런티어 점을 네 노드가 서로 다른 여유값으로 검사합니다.
+
+| 노드 | 검사 | 여유 |
+| --- | --- | --- |
+| `frontier_detector` | 구역 밖 칸을 장애물로 바꿈 | 0 |
+| `frontier_comm_filter` | 구역 밖 프런티어 제거 | `margin` 0.3 m |
+| `goal_assigner` | 프런티어 점 / 목표 칸 | 0 / `zone_goal_margin` 0.3 m |
+| `nav_executor` | 받은 목표 다시 검사 | `goal_margin` 0.2 m |
+
+대응: `frontier_detector` 가 구역을 0.3 m 줄여 한 번만 자르고, `frontier_comm_filter` 의 구역 검사와 `goal_assigner` 의 프런티어 점 검사는 지웁니다. 남는 목표 칸 검사(목표가 프런티어에서 최대 0.65 m 옮겨지므로 필요)와 `nav_executor` 의 마지막 검사는 `mission_logic.in_rect` 하나와 launch 에서 넘기는 같은 여유값을 씁니다. 바꾼 뒤에는 `frontier_comm_filter` 로그의 프런티어 수와 목표 배정 결과가 전과 같은지 비교합니다.
+
+**③ 상대 로봇 점 처리 (2곳).** `scan_ready_relay` 는 상대 자리에 몸 크기 점과 지우기 원을 만들어 국소 비용지도에 넣고(`/<ns>/peer_obstacles`), `terrain_hazards` 는 상대 둘레 0.8 m 칸을 지형 기억에서 뺍니다. 두 노드가 `/husky/pose` · `/<ns>/pose_shared` 를 각자 받아 따로 계산합니다. 대응: 상대 위치 목록과 반경 계산을 한 모듈로 모아 두 노드가 같이 씁니다.
+
+**④ 층을 건너뛰는 연결 (2곳).**
+
+- L1 의 `terrain_hazards` 가 L4 의 `/mission/state` 를 직접 구독해 단계가 EXPLORE · REGROUP 인지 봅니다(같은 판정이 `return_relay` 에도 있음).
+- 인식 노드 `survivor_detector` 가 `/<ns>/cmd_vel_hold` 로 1 s 정지 명령을 직접 내므로, 주행을 맡은 `nav_executor` 는 그 정지를 모릅니다(목표 시간은 그대로 흐름).
+
+대응: `nav_executor`(L2)가 `/<ns>/explore_active`(Bool, latched)를 내고 `terrain_hazards` 와 `return_relay` 는 이것만 봅니다. `survivor_detector` 는 `/<ns>/survivor` 로 발견만 알리고, `nav_executor` 가 이를 받아 목표 시간을 멈추고 중재기로 정지를 보냅니다.
+
+**⑤ 큰 노드.** `nav_executor`(866줄)의 `Executor` 클래스 하나가 목표 받기·검사, Nav2 계획·추종, 실패 처리, 막힘 탈출, 넘어짐 감시, 통신 일시정지, 홈 복귀·완료 판정의 일곱 가지를 맡습니다. `husky_mission`(291줄)은 단계 진행, 사람 집계, 좌표 병합(`map_anchor` 로 월드 좌표 변환, 3 m 안 보고 묶기)의 세 역할을 맡습니다. 대응: `nav_executor` 는 `arbiter_logic.py` · `return_logic.py` 처럼 판단 부분을 ROS 없는 파일로 떼어 단위 시험을 붙이고 노드에는 토픽·액션 연결만 남깁니다. `husky_mission` 의 집계·병합은 사람 목록 노드로 옮기고, `/mission/state` 작성자는 `husky_mission` 하나로 둡니다.
 
 ### 재현성·환경
 
