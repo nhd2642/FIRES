@@ -31,6 +31,20 @@ ROS 2 Humble과 Gazebo Sim으로 만든 재난 현장 생존자 탐색 시뮬레
 - service: `SetComm`, `GetSurvivors`
 - msg: `MissionState`, `Zone`, `SurvivorReport`, `SurvivorList`
 
+누가 제공하고 누가 쓰는지, 무엇이 오가는지는 다음과 같습니다.
+
+| 종류 | 이름 (형식) | 제공 → 쓰는 쪽 | 오가는 데이터 |
+| --- | --- | --- | --- |
+| action | `/husky/run_mission` (`RunMission`) | `husky_mission` ← `run_mission.sh`(`ros2 action send_goal`), 웹 관제 | 목표: 세트 수 / 피드백(1 s): 단계·찾은 수 / 결과: 성공 여부·생존자 위치·소요 시간. 취소하면 그 자리에서 종료 |
+| service | `/husky/set_comm` (`SetComm`) | `husky_mission` ← 통신 시험(`mission_watch.py`), 웹 관제 | 요청: 통신 켬/끔 / 응답: 성공 여부 |
+| service | `/husky/get_survivors` (`GetSurvivors`) | `husky_mission` ← 웹 관제, `ros2 service call` | 요청: 세트 이름(빈 값 = 전체) / 응답: 생존자 위치·설정상 수 |
+| topic | `/mission/state` (`MissionState`, latched, 1 Hz) | `husky_mission` → 탐색·추종·복귀·지형 노드 8개 | 단계, 세트, 로봇별 구역 사각형, 통신 상태 |
+| topic | `/husky/survivor_report` (`SurvivorReport`) | `survivor_detector` → `husky_mission` | 로봇, 번호, 위치, 인식 점수, 발견→보고 지연 |
+| topic | `/husky/survivors` (`SurvivorList`, latched) | `husky_mission` → 웹 관제, 기록 도구 | 3 m 안 보고를 한 사람으로 묶은 생존자 위치(월드) |
+| action·service (Nav2 표준) | `ComputePathToPose`, `FollowPath`, `GetCostmap` | Nav2 ← `nav_executor` | 목표 → 경로, 경로 → 추종 결과, 비용지도 → 목표 칸 보정 |
+
+필드별 값은 [인터페이스 레퍼런스](https://nhd2642.github.io/FIRES/ko/reference/interfaces.html), 토픽 전체 목록은 [토픽 레퍼런스](https://nhd2642.github.io/FIRES/ko/reference/topics.html)에 있습니다.
+
 ## 실행 방법
 
 Ubuntu 22.04 (WSL2 포함)와 ROS 2 Humble 환경을 기준으로 합니다.
